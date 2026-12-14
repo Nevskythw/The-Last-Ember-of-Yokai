@@ -19,6 +19,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float wallSlideSpeed = 2.5f;
     [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
     [SerializeField] private float wallJumpLockTime = 0.15f;
+    private float defaultGravityScale;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -47,6 +48,8 @@ public class AkariMovement : MonoBehaviour
 
         if (visuals != null)
             initialVisualScale = visuals.localScale;
+
+        defaultGravityScale = rb.gravityScale;
     }
 
     private void Update()
@@ -182,14 +185,22 @@ public class AkariMovement : MonoBehaviour
             wallCheck.IsTouchingWall;
 
         if (!canInteractWithWall)
+        {
+            rb.gravityScale = defaultGravityScale;
             return;
+        }
 
         if (pressingTowardWall)
         {
+            // Completely disable gravity while clinging.
+            rb.gravityScale = 0f;
             velocity.y = 0f;
         }
         else
         {
+            // Restore gravity while sliding.
+            rb.gravityScale = defaultGravityScale;
+
             velocity.y = Mathf.Max(
                 velocity.y,
                 -wallSlideSpeed
