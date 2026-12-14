@@ -5,11 +5,13 @@ using UnityEngine.InputSystem;
 public class AkariInputReader : MonoBehaviour
 {
     public Vector2 MoveInput { get; private set; }
+    public bool JumpHeld { get; private set; }
 
     private InputAction moveAction;
     private InputAction jumpAction;
 
     private bool jumpPressed;
+    private bool jumpReleased;
 
     private void Awake()
     {
@@ -40,22 +42,32 @@ public class AkariInputReader : MonoBehaviour
 
         jumpAction.AddBinding("<Keyboard>/space");
         jumpAction.AddBinding("<Gamepad>/buttonSouth");
+
+        jumpAction.started += OnJumpStarted;
+        jumpAction.canceled += OnJumpCanceled;
     }
 
     private void OnEnable()
     {
         moveAction.Enable();
         jumpAction.Enable();
-
-        jumpAction.performed += OnJumpPerformed;
     }
 
     private void OnDisable()
     {
-        jumpAction.performed -= OnJumpPerformed;
-
         moveAction.Disable();
         jumpAction.Disable();
+
+        JumpHeld = false;
+    }
+
+    private void OnDestroy()
+    {
+        jumpAction.started -= OnJumpStarted;
+        jumpAction.canceled -= OnJumpCanceled;
+
+        moveAction.Dispose();
+        jumpAction.Dispose();
     }
 
     private void Update()
@@ -63,16 +75,29 @@ public class AkariInputReader : MonoBehaviour
         MoveInput = moveAction.ReadValue<Vector2>();
     }
 
-    private void OnJumpPerformed(InputAction.CallbackContext context)
+    private void OnJumpStarted(InputAction.CallbackContext context)
     {
+        JumpHeld = true;
         jumpPressed = true;
+    }
+
+    private void OnJumpCanceled(InputAction.CallbackContext context)
+    {
+        JumpHeld = false;
+        jumpReleased = true;
     }
 
     public bool ConsumeJumpPressed()
     {
         bool pressed = jumpPressed;
         jumpPressed = false;
-
         return pressed;
+    }
+
+    public bool ConsumeJumpReleased()
+    {
+        bool released = jumpReleased;
+        jumpReleased = false;
+        return released;
     }
 }
