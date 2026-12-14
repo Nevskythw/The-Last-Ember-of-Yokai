@@ -158,6 +158,7 @@ public class AkariMovement : MonoBehaviour
 
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
+            wallJumpGraceCounter = 0f;
         }
         else if (wallJumpGraceCounter <= 0f && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f)
         {
@@ -186,6 +187,7 @@ public class AkariMovement : MonoBehaviour
 
             jumpBufferCounter = 0f;
             wallJumpGraceCounter = wallJumpGraceTime;
+            wallJumpLockCounter = wallJumpLockTime;
         }
     }
 
@@ -231,7 +233,7 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleBetterGravity(ref Vector2 velocity)
     {
-        bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
+        bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && wallJumpGraceCounter <= 0f;
 
         if (isWallSliding)
         {
