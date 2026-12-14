@@ -85,7 +85,7 @@ public class AkariMovement : MonoBehaviour
         {
             wallClingCounter = wallClingDuration;
         }
-        else if (wallClingCounter > 0f && !isWallClinging)
+        else if (wallClingCounter > 0f)
         {
             wallClingCounter -= Time.fixedDeltaTime;
         }
