@@ -51,14 +51,18 @@ public class AkariCameraController : MonoBehaviour
 
         targetPosition = ClampToBounds(targetPosition);
 
-        transform.position = Vector3.SmoothDamp(
-            transform.position,
-            targetPosition,
-            ref smoothVelocity,
-            followSmoothTime
-        );
+        Vector3 smoothedPosition = Vector3.SmoothDamp(transform.position, targetPosition, ref smoothVelocity, followSmoothTime);
 
-        transform.position = ClampToBounds(transform.position);
+        Vector3 clampedPosition = ClampToBounds(smoothedPosition);
+
+        // Stop smoothing momentum from pulling against the camera bounds.
+        if (!Mathf.Approximately(smoothedPosition.x, clampedPosition.x))
+            smoothVelocity.x = 0f;
+
+        if (!Mathf.Approximately(smoothedPosition.y, clampedPosition.y))
+            smoothVelocity.y = 0f;
+
+        transform.position = clampedPosition;
     }
 
     private void HandleLookAhead()

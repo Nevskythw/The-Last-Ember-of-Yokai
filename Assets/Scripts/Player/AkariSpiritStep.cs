@@ -157,8 +157,17 @@ public class AkariSpiritStep : MonoBehaviour
 
     private void OnDisable()
     {
+        if (dashCoroutine != null)
+        {
+            StopCoroutine(dashCoroutine);
+            dashCoroutine = null;
+        }
+
         if (rb != null)
         {
+            if (isDashing)
+                rb.linearVelocity = Vector2.zero;
+
             rb.gravityScale = defaultGravityScale;
         }
 
