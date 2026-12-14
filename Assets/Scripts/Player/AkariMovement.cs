@@ -177,12 +177,18 @@ public class AkariMovement : MonoBehaviour
         bool pressingTowardWall =
             inputReader.MoveInput.x * facingDirection > 0.1f;
 
-        if (
+        bool canInteractWithWall =
             !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall &&
-            pressingTowardWall &&
-            velocity.y < 0f
-        )
+            wallCheck.IsTouchingWall;
+
+        if (!canInteractWithWall)
+            return;
+
+        if (pressingTowardWall)
+        {
+            velocity.y = 0f;
+        }
+        else
         {
             velocity.y = Mathf.Max(
                 velocity.y,
