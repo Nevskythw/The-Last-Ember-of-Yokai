@@ -191,7 +191,8 @@ public class AkariMovement : MonoBehaviour
 
         bool canInteractWithWall =
             !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall;
+            wallCheck.IsTouchingWall &&
+            rb.linearVelocity.y <= 0f;
 
         if (!canInteractWithWall)
         {
