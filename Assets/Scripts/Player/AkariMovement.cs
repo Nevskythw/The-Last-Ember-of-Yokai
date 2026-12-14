@@ -24,6 +24,10 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
     [SerializeField] private float upwardWallJumpForce = 18f;
     [SerializeField] private float wallJumpLockTime = 0.15f;
+    [SerializeField] private float wallClingDuration = 0.25f;
+
+    private float wallClingCounter;
+    private bool isWallClinging;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -80,6 +84,15 @@ public class AkariMovement : MonoBehaviour
         groundCheck.CheckGrounded();
         wallCheck.CheckWall(facingDirection);
 
+        if (groundCheck.IsGrounded || !wallCheck.IsTouchingWall)
+        {
+            wallClingCounter = wallClingDuration;
+        }
+        else if (wallClingCounter > 0f && !isWallClinging)
+        {
+            wallClingCounter -= Time.fixedDeltaTime;
+        }
+
         if (spiritStep != null && spiritStep.IsDashing)
             return;
 
@@ -94,9 +107,15 @@ public class AkariMovement : MonoBehaviour
         Vector2 velocity = rb.linearVelocity;
 
         HandleHorizontalMovement(ref velocity);
-        HandleWallSlide(ref velocity);
+        HandleWallCling(ref velocity);
+
+        if (!isWallClinging)
+        {
+            HandleWallSlide(ref velocity);
+            HandleBetterGravity(ref velocity);
+        }
+
         HandleJumpCut(ref velocity);
-        HandleBetterGravity(ref velocity);
 
         rb.linearVelocity = velocity;
     }
@@ -160,7 +179,7 @@ public class AkariMovement : MonoBehaviour
             coyoteCounter = 0f;
             wallJumpGraceCounter = 0f;
         }
-        else if (wallJumpGraceCounter <= 0f && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f)
+        else if (wallJumpGraceCounter <= 0f && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && (isWallClinging || rb.linearVelocity.y <= 0f))
         {
             Vector2 velocity = rb.linearVelocity;
 
@@ -216,6 +235,24 @@ public class AkariMovement : MonoBehaviour
         rb.gravityScale = defaultGravityScale;
 
         velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed);
+    }
+
+    private void HandleWallCling(ref Vector2 velocity)
+    {
+        bool canCling =
+            !groundCheck.IsGrounded &&
+            wallCheck.IsTouchingWall &&
+            velocity.y <= 0f &&
+            wallJumpGraceCounter <= 0f &&
+            wallClingCounter > 0f;
+
+        isWallClinging = canCling;
+
+        if (isWallClinging)
+        {
+            velocity.y = 0f;
+            rb.gravityScale = 0f;
+        }
     }
 
     private void HandleJumpCut(ref Vector2 velocity)
