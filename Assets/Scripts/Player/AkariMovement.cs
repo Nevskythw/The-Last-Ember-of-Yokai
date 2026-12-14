@@ -15,9 +15,6 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float jumpBufferTime = 0.12f;
     [SerializeField] private float fallGravityMultiplier = 1.67f;
     [SerializeField] private float maxFallSpeed = 25f;
-    [SerializeField] private float wallJumpGraceTime = 0.18f;
-
-    private float wallJumpGraceCounter;
 
     [Header("Wall Movement")]
     [SerializeField] private float wallSlideSpeed = 2.5f;
@@ -99,11 +96,6 @@ public class AkariMovement : MonoBehaviour
         UpdateCoyoteTime();
         HandleJump();
 
-        if (wallJumpGraceCounter > 0f)
-        {
-            wallJumpGraceCounter -= Time.fixedDeltaTime;
-        }
-
         Vector2 velocity = rb.linearVelocity;
 
         HandleHorizontalMovement(ref velocity);
@@ -177,9 +169,8 @@ public class AkariMovement : MonoBehaviour
 
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
-            wallJumpGraceCounter = 0f;
         }
-        else if (wallJumpGraceCounter <= 0f && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && (isWallClinging || rb.linearVelocity.y <= 0f))
+        else if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && (isWallClinging || rb.linearVelocity.y <= 0f))
         {
             Vector2 velocity = rb.linearVelocity;
 
@@ -205,7 +196,6 @@ public class AkariMovement : MonoBehaviour
             rb.linearVelocity = velocity;
 
             jumpBufferCounter = 0f;
-            wallJumpGraceCounter = wallJumpGraceTime;
             wallJumpLockCounter = wallJumpLockTime;
         }
     }
@@ -224,7 +214,7 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallSlide(ref Vector2 velocity)
     {
-        bool canInteractWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && wallJumpGraceCounter <= 0f;
+        bool canInteractWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
 
         if (!canInteractWithWall)
         {
@@ -239,12 +229,7 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallCling(ref Vector2 velocity)
     {
-        bool canCling =
-            !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall &&
-            velocity.y <= 0f &&
-            wallJumpGraceCounter <= 0f &&
-            wallClingCounter > 0f;
+        bool canCling = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && wallClingCounter > 0f;
 
         isWallClinging = canCling;
 
@@ -270,7 +255,7 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleBetterGravity(ref Vector2 velocity)
     {
-        bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && wallJumpGraceCounter <= 0f;
+        bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
 
         if (isWallSliding)
         {
