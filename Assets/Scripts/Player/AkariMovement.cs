@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -19,7 +18,6 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float wallSlideSpeed = 2.5f;
     [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
     [SerializeField] private float wallJumpLockTime = 0.15f;
-    private float defaultGravityScale;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -27,6 +25,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private Transform visuals;
+    [SerializeField] private AkariSpiritStep spiritStep;
 
     private float coyoteCounter;
     private float jumpBufferCounter;
@@ -38,8 +37,14 @@ public class AkariMovement : MonoBehaviour
 
     private bool jumpCutQueued;
 
+    private float defaultGravityScale;
+
+    public int FacingDirection => facingDirection;
+
     private void Awake()
     {
+        defaultGravityScale = rb.gravityScale;
+
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
 
@@ -49,7 +54,8 @@ public class AkariMovement : MonoBehaviour
         if (visuals != null)
             initialVisualScale = visuals.localScale;
 
-        defaultGravityScale = rb.gravityScale;
+        if (spiritStep == null)
+            spiritStep = GetComponent<AkariSpiritStep>();
     }
 
     private void Update()
@@ -67,6 +73,9 @@ public class AkariMovement : MonoBehaviour
     {
         groundCheck.CheckGrounded();
         wallCheck.CheckWall(facingDirection);
+
+        if (spiritStep != null && spiritStep.IsDashing)
+            return;
 
         UpdateCoyoteTime();
         HandleJump();

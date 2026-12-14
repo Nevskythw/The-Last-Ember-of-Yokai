@@ -568,6 +568,7 @@ GameObject:
   - component: {fileID: 1074854811}
   - component: {fileID: 1074854810}
   - component: {fileID: 1074854812}
+  - component: {fileID: 1074854813}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -683,6 +684,7 @@ MonoBehaviour:
   groundCheck: {fileID: 1074715742}
   wallCheck: {fileID: 1074854812}
   visuals: {fileID: 1736094773}
+  spiritStep: {fileID: 0}
 --- !u!114 &1074854811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,6 +714,27 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 128
+--- !u!114 &1074854813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074854806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bee3af9e69565f48af30edaf57609fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariSpiritStep
+  dashSpeed: 18
+  dashDuration: 0.16
+  reformationDuration: 0.12
+  rb: {fileID: 1074854809}
+  inputReader: {fileID: 1074854811}
+  groundCheck: {fileID: 1074715742}
+  movement: {fileID: 1074854810}
+  visuals: {fileID: 1736094773}
+  dashEffect: {fileID: 0}
 --- !u!1 &1680018959
 GameObject:
   m_ObjectHideFlags: 0

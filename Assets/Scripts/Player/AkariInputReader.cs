@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,9 +8,11 @@ public class AkariInputReader : MonoBehaviour
 
     private InputAction moveAction;
     private InputAction jumpAction;
+    private InputAction dashAction;
 
     private bool jumpPressed;
     private bool jumpReleased;
+    private bool dashPressed;
 
     private void Awake()
     {
@@ -45,18 +46,30 @@ public class AkariInputReader : MonoBehaviour
 
         jumpAction.started += OnJumpStarted;
         jumpAction.canceled += OnJumpCanceled;
+
+        dashAction = new InputAction(
+            "Spirit Step",
+            InputActionType.Button
+        );
+
+        dashAction.AddBinding("<Keyboard>/leftShift");
+        dashAction.AddBinding("<Gamepad>/rightShoulder");
+
+        dashAction.started += OnDashStarted;
     }
 
     private void OnEnable()
     {
         moveAction.Enable();
         jumpAction.Enable();
+        dashAction.Enable();
     }
 
     private void OnDisable()
     {
         moveAction.Disable();
         jumpAction.Disable();
+        dashAction.Disable();
 
         JumpHeld = false;
     }
@@ -65,9 +78,11 @@ public class AkariInputReader : MonoBehaviour
     {
         jumpAction.started -= OnJumpStarted;
         jumpAction.canceled -= OnJumpCanceled;
+        dashAction.started -= OnDashStarted;
 
         moveAction.Dispose();
         jumpAction.Dispose();
+        dashAction.Dispose();
     }
 
     private void Update()
@@ -87,6 +102,11 @@ public class AkariInputReader : MonoBehaviour
         jumpReleased = true;
     }
 
+    private void OnDashStarted(InputAction.CallbackContext context)
+    {
+        dashPressed = true;
+    }
+
     public bool ConsumeJumpPressed()
     {
         bool pressed = jumpPressed;
@@ -99,5 +119,12 @@ public class AkariInputReader : MonoBehaviour
         bool released = jumpReleased;
         jumpReleased = false;
         return released;
+    }
+
+    public bool ConsumeDashPressed()
+    {
+        bool pressed = dashPressed;
+        dashPressed = false;
+        return pressed;
     }
 }
