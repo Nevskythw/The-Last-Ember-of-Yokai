@@ -170,27 +170,31 @@ public class AkariMovement : MonoBehaviour
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
         }
-        else if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && (isWallClinging || rb.linearVelocity.y <= 0f))
+        else if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall)
         {
             Vector2 velocity = rb.linearVelocity;
 
             bool pressingAwayFromWall = inputReader.MoveInput.x * wallCheck.WallDirection < -0.1f;
 
-            if (pressingAwayFromWall)
+            if (isWallClinging)
             {
-                // Wall kick: jump away from the wall.
+                // During cling, always allow a horizontal wall jump.
                 velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
                 velocity.y = wallJumpForce.y;
 
                 facingDirection = -wallCheck.WallDirection;
             }
-            else
+            else if (velocity.y < 0f)
             {
-                // Upward wall jump: climb alongside the wall.
+                // Only allow upward wall jumps while sliding.
                 velocity.x = 0f;
                 velocity.y = upwardWallJumpForce;
 
                 facingDirection = wallCheck.WallDirection;
+            }
+            else
+            {
+                return;
             }
 
             rb.linearVelocity = velocity;
