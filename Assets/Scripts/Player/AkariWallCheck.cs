@@ -8,21 +8,35 @@ public class AkariWallCheck : MonoBehaviour
     [SerializeField] private LayerMask wallLayer;
 
     public bool IsTouchingWall { get; private set; }
+    public int WallDirection { get; private set; }
 
     public void CheckWall(int facingDirection)
     {
-        Vector2 direction = new Vector2(facingDirection, 0f);
+        Vector2 rightPosition =
+            (Vector2)transform.position + checkOffset;
 
-        Vector2 checkPosition =
+        Vector2 leftPosition =
             (Vector2)transform.position +
-            new Vector2(checkOffset.x * facingDirection, checkOffset.y);
+            new Vector2(-checkOffset.x, checkOffset.y);
 
-        IsTouchingWall = Physics2D.OverlapBox(
-            checkPosition,
-            checkSize,
-            0f,
-            wallLayer
+        bool touchingRight = Physics2D.OverlapBox(
+            rightPosition, checkSize, 0f, wallLayer
         );
+
+        bool touchingLeft = Physics2D.OverlapBox(
+            leftPosition, checkSize, 0f, wallLayer
+        );
+
+        IsTouchingWall = touchingRight || touchingLeft;
+
+        if (touchingRight && touchingLeft)
+            WallDirection = facingDirection;
+        else if (touchingRight)
+            WallDirection = 1;
+        else if (touchingLeft)
+            WallDirection = -1;
+        else
+            WallDirection = 0;
     }
 
     private void OnDrawGizmosSelected()

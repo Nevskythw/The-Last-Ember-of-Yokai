@@ -9,14 +9,17 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float deceleration = 80f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpForce = 12f;
+    [SerializeField] private float jumpForce = 23f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
+    [SerializeField] private float fallGravityMultiplier = 1.67f;
+    [SerializeField] private float maxFallSpeed = 25f;
 
     [Header("Wall Movement")]
     [SerializeField] private float wallSlideSpeed = 2.5f;
     [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
+    [SerializeField] private float upwardWallJumpForce = 18f;
     [SerializeField] private float wallJumpLockTime = 0.15f;
 
     [Header("References")]
@@ -43,10 +46,10 @@ public class AkariMovement : MonoBehaviour
 
     private void Awake()
     {
-        defaultGravityScale = rb.gravityScale;
-
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
+
+        defaultGravityScale = rb.gravityScale;
 
         if (inputReader == null)
             inputReader = GetComponent<AkariInputReader>();
@@ -85,6 +88,7 @@ public class AkariMovement : MonoBehaviour
         HandleHorizontalMovement(ref velocity);
         HandleWallSlide(ref velocity);
         HandleJumpCut(ref velocity);
+        HandleBetterGravity(ref velocity);
 
         rb.linearVelocity = velocity;
     }
@@ -151,16 +155,35 @@ public class AkariMovement : MonoBehaviour
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
         }
-        else if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall)
+        else if (
+            wallCheck.IsTouchingWall &&
+            rb.linearVelocity.y <= 0f
+        )
         {
             Vector2 velocity = rb.linearVelocity;
 
-            velocity.x = -facingDirection * wallJumpForce.x;
-            velocity.y = wallJumpForce.y;
+            bool pressingAwayFromWall =
+                inputReader.MoveInput.x * wallCheck.WallDirection < -0.1f;
+
+            if (pressingAwayFromWall)
+            {
+                // Wall kick: jump away from the wall.
+                velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
+                velocity.y = wallJumpForce.y;
+
+                facingDirection = -wallCheck.WallDirection;
+            }
+            else
+            {
+                // Upward wall jump: climb alongside the wall.
+                velocity.x = 0f;
+                velocity.y = upwardWallJumpForce;
+
+                facingDirection = wallCheck.WallDirection;
+            }
 
             rb.linearVelocity = velocity;
 
-            facingDirection *= -1;
             jumpBufferCounter = 0f;
             wallJumpLockCounter = wallJumpLockTime;
         }
@@ -186,9 +209,6 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallSlide(ref Vector2 velocity)
     {
-        bool pressingTowardWall =
-            inputReader.MoveInput.x * facingDirection > 0.1f;
-
         bool canInteractWithWall =
             !groundCheck.IsGrounded &&
             wallCheck.IsTouchingWall &&
@@ -200,22 +220,12 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        if (pressingTowardWall)
-        {
-            // Completely disable gravity while clinging.
-            rb.gravityScale = 0f;
-            velocity.y = 0f;
-        }
-        else
-        {
-            // Restore gravity while sliding.
-            rb.gravityScale = defaultGravityScale;
+        rb.gravityScale = defaultGravityScale;
 
-            velocity.y = Mathf.Max(
-                velocity.y,
-                -wallSlideSpeed
-            );
-        }
+        velocity.y = Mathf.Max(
+            velocity.y,
+            -wallSlideSpeed
+        );
     }
 
     private void HandleJumpCut(ref Vector2 velocity)
@@ -228,6 +238,23 @@ public class AkariMovement : MonoBehaviour
             }
 
             jumpCutQueued = false;
+        }
+    }
+
+    private void HandleBetterGravity(ref Vector2 velocity)
+    {
+        if (velocity.y < 0f)
+        {
+            rb.gravityScale = defaultGravityScale * fallGravityMultiplier;
+
+            velocity.y = Mathf.Max(
+                velocity.y,
+                -maxFallSpeed
+            );
+        }
+        else
+        {
+            rb.gravityScale = defaultGravityScale;
         }
     }
 }
