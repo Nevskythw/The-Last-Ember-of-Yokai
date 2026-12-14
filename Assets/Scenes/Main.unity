@@ -265,6 +265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1074715741}
+  - component: {fileID: 1074715742}
   m_Layer: 0
   m_Name: GroundCheck
   m_TagString: Untagged
@@ -287,6 +288,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1074854807}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1074715742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074715740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61e54661f6c4f1344846be7425045db4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariGroundCheck
+  checkSize: {x: 0.75, y: 0.12}
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &1074854806
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,6 +315,8 @@ GameObject:
   - component: {fileID: 1074854807}
   - component: {fileID: 1074854809}
   - component: {fileID: 1074854808}
+  - component: {fileID: 1074854811}
+  - component: {fileID: 1074854810}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -386,6 +405,35 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &1074854810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074854806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c972425de5c1bd41982f62c7730f7c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariMovement
+  moveSpeed: 7.5
+  jumpForce: 12
+  rb: {fileID: 0}
+  inputReader: {fileID: 0}
+  groundCheck: {fileID: 1074715742}
+--- !u!114 &1074854811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1074854806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7cc9c96da20fa64587296f6c95a535a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariInputReader
 --- !u!1 &1715274763
 GameObject:
   m_ObjectHideFlags: 0
@@ -475,7 +523,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1736094773}
   m_Layer: 0
-  m_Name: VIsuals
+  m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
