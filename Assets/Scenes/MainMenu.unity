@@ -340,8 +340,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONTROLS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -832,8 +832,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: SETTINGS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 7ae78b9812dc5714c85c177ae04e0a59, type: 2}
-  m_sharedMaterial: {fileID: -865864205188563611, guid: 7ae78b9812dc5714c85c177ae04e0a59, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1086,7 +1086,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1174,8 +1174,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: AUDIO
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1652,8 +1652,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Resolution
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1790,7 +1790,7 @@ MonoBehaviour:
   m_text: 'Spirit Step: Left Shift'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2582,7 +2582,7 @@ MonoBehaviour:
   m_text: Music Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2869,7 +2869,7 @@ MonoBehaviour:
   m_text: 'Movement: WASD'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3127,8 +3127,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Option A
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 0}
-  m_sharedMaterial: {fileID: 0}
+  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3720,7 +3720,7 @@ MonoBehaviour:
   m_text: BACK
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4079,7 +4079,7 @@ MonoBehaviour:
   m_text: 'Jump: Space'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4302,7 +4302,7 @@ MonoBehaviour:
   m_text: Master Volume
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5237,7 +5237,7 @@ MonoBehaviour:
   m_text: Restore Defaults
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5570,7 +5570,7 @@ MonoBehaviour:
   m_text: Sound Effects
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_sharedMaterial: {fileID: -4340424791047770023, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6288,7 +6288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6683,8 +6683,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: DISPLAY
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
-  m_sharedMaterial: {fileID: -7270312235252827090, guid: ef0c9ace2d68edc43b351368496073ce, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
