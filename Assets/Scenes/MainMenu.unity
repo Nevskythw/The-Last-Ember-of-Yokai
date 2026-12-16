@@ -1791,7 +1791,7 @@ MonoBehaviour:
   - actionName: Dash
     button: {fileID: 1173377463}
     keyText: {fileID: 1682675712}
-  restoreDefaultsButton: {fileID: 1170217496}
+  restoreDefaultsButton: {fileID: 0}
 --- !u!1 &414376713
 GameObject:
   m_ObjectHideFlags: 0
