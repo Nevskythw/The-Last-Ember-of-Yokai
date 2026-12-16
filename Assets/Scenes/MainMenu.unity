@@ -1575,6 +1575,7 @@ GameObject:
   - component: {fileID: 383702125}
   - component: {fileID: 383702127}
   - component: {fileID: 383702126}
+  - component: {fileID: 383702128}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -1643,6 +1644,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 383702124}
   m_CullTransparentMesh: 1
+--- !u!114 &383702128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383702124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 941f36781947a884c81265c6a732e708, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplaySettingsController
+  resolutionDropdown: {fileID: 1845542632}
+  fullscreenToggle: {fileID: 1075433357}
 --- !u!1 &387776549
 GameObject:
   m_ObjectHideFlags: 0
@@ -1659,7 +1674,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &387776550
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9181,7 +9196,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1935341994
 RectTransform:
   m_ObjectHideFlags: 0
