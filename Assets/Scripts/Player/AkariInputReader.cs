@@ -22,17 +22,12 @@ public class AkariInputReader : MonoBehaviour
         );
 
         moveAction.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/w")
-            .With("Down", "<Keyboard>/s")
-            .With("Left", "<Keyboard>/a")
-            .With("Right", "<Keyboard>/d");
+            .With("Up", $"<Keyboard>/{KeybindSettings.Up}")
+            .With("Down", $"<Keyboard>/{KeybindSettings.Down}")
+            .With("Left", $"<Keyboard>/{KeybindSettings.Left}")
+            .With("Right", $"<Keyboard>/{KeybindSettings.Right}");
 
-        moveAction.AddCompositeBinding("2DVector")
-            .With("Up", "<Keyboard>/upArrow")
-            .With("Down", "<Keyboard>/downArrow")
-            .With("Left", "<Keyboard>/leftArrow")
-            .With("Right", "<Keyboard>/rightArrow");
-
+        // Keep gamepad movement.
         moveAction.AddBinding("<Gamepad>/leftStick");
         moveAction.AddBinding("<Gamepad>/dpad");
 
@@ -41,18 +36,18 @@ public class AkariInputReader : MonoBehaviour
             InputActionType.Button
         );
 
-        jumpAction.AddBinding("<Keyboard>/space");
+        jumpAction.AddBinding($"<Keyboard>/{KeybindSettings.Jump}");
         jumpAction.AddBinding("<Gamepad>/buttonSouth");
 
         jumpAction.started += OnJumpStarted;
         jumpAction.canceled += OnJumpCanceled;
 
         dashAction = new InputAction(
-            "Spirit Step",
+            "Dash",
             InputActionType.Button
         );
 
-        dashAction.AddBinding("<Keyboard>/leftShift");
+        dashAction.AddBinding($"<Keyboard>/{KeybindSettings.Dash}");
         dashAction.AddBinding("<Gamepad>/rightShoulder");
 
         dashAction.started += OnDashStarted;
