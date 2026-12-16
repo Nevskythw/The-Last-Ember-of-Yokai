@@ -97,4 +97,15 @@ public class AudioSettingsController : MonoBehaviour
     {
         label.text = Mathf.RoundToInt(value * 100f) + "%";
     }
+
+    public void RestoreDefaults()
+    {
+        masterVolumeSlider.SetValueWithoutNotify(1f);
+        musicVolumeSlider.SetValueWithoutNotify(1f);
+        sfxVolumeSlider.SetValueWithoutNotify(1f);
+
+        SetMasterVolume(1f);
+        SetMusicVolume(1f);
+        SetSFXVolume(1f);
+    }
 }

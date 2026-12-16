@@ -145,4 +145,27 @@ public class DisplaySettingsController : MonoBehaviour
         PlayerPrefs.SetInt(FullscreenKey, fullscreen ? 1 : 0);
         PlayerPrefs.Save();
     }
+
+    public void RestoreDefaults()
+    {
+        Resolution nativeResolution = Screen.currentResolution;
+        int selectedIndex = 0;
+
+        for (int i = 0; i < availableResolutions.Count; i++)
+        {
+            if (availableResolutions[i].width == nativeResolution.width &&
+                availableResolutions[i].height == nativeResolution.height)
+            {
+                selectedIndex = i;
+                break;
+            }
+        }
+
+        resolutionDropdown.SetValueWithoutNotify(selectedIndex);
+        resolutionDropdown.RefreshShownValue();
+
+        fullscreenToggle.SetIsOnWithoutNotify(true);
+
+        ApplyDisplaySettings(selectedIndex, true);
+    }
 }

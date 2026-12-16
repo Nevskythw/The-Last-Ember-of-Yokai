@@ -1578,6 +1578,7 @@ GameObject:
   - component: {fileID: 383702128}
   - component: {fileID: 383702129}
   - component: {fileID: 383702130}
+  - component: {fileID: 383702131}
   m_Layer: 5
   m_Name: SettingsPanel
   m_TagString: Untagged
@@ -1692,6 +1693,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PerformanceSettingsController
   showFPSToggle: {fileID: 1067141109}
+--- !u!114 &383702131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 383702124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d68e31d2fbe3a204fafa7e0d4a4cb0cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsDefaultsController
+  restoreDefaultsButton: {fileID: 1170217496}
+  keybindController: {fileID: 387776551}
+  displayController: {fileID: 383702128}
+  audioController: {fileID: 383702129}
+  performanceController: {fileID: 383702130}
 --- !u!1 &387776549
 GameObject:
   m_ObjectHideFlags: 0

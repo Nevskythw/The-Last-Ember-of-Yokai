@@ -28,4 +28,12 @@ public class PerformanceSettingsController : MonoBehaviour
         PlayerPrefs.SetInt(ShowFPSKey, isEnabled ? 1 : 0);
         PlayerPrefs.Save();
     }
+
+    public void RestoreDefaults()
+    {
+        showFPSToggle.SetIsOnWithoutNotify(true);
+
+        PlayerPrefs.SetInt(ShowFPSKey, 1);
+        PlayerPrefs.Save();
+    }
 }

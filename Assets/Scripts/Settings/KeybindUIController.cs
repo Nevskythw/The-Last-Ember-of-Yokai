@@ -126,7 +126,7 @@ public class KeybindUIController : MonoBehaviour
             rebindOperation.Cancel();
     }
 
-    private void RestoreDefaults()
+    public void RestoreDefaults()
     {
         CancelRebind();
         KeybindSettings.RestoreDefaults();
