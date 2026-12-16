@@ -823,7 +823,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 1.8
+  orthographic size: 11.25
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -871,7 +871,7 @@ MonoBehaviour:
   followOffset: {x: 0, y: -0.5}
   followSmoothTime: 0.15
   lookAheadDistance: 1.5
-  lookAheadSmoothTime: 0.2
+  lookAheadSmoothTime: 0.5
   movementThreshold: 0.1
   cameraBounds: {fileID: 9870130}
 --- !u!114 &519420034
@@ -887,11 +887,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.PixelPerfectCamera
   m_ComponentVersion: 1
-  m_AssetsPPU: 100
+  m_AssetsPPU: 16
   m_RefResolutionX: 640
   m_RefResolutionY: 360
   m_CropFrame: 0
-  m_GridSnapping: 0
+  m_GridSnapping: 1
   m_FilterMode: 0
   m_UpscaleRT: 0
   m_PixelSnapping: 0
