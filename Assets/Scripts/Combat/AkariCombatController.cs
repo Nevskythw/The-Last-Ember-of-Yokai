@@ -30,6 +30,8 @@ public class AkariCombatController : MonoBehaviour
 
     private void Update()
     {
+        attackHitbox.SetFacingDirection(movement.FacingDirection);
+
         if (isAttacking)
             return;
 
