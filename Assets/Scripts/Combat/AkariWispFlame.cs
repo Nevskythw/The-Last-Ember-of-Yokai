@@ -10,7 +10,7 @@ public class AkariWispFlame : MonoBehaviour
 
     [Header("Wisp Flame Settings")]
     [SerializeField] private int damage = 8;
-    [SerializeField] private float fireCooldown = 0.35f;
+    [SerializeField] private float fireCooldown = 2.5f;
 
     private float nextFireTime;
 

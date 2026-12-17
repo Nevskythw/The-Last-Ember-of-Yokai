@@ -10,6 +10,7 @@ public class WispFlameProjectile : MonoBehaviour
     private Rigidbody2D rb;
     private int damage;
     private Vector2 direction;
+    private bool hasHit;
 
     private void Awake()
     {
@@ -29,12 +30,24 @@ public class WispFlameProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        IDamageable target = other.GetComponentInParent<IDamageable>();
-
-        if (target == null)
+        if (hasHit)
             return;
 
-        target.TakeDamage(damage);
-        Destroy(gameObject);
+        IDamageable target = other.GetComponentInParent<IDamageable>();
+
+        if (target != null)
+        {
+            hasHit = true;
+            target.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
+
+        // Ignore other trigger zones, but stop at solid obstacles.
+        if (!other.isTrigger)
+        {
+            hasHit = true;
+            Destroy(gameObject);
+        }
     }
 }
