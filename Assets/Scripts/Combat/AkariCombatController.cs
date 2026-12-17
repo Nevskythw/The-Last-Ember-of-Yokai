@@ -13,18 +13,25 @@ public class AkariCombatController : MonoBehaviour
     [SerializeField] private int secondAttackDamage = 12;
     [SerializeField] private int thirdAttackDamage = 16;
 
-    [Header("Attack Timing")]
+    [Header("Falling Moon Damage")]
+    [SerializeField] private int heavyAttackDamage = 25;
+
+    [Header("Light Attack Timing")]
     [SerializeField] private float startupDuration = 0.12f;
     [SerializeField] private float hitDuration = 0.12f;
     [SerializeField] private float recoveryDuration = 0.18f;
 
+    [Header("Heavy Attack Timing")]
+    [SerializeField] private float heavyStartupDuration = 0.3f;
+    [SerializeField] private float heavyHitDuration = 0.16f;
+    [SerializeField] private float heavyRecoveryDuration = 0.4f;
+
     [Header("Combo Settings")]
     [SerializeField] private float comboInputWindow = 1f;
 
-    private float comboInputBufferTimer;
-
     private bool isAttacking;
-    private bool comboInputBuffered;
+    private bool lightInputBuffered;
+    private bool heavyInputBuffered;
 
     private void Awake()
     {
@@ -40,25 +47,25 @@ public class AkariCombatController : MonoBehaviour
 
     private void Update()
     {
-        if (!isAttacking)
+        if (isAttacking)
         {
             if (inputReader.ConsumeLightAttackPressed())
-                StartCoroutine(PerformLightCombo());
+                lightInputBuffered = true;
+
+            if (inputReader.ConsumeHeavyAttackPressed())
+                heavyInputBuffered = true;
 
             return;
         }
 
-        if (inputReader.ConsumeLightAttackPressed())
+        if (inputReader.ConsumeHeavyAttackPressed())
         {
-            comboInputBuffered = true;
-            comboInputBufferTimer = comboInputWindow;
+            StartCoroutine(PerformHeavyAttack());
+            return;
         }
 
-        if (comboInputBufferTimer > 0f)
-            comboInputBufferTimer -= Time.deltaTime;
-
-        if (comboInputBufferTimer <= 0f)
-            comboInputBuffered = false;
+        if (inputReader.ConsumeLightAttackPressed())
+            StartCoroutine(PerformLightCombo());
     }
 
     private IEnumerator PerformLightCombo()
@@ -76,34 +83,88 @@ public class AkariCombatController : MonoBehaviour
 
         for (int i = 0; i < damages.Length; i++)
         {
-            // Startup: Akari prepares the attack.
+            // Startup
             yield return new WaitForSeconds(startupDuration);
 
-            // Active: the hitbox can deal damage.
+            // Active
             attackHitbox.Activate(damages[i]);
-
             yield return new WaitForSeconds(hitDuration);
-
             attackHitbox.Deactivate();
 
-            // Recovery: wait for the next combo input.
+            // Recovery
             yield return new WaitForSeconds(recoveryDuration);
 
-            bool continueCombo = comboInputBuffered;
-
-            comboInputBuffered = false;
-            comboInputBufferTimer = 0f;
-
-            if (!continueCombo)
+            // No branching after the final light hit.
+            if (i >= damages.Length - 1)
                 break;
+
+            // Wait for either a light or heavy attack input.
+            float remainingWindow = comboInputWindow;
+
+            while (remainingWindow > 0f &&
+                   !lightInputBuffered &&
+                   !heavyInputBuffered)
+            {
+                remainingWindow -= Time.deltaTime;
+                yield return null;
+            }
+
+            // Heavy attack takes priority over the next light hit.
+            if (heavyInputBuffered)
+            {
+                lightInputBuffered = false;
+                heavyInputBuffered = false;
+
+                yield return PerformHeavyAttackSequence();
+                break;
+            }
+
+            if (lightInputBuffered)
+            {
+                lightInputBuffered = false;
+                continue;
+            }
+
+            break;
         }
 
+        FinishAttack();
+    }
+
+    private IEnumerator PerformHeavyAttack()
+    {
+        isAttacking = true;
+        movement.SetCombatLocked(true);
+        movement.SetAttackingAnimation(true);
+
+        yield return PerformHeavyAttackSequence();
+
+        FinishAttack();
+    }
+
+    private IEnumerator PerformHeavyAttackSequence()
+    {
+        // Startup
+        yield return new WaitForSeconds(heavyStartupDuration);
+
+        // Active
+        attackHitbox.Activate(heavyAttackDamage);
+        yield return new WaitForSeconds(heavyHitDuration);
+        attackHitbox.Deactivate();
+
+        // Recovery
+        yield return new WaitForSeconds(heavyRecoveryDuration);
+    }
+
+    private void FinishAttack()
+    {
         attackHitbox.Deactivate();
 
         movement.SetCombatLocked(false);
         movement.SetAttackingAnimation(false);
 
-        comboInputBuffered = false;
+        lightInputBuffered = false;
+        heavyInputBuffered = false;
         isAttacking = false;
     }
 }
