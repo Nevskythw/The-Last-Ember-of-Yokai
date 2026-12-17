@@ -43,6 +43,7 @@ public class AkariCombatController : MonoBehaviour
     {
         isAttacking = true;
         movement.SetCombatLocked(true);
+        movement.SetAttackingAnimation(true);
 
         // Startup: the attack is preparing.
         yield return new WaitForSeconds(startupDuration);
@@ -58,6 +59,7 @@ public class AkariCombatController : MonoBehaviour
         yield return new WaitForSeconds(recoveryDuration);
 
         movement.SetCombatLocked(false);
+        movement.SetAttackingAnimation(false);
         isAttacking = false;
     }
 }

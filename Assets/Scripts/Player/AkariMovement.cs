@@ -318,4 +318,12 @@ public class AkariMovement : MonoBehaviour
     {
         combatLocked = locked;
     }
+
+    public void SetAttackingAnimation(bool attacking)
+    {
+        if (animator == null)
+            return;
+
+        animator.SetBool("IsAttacking", attacking);
+    }
 }
