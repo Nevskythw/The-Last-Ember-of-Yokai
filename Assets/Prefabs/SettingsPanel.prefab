@@ -4009,6 +4009,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99c602b45edab384ba69a465da4a7b94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeybindUIController
+  inputActionsAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   keybinds:
   - actionName: Up
     button: {fileID: 3563875816511442301}
