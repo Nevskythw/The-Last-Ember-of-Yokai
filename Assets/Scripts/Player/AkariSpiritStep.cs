@@ -15,7 +15,6 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariMovement movement;
     [SerializeField] private Transform visuals;
-    [SerializeField] private ParticleSystem dashEffect;
 
     private float defaultGravityScale;
 
@@ -130,12 +129,6 @@ public class AkariSpiritStep : MonoBehaviour
 
         rb.gravityScale = 0f;
 
-        if (!offensive && visuals != null)
-            visuals.gameObject.SetActive(false);
-
-        if (dashEffect != null)
-            dashEffect.Play();
-
         float elapsed = 0f;
 
         while (elapsed < dashDuration)
@@ -148,17 +141,6 @@ public class AkariSpiritStep : MonoBehaviour
 
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = defaultGravityScale;
-
-        if (dashEffect != null)
-        {
-            dashEffect.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmitting
-            );
-        }
-
-        if (!offensive && visuals != null)
-            visuals.gameObject.SetActive(true);
 
         isDashing = false;
         isOffensiveDashing = false;
@@ -195,17 +177,6 @@ public class AkariSpiritStep : MonoBehaviour
                 rb.linearVelocity = Vector2.zero;
 
             rb.gravityScale = defaultGravityScale;
-        }
-
-        if (visuals != null)
-            visuals.gameObject.SetActive(true);
-
-        if (dashEffect != null)
-        {
-            dashEffect.Stop(
-                true,
-                ParticleSystemStopBehavior.StopEmitting
-            );
         }
 
         isDashing = false;
