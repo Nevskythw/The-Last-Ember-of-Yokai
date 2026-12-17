@@ -26,6 +26,8 @@ public class AkariInputReader : MonoBehaviour
     private bool soulRendPressed;
     private bool passingReaperPressed;
 
+    private bool IsGamePaused => Time.timeScale == 0f;
+
     private void Awake()
     {
         if (spiritStep == null)
@@ -123,11 +125,35 @@ public class AkariInputReader : MonoBehaviour
 
     private void Update()
     {
+        if (IsGamePaused)
+        {
+            MoveInput = Vector2.zero;
+            ClearBufferedInputs();
+            return;
+        }
+
         MoveInput = moveAction.ReadValue<Vector2>();
+    }
+
+    private void ClearBufferedInputs()
+    {
+        JumpHeld = false;
+
+        jumpPressed = false;
+        jumpReleased = false;
+        dashPressed = false;
+        lightAttackPressed = false;
+        heavyAttackPressed = false;
+        wispFlamePressed = false;
+        soulRendPressed = false;
+        passingReaperPressed = false;
     }
 
     private void OnJumpStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         JumpHeld = true;
         jumpPressed = true;
     }
@@ -135,16 +161,26 @@ public class AkariInputReader : MonoBehaviour
     private void OnJumpCanceled(InputAction.CallbackContext context)
     {
         JumpHeld = false;
+
+        if (IsGamePaused)
+            return;
+
         jumpReleased = true;
     }
 
     private void OnDashStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         dashPressed = true;
     }
 
     private void OnLightAttackStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         if (dashPressed || (spiritStep != null && spiritStep.IsDashing))
         {
             passingReaperPressed = true;
@@ -156,16 +192,25 @@ public class AkariInputReader : MonoBehaviour
 
     private void OnHeavyAttackStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         heavyAttackPressed = true;
     }
 
     private void OnWispFlameStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         wispFlamePressed = true;
     }
 
     private void OnSoulRendStarted(InputAction.CallbackContext context)
     {
+        if (IsGamePaused)
+            return;
+
         soulRendPressed = true;
     }
 
