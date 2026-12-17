@@ -22,7 +22,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float upwardWallJumpForce = 18f;
     [SerializeField] private float wallJumpLockTime = 0.15f;
 
-    [SerializeField] private bool isWallClinging;
+    private bool isWallClinging;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
