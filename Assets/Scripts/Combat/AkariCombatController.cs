@@ -148,6 +148,8 @@ public class AkariCombatController : MonoBehaviour
             yield return null;
 
         FinishAttack();
+
+        spiritStep.EndPassingReaper();
     }
 
     private IEnumerator PerformLightCombo()

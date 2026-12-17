@@ -38,7 +38,7 @@ public class AkariSpiritStep : MonoBehaviour
     // Future damage systems can check this property.
     public bool IsInvulnerable => isDashing && !isOffensiveDashing;
 
-    public bool CanStartDash => !isDashing && !isRecovering && (groundCheck.IsGrounded || !hasUsedAirDash);
+    public bool CanStartDash => !isDashing && !isRecovering && !passingReaperQueued && (groundCheck.IsGrounded || !hasUsedAirDash);
 
     private void Awake()
     {
@@ -70,7 +70,7 @@ public class AkariSpiritStep : MonoBehaviour
 
     private void TryDash()
     {
-        if (isDashing || isRecovering)
+        if (!CanStartDash)
             return;
 
         bool isGrounded = groundCheck.IsGrounded;
@@ -175,7 +175,6 @@ public class AkariSpiritStep : MonoBehaviour
         yield return new WaitForSeconds(reformationDuration);
 
         isPassingReaperExiting = false;
-        passingReaperQueued = false;
         passingReaperAttackFinished = false;
 
         isRecovering = false;
@@ -211,6 +210,9 @@ public class AkariSpiritStep : MonoBehaviour
 
         isDashing = false;
         isRecovering = false;
+        passingReaperQueued = false;
+        passingReaperAttackFinished = false;
+        isPassingReaperExiting = false;
     }
 
     public void QueuePassingReaperAttack()
@@ -225,5 +227,12 @@ public class AkariSpiritStep : MonoBehaviour
     public void CompletePassingReaperAttack()
     {
         passingReaperAttackFinished = true;
+    }
+
+    public void EndPassingReaper()
+    {
+        passingReaperQueued = false;
+        passingReaperAttackFinished = false;
+        isPassingReaperExiting = false;
     }
 }
