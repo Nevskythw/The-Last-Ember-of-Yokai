@@ -21,9 +21,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
     [SerializeField] private float upwardWallJumpForce = 18f;
     [SerializeField] private float wallJumpLockTime = 0.15f;
-    [SerializeField] private float wallClingDuration = 0.25f;
 
-    private float wallClingCounter;
     private bool isWallClinging;
 
     [Header("References")]
@@ -81,15 +79,6 @@ public class AkariMovement : MonoBehaviour
         groundCheck.CheckGrounded();
         wallCheck.CheckWall(facingDirection);
 
-        if (groundCheck.IsGrounded || !wallCheck.IsTouchingWall)
-        {
-            wallClingCounter = wallClingDuration;
-        }
-        else if (wallClingCounter > 0f)
-        {
-            wallClingCounter -= Time.fixedDeltaTime;
-        }
-
         if (spiritStep != null && spiritStep.IsDashing)
             return;
 
@@ -114,14 +103,10 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleFacingDirection()
     {
-        bool interactingWithWall =
-            !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall &&
-            rb.linearVelocity.y <= 0f;
+        bool interactingWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
 
         if (interactingWithWall)
         {
-            // Always face away from the wall while sliding or clinging.
             facingDirection = -wallCheck.WallDirection;
         }
         else
@@ -136,11 +121,7 @@ public class AkariMovement : MonoBehaviour
 
         if (visuals != null)
         {
-            visuals.localScale = new Vector3(
-                initialVisualScale.x * facingDirection,
-                initialVisualScale.y,
-                initialVisualScale.z
-            );
+            visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
         }
     }
 
@@ -178,46 +159,52 @@ public class AkariMovement : MonoBehaviour
         if (jumpBufferCounter <= 0f)
             return;
 
+        // Prevent another jump immediately after a wall jump.
+        if (wallJumpLockCounter > 0f)
+        {
+            jumpBufferCounter = 0f;
+            return;
+        }
+
+        Vector2 velocity = rb.linearVelocity;
+
+        // Wall jump takes priority over coyote time.
+        if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
+        {
+            bool pressingUp = inputReader.MoveInput.y > 0.5f;
+
+            if (pressingUp)
+            {
+                // Space + W: jump upwards.
+                velocity.x = 0f;
+                velocity.y = upwardWallJumpForce;
+            }
+            else
+            {
+                // Space alone: jump away from the wall.
+                velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
+                velocity.y = wallJumpForce.y;
+            }
+
+            facingDirection = -wallCheck.WallDirection;
+
+            rb.linearVelocity = velocity;
+
+            jumpBufferCounter = 0f;
+            coyoteCounter = 0f;
+            wallJumpLockCounter = wallJumpLockTime;
+
+            return;
+        }
+
+        // Normal jump.
         if (groundCheck.IsGrounded || coyoteCounter > 0f)
         {
-            Vector2 velocity = rb.linearVelocity;
             velocity.y = jumpForce;
             rb.linearVelocity = velocity;
 
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
-        }
-        else if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall)
-        {
-            Vector2 velocity = rb.linearVelocity;
-
-            bool pressingAwayFromWall = inputReader.MoveInput.x * wallCheck.WallDirection < -0.1f;
-
-            if (isWallClinging)
-            {
-                // During cling, always allow a horizontal wall jump.
-                velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
-                velocity.y = wallJumpForce.y;
-
-                facingDirection = -wallCheck.WallDirection;
-            }
-            else if (velocity.y < 0f)
-            {
-                // Only allow upward wall jumps while sliding.
-                velocity.x = 0f;
-                velocity.y = upwardWallJumpForce;
-
-                facingDirection = wallCheck.WallDirection;
-            }
-            else
-            {
-                return;
-            }
-
-            rb.linearVelocity = velocity;
-
-            jumpBufferCounter = 0f;
-            wallJumpLockCounter = wallJumpLockTime;
         }
     }
 
@@ -250,14 +237,18 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallCling(ref Vector2 velocity)
     {
-        bool canCling = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && wallClingCounter > 0f;
+        bool pressingIntoWall = inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
+
+        bool canCling = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && pressingIntoWall;
 
         isWallClinging = canCling;
 
         if (isWallClinging)
         {
-            velocity.y = 0f;
-            rb.gravityScale = 0f;
+            // Clinging slows the fall instead of stopping it.
+            rb.gravityScale = defaultGravityScale;
+
+            velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed * 0.5f);
         }
     }
 
