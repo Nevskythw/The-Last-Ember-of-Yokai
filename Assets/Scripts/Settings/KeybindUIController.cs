@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -12,6 +13,8 @@ public class KeybindUIController : MonoBehaviour
         public string actionName;
         public Button button;
         public TMP_Text keyText;
+
+        [NonSerialized] public UnityAction clickListener;
     }
 
     [Header("Keybind Buttons")]
@@ -28,8 +31,11 @@ public class KeybindUIController : MonoBehaviour
     {
         foreach (KeybindEntry entry in keybinds)
         {
-            if (entry.button != null)
-                entry.button.onClick.AddListener(() => StartRebind(entry));
+            if (entry.button == null)
+                continue;
+
+            entry.clickListener = () => StartRebind(entry);
+            entry.button.onClick.AddListener(entry.clickListener);
         }
 
         if (restoreDefaultsButton != null)
@@ -44,8 +50,8 @@ public class KeybindUIController : MonoBehaviour
 
         foreach (KeybindEntry entry in keybinds)
         {
-            if (entry.button != null)
-                entry.button.onClick.RemoveAllListeners();
+            if (entry.button != null && entry.clickListener != null)
+                entry.button.onClick.RemoveListener(entry.clickListener);
         }
 
         if (restoreDefaultsButton != null)
@@ -60,27 +66,29 @@ public class KeybindUIController : MonoBehaviour
         currentEntry = entry;
         entry.keyText.text = "PRESS A KEY";
 
-        rebindAction = new InputAction(
-            "Key Rebind",
-            InputActionType.PassThrough,
-            "<Keyboard>/*"
-        );
+        rebindAction = new InputAction("Key Rebind", InputActionType.PassThrough);
+        rebindAction.AddBinding("<Keyboard>/*");
+
+        if (entry.actionName == "LightAttack" ||
+            entry.actionName == "HeavyAttack")
+        {
+            rebindAction.AddBinding("<Mouse>/leftButton");
+            rebindAction.AddBinding("<Mouse>/rightButton");
+        }
 
         rebindOperation = rebindAction.PerformInteractiveRebinding()
-            .WithControlsHavingToMatchPath("<Keyboard>")
             .WithCancelingThrough("<Keyboard>/escape")
             .OnComplete(operation =>
             {
-                string path = operation.selectedControl.path;
-                string newKey = path.Substring(path.LastIndexOf('/') + 1);
+                string newBinding = operation.selectedControl.path;
 
-                if (IsKeyAlreadyUsed(newKey, currentEntry))
+                if (IsBindingAlreadyUsed(newBinding, currentEntry))
                 {
                     currentEntry.keyText.text = "IN USE";
                 }
                 else
                 {
-                    KeybindSettings.SetKey(currentEntry.actionName, newKey);
+                    KeybindSettings.SetKey(currentEntry.actionName, newBinding);
                     RefreshLabel(currentEntry);
                 }
 
@@ -95,14 +103,14 @@ public class KeybindUIController : MonoBehaviour
         rebindOperation.Start();
     }
 
-    private bool IsKeyAlreadyUsed(string key, KeybindEntry ignoredEntry)
+    private bool IsBindingAlreadyUsed(string bindingPath, KeybindEntry ignoredEntry)
     {
         foreach (KeybindEntry entry in keybinds)
         {
             if (entry == ignoredEntry)
                 continue;
 
-            if (GetKey(entry.actionName) == key)
+            if (GetBinding(entry.actionName) == bindingPath)
                 return true;
         }
 
@@ -144,15 +152,13 @@ public class KeybindUIController : MonoBehaviour
         if (entry.keyText == null)
             return;
 
-        string key = GetKey(entry.actionName);
-
         entry.keyText.text = InputControlPath.ToHumanReadableString(
-            "<Keyboard>/" + key,
+            GetBinding(entry.actionName),
             InputControlPath.HumanReadableStringOptions.OmitDevice
         ).ToUpper();
     }
 
-    private string GetKey(string action)
+    private string GetBinding(string action)
     {
         return action switch
         {
@@ -162,6 +168,10 @@ public class KeybindUIController : MonoBehaviour
             "Right" => KeybindSettings.Right,
             "Jump" => KeybindSettings.Jump,
             "Dash" => KeybindSettings.Dash,
+            "LightAttack" => KeybindSettings.LightAttack,
+            "HeavyAttack" => KeybindSettings.HeavyAttack,
+            "WispFlame" => KeybindSettings.WispFlame,
+            "SoulRend" => KeybindSettings.SoulRend,
             _ => ""
         };
     }

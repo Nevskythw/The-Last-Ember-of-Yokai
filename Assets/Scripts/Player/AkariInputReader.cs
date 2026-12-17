@@ -11,50 +11,64 @@ public class AkariInputReader : MonoBehaviour
     private InputAction dashAction;
     private InputAction lightAttackAction;
     private InputAction heavyAttackAction;
+    private InputAction wispFlameAction;
+    private InputAction soulRendAction;
 
     private bool jumpPressed;
     private bool jumpReleased;
     private bool dashPressed;
     private bool lightAttackPressed;
     private bool heavyAttackPressed;
+    private bool wispFlamePressed;
+    private bool soulRendPressed;
 
     private void Awake()
     {
         moveAction = new InputAction("Move", InputActionType.Value);
 
         moveAction.AddCompositeBinding("2DVector")
-            .With("Up", $"<Keyboard>/{KeybindSettings.Up}")
-            .With("Down", $"<Keyboard>/{KeybindSettings.Down}")
-            .With("Left", $"<Keyboard>/{KeybindSettings.Left}")
-            .With("Right", $"<Keyboard>/{KeybindSettings.Right}");
+            .With("Up", KeybindSettings.Up)
+            .With("Down", KeybindSettings.Down)
+            .With("Left", KeybindSettings.Left)
+            .With("Right", KeybindSettings.Right);
 
         moveAction.AddBinding("<Gamepad>/leftStick");
         moveAction.AddBinding("<Gamepad>/dpad");
 
         jumpAction = new InputAction("Jump", InputActionType.Button);
-        jumpAction.AddBinding($"<Keyboard>/{KeybindSettings.Jump}");
+        jumpAction.AddBinding(KeybindSettings.Jump);
         jumpAction.AddBinding("<Gamepad>/buttonSouth");
 
         jumpAction.started += OnJumpStarted;
         jumpAction.canceled += OnJumpCanceled;
 
         dashAction = new InputAction("Dash", InputActionType.Button);
-        dashAction.AddBinding($"<Keyboard>/{KeybindSettings.Dash}");
+        dashAction.AddBinding(KeybindSettings.Dash);
         dashAction.AddBinding("<Gamepad>/rightShoulder");
 
         dashAction.started += OnDashStarted;
 
         lightAttackAction = new InputAction("LightAttack", InputActionType.Button);
-        lightAttackAction.AddBinding("<Mouse>/leftButton");
+        lightAttackAction.AddBinding(KeybindSettings.LightAttack);
         lightAttackAction.AddBinding("<Gamepad>/buttonWest");
 
         lightAttackAction.started += OnLightAttackStarted;
 
         heavyAttackAction = new InputAction("HeavyAttack", InputActionType.Button);
-        heavyAttackAction.AddBinding("<Mouse>/rightButton");
+        heavyAttackAction.AddBinding(KeybindSettings.HeavyAttack);
         heavyAttackAction.AddBinding("<Gamepad>/buttonNorth");
 
         heavyAttackAction.started += OnHeavyAttackStarted;
+
+        wispFlameAction = new InputAction("WispFlame", InputActionType.Button);
+        wispFlameAction.AddBinding(KeybindSettings.WispFlame);
+
+        wispFlameAction.started += OnWispFlameStarted;
+
+        soulRendAction = new InputAction("SoulRend", InputActionType.Button);
+        soulRendAction.AddBinding(KeybindSettings.SoulRend);
+
+        soulRendAction.started += OnSoulRendStarted;
     }
 
     private void OnEnable()
@@ -64,6 +78,8 @@ public class AkariInputReader : MonoBehaviour
         dashAction.Enable();
         lightAttackAction.Enable();
         heavyAttackAction.Enable();
+        wispFlameAction.Enable();
+        soulRendAction.Enable();
     }
 
     private void OnDisable()
@@ -73,6 +89,8 @@ public class AkariInputReader : MonoBehaviour
         dashAction.Disable();
         lightAttackAction.Disable();
         heavyAttackAction.Disable();
+        wispFlameAction.Disable();
+        soulRendAction.Disable();
 
         JumpHeld = false;
     }
@@ -84,12 +102,16 @@ public class AkariInputReader : MonoBehaviour
         dashAction.started -= OnDashStarted;
         lightAttackAction.started -= OnLightAttackStarted;
         heavyAttackAction.started -= OnHeavyAttackStarted;
+        wispFlameAction.started -= OnWispFlameStarted;
+        soulRendAction.started -= OnSoulRendStarted;
 
         moveAction.Dispose();
         jumpAction.Dispose();
         dashAction.Dispose();
         lightAttackAction.Dispose();
         heavyAttackAction.Dispose();
+        wispFlameAction.Dispose();
+        soulRendAction.Dispose();
     }
 
     private void Update()
@@ -124,6 +146,16 @@ public class AkariInputReader : MonoBehaviour
         heavyAttackPressed = true;
     }
 
+    private void OnWispFlameStarted(InputAction.CallbackContext context)
+    {
+        wispFlamePressed = true;
+    }
+
+    private void OnSoulRendStarted(InputAction.CallbackContext context)
+    {
+        soulRendPressed = true;
+    }
+
     public bool ConsumeJumpPressed()
     {
         bool pressed = jumpPressed;
@@ -156,6 +188,20 @@ public class AkariInputReader : MonoBehaviour
     {
         bool pressed = heavyAttackPressed;
         heavyAttackPressed = false;
+        return pressed;
+    }
+
+    public bool ConsumeWispFlamePressed()
+    {
+        bool pressed = wispFlamePressed;
+        wispFlamePressed = false;
+        return pressed;
+    }
+
+    public bool ConsumeSoulRendPressed()
+    {
+        bool pressed = soulRendPressed;
+        soulRendPressed = false;
         return pressed;
     }
 }
