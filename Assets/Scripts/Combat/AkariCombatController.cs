@@ -74,6 +74,9 @@ public class AkariCombatController : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
+
         if (inputReader.ConsumePassingReaperPressed())
         {
             passingReaperInputPending = true;

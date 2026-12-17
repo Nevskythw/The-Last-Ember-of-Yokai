@@ -54,6 +54,9 @@ public class AkariSpiritStep : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
+
         // Landing refreshes Akari's air dash.
         if (groundCheck.IsGrounded)
         {
