@@ -10,25 +10,12 @@ public class AkariAttackHitbox : MonoBehaviour
     private int damage;
     private bool isActive;
 
-    private Vector3 initialLocalPosition;
-
     private void Awake()
     {
         hitbox = GetComponent<BoxCollider2D>();
 
-        initialLocalPosition = transform.localPosition;
-
         hitbox.isTrigger = true;
         hitbox.enabled = false;
-    }
-
-    public void SetFacingDirection(int direction)
-    {
-        Vector3 position = initialLocalPosition;
-
-        position.x = Mathf.Abs(initialLocalPosition.x) * direction;
-
-        transform.localPosition = position;
     }
 
     public void Activate(int attackDamage)
