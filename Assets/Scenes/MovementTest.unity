@@ -1206,6 +1206,7 @@ GameObject:
   m_Component:
   - component: {fileID: 449899916}
   - component: {fileID: 449899917}
+  - component: {fileID: 449899918}
   m_Layer: 6
   m_Name: AttackHitbox
   m_TagString: Untagged
@@ -1274,6 +1275,18 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.5, y: 1.5}
   m_EdgeRadius: 0
+--- !u!114 &449899918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 449899915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed37622ed7448ec429abdb8def933f8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariAttackHitbox
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
