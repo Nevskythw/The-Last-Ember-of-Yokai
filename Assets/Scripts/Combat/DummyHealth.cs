@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class DummyHealth : MonoBehaviour
+public class DummyHealth : MonoBehaviour, IDamageable
 {
     [Header("Health")]
     [SerializeField] private int maxHealth = 100;
