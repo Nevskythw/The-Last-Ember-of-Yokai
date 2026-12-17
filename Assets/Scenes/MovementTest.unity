@@ -3014,6 +3014,7 @@ MonoBehaviour:
   wallCheck: {fileID: 1778593359}
   visuals: {fileID: 1252934389}
   spiritStep: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3123,9 +3124,12 @@ MonoBehaviour:
   movement: {fileID: 1778593360}
   attackHitbox: {fileID: 449899918}
   lightAttackDamage: 10
+  secondAttackDamage: 12
+  thirdAttackDamage: 16
   startupDuration: 0.12
   hitDuration: 0.12
   recoveryDuration: 0.18
+  comboInputWindow: 1
 --- !u!1 &1826438213
 GameObject:
   m_ObjectHideFlags: 0

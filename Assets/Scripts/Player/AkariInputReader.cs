@@ -5,6 +5,7 @@ public class AkariInputReader : MonoBehaviour
 {
     public Vector2 MoveInput { get; private set; }
     public bool JumpHeld { get; private set; }
+    public bool LightAttackHeld => lightAttackAction != null && lightAttackAction.IsPressed();
 
     private InputAction moveAction;
     private InputAction jumpAction;
