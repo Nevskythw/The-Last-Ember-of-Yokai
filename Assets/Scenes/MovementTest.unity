@@ -4836,6 +4836,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7cc9c96da20fa64587296f6c95a535a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariInputReader
+  inputActionsAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!70 &1778593362
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

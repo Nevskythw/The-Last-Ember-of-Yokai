@@ -3,10 +3,19 @@ using UnityEngine.InputSystem;
 
 public class AkariInputReader : MonoBehaviour
 {
+    [Header("Input Actions")]
+    [SerializeField] private InputActionAsset inputActionsAsset;
+
     public Vector2 MoveInput { get; private set; }
     public bool JumpHeld { get; private set; }
-    public bool LightAttackHeld => !IsGamePaused && !suppressLightAttackUntilRelease &&
-                                   lightAttackAction != null && lightAttackAction.IsPressed();
+
+    public bool LightAttackHeld =>
+        !IsGamePaused &&
+        !suppressLightAttackUntilRelease &&
+        lightAttackAction != null &&
+        lightAttackAction.IsPressed();
+
+    private InputActionMap playerMap;
 
     private InputAction moveAction;
     private InputAction jumpAction;
@@ -32,99 +41,100 @@ public class AkariInputReader : MonoBehaviour
 
     private void Awake()
     {
-        if (spiritStep == null)
-            spiritStep = GetComponent<AkariSpiritStep>();
+        if (inputActionsAsset == null)
+        {
+            Debug.LogError(
+                "AkariInputReader requires an InputActionAsset reference.",
+                this
+            );
 
-        moveAction = new InputAction("Move", InputActionType.Value);
+            enabled = false;
+            return;
+        }
 
-        moveAction.AddCompositeBinding("2DVector")
-            .With("Up", KeybindSettings.Up)
-            .With("Down", KeybindSettings.Down)
-            .With("Left", KeybindSettings.Left)
-            .With("Right", KeybindSettings.Right);
+        playerMap = inputActionsAsset.FindActionMap(
+            "Player",
+            throwIfNotFound: true
+        );
 
-        moveAction.AddBinding("<Gamepad>/leftStick");
-        moveAction.AddBinding("<Gamepad>/dpad");
+        moveAction = playerMap.FindAction("Move", throwIfNotFound: true);
+        jumpAction = playerMap.FindAction("Jump", throwIfNotFound: true);
+        dashAction = playerMap.FindAction("Dash", throwIfNotFound: true);
+        lightAttackAction = playerMap.FindAction(
+            "LightAttack",
+            throwIfNotFound: true
+        );
+        heavyAttackAction = playerMap.FindAction(
+            "HeavyAttack",
+            throwIfNotFound: true
+        );
+        wispFlameAction = playerMap.FindAction(
+            "WispFlame",
+            throwIfNotFound: true
+        );
+        soulRendAction = playerMap.FindAction(
+            "SoulRend",
+            throwIfNotFound: true
+        );
 
-        jumpAction = new InputAction("Jump", InputActionType.Button);
-        jumpAction.AddBinding(KeybindSettings.Jump);
-        jumpAction.AddBinding("<Gamepad>/buttonSouth");
+        spiritStep = GetComponent<AkariSpiritStep>();
 
         jumpAction.started += OnJumpStarted;
         jumpAction.canceled += OnJumpCanceled;
 
-        dashAction = new InputAction("Dash", InputActionType.Button);
-        dashAction.AddBinding(KeybindSettings.Dash);
-        dashAction.AddBinding("<Gamepad>/rightShoulder");
-
         dashAction.started += OnDashStarted;
-
-        lightAttackAction = new InputAction("LightAttack", InputActionType.Button);
-        lightAttackAction.AddBinding(KeybindSettings.LightAttack);
-        lightAttackAction.AddBinding("<Gamepad>/buttonWest");
 
         lightAttackAction.started += OnLightAttackStarted;
         lightAttackAction.canceled += OnLightAttackCanceled;
 
-        heavyAttackAction = new InputAction("HeavyAttack", InputActionType.Button);
-        heavyAttackAction.AddBinding(KeybindSettings.HeavyAttack);
-        heavyAttackAction.AddBinding("<Gamepad>/buttonNorth");
-
         heavyAttackAction.started += OnHeavyAttackStarted;
-
-        wispFlameAction = new InputAction("WispFlame", InputActionType.Button);
-        wispFlameAction.AddBinding(KeybindSettings.WispFlame);
-
         wispFlameAction.started += OnWispFlameStarted;
-
-        soulRendAction = new InputAction("SoulRend", InputActionType.Button);
-        soulRendAction.AddBinding(KeybindSettings.SoulRend);
-
         soulRendAction.started += OnSoulRendStarted;
     }
 
     private void OnEnable()
     {
-        moveAction.Enable();
-        jumpAction.Enable();
-        dashAction.Enable();
-        lightAttackAction.Enable();
-        heavyAttackAction.Enable();
-        wispFlameAction.Enable();
-        soulRendAction.Enable();
+        if (playerMap != null)
+            playerMap.Enable();
     }
 
     private void OnDisable()
     {
-        moveAction.Disable();
-        jumpAction.Disable();
-        dashAction.Disable();
-        lightAttackAction.Disable();
-        heavyAttackAction.Disable();
-        wispFlameAction.Disable();
-        soulRendAction.Disable();
+        if (playerMap != null)
+            playerMap.Disable();
 
+        MoveInput = Vector2.zero;
         JumpHeld = false;
+
+        ClearBufferedFlags();
+        suppressLightAttackUntilRelease = false;
     }
 
     private void OnDestroy()
     {
-        jumpAction.started -= OnJumpStarted;
-        jumpAction.canceled -= OnJumpCanceled;
-        dashAction.started -= OnDashStarted;
-        lightAttackAction.started -= OnLightAttackStarted;
-        lightAttackAction.canceled -= OnLightAttackCanceled;
-        heavyAttackAction.started -= OnHeavyAttackStarted;
-        wispFlameAction.started -= OnWispFlameStarted;
-        soulRendAction.started -= OnSoulRendStarted;
+        if (jumpAction != null)
+        {
+            jumpAction.started -= OnJumpStarted;
+            jumpAction.canceled -= OnJumpCanceled;
+        }
 
-        moveAction.Dispose();
-        jumpAction.Dispose();
-        dashAction.Dispose();
-        lightAttackAction.Dispose();
-        heavyAttackAction.Dispose();
-        wispFlameAction.Dispose();
-        soulRendAction.Dispose();
+        if (dashAction != null)
+            dashAction.started -= OnDashStarted;
+
+        if (lightAttackAction != null)
+        {
+            lightAttackAction.started -= OnLightAttackStarted;
+            lightAttackAction.canceled -= OnLightAttackCanceled;
+        }
+
+        if (heavyAttackAction != null)
+            heavyAttackAction.started -= OnHeavyAttackStarted;
+
+        if (wispFlameAction != null)
+            wispFlameAction.started -= OnWispFlameStarted;
+
+        if (soulRendAction != null)
+            soulRendAction.started -= OnSoulRendStarted;
     }
 
     private void Update()
@@ -145,7 +155,11 @@ public class AkariInputReader : MonoBehaviour
             suppressLightAttackUntilRelease = true;
 
         JumpHeld = false;
+        ClearBufferedFlags();
+    }
 
+    private void ClearBufferedFlags()
+    {
         jumpPressed = false;
         jumpReleased = false;
         dashPressed = false;
