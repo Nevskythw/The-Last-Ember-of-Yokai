@@ -10,6 +10,11 @@ public class AkariWallCheck : MonoBehaviour
     public bool IsTouchingWall { get; private set; }
     public int WallDirection { get; private set; }
 
+    [Header("Debug")]
+    [SerializeField] private bool touchingRightDebug;
+    [SerializeField] private bool touchingLeftDebug;
+    [SerializeField] private int wallDirectionDebug;
+
     public void CheckWall(int facingDirection)
     {
         Vector2 rightPosition =
@@ -27,6 +32,9 @@ public class AkariWallCheck : MonoBehaviour
             leftPosition, checkSize, 0f, wallLayer
         );
 
+        touchingRightDebug = touchingRight;
+        touchingLeftDebug = touchingLeft;
+
         IsTouchingWall = touchingRight || touchingLeft;
 
         if (touchingRight && touchingLeft)
@@ -37,6 +45,8 @@ public class AkariWallCheck : MonoBehaviour
             WallDirection = -1;
         else
             WallDirection = 0;
+
+        wallDirectionDebug = WallDirection;
     }
 
     private void OnDrawGizmosSelected()
