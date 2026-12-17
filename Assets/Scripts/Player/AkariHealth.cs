@@ -13,6 +13,8 @@ public class AkariHealth : MonoBehaviour, IDamageable
 
     public event Action<int, int> HealthChanged;
 
+    public event Action Defeated;
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -30,7 +32,10 @@ public class AkariHealth : MonoBehaviour, IDamageable
         Debug.Log($"Akari took {damage} damage. Health: {currentHealth}/{maxHealth}");
 
         if (currentHealth == 0)
+        {
             Debug.Log("Akari has been defeated.");
+            Defeated?.Invoke();
+        }
     }
 
     public void Heal(int amount)

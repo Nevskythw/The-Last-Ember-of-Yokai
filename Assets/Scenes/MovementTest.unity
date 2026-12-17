@@ -3719,6 +3719,7 @@ GameObject:
   - component: {fileID: 1778593358}
   - component: {fileID: 1778593365}
   - component: {fileID: 1778593366}
+  - component: {fileID: 1778593367}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -3939,6 +3940,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariHealth
   maxHealth: 100
+--- !u!114 &1778593367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778593357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b170ba97d0b56be4c850115cf8311a75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariDefeatHandler
+  health: {fileID: 1778593366}
+  movement: {fileID: 1778593360}
+  combat: {fileID: 1778593365}
+  spiritStep: {fileID: 1778593358}
+  attackHitbox: {fileID: 449899918}
 --- !u!1 &1826438213
 GameObject:
   m_ObjectHideFlags: 0
