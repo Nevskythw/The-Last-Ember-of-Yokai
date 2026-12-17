@@ -65,6 +65,9 @@ public class AkariAttackHitbox : MonoBehaviour
         if (!isActive)
             return;
 
+        if (other.transform.root == transform.root)
+            return;
+
         IDamageable target = other.GetComponentInParent<IDamageable>();
 
         if (target == null || hitTargets.Contains(target))

@@ -306,9 +306,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -20}
-  m_SizeDelta: {x: 150, y: 18}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 40, y: -14}
+  m_SizeDelta: {x: 260, y: 20}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &228866894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -338,8 +338,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4289054424
-  m_fontColor: {r: 0.84705883, g: 0.7764706, b: 0.64705884, a: 1}
+    rgba: 4292667122
+  m_fontColor: {r: 0.9490196, g: 0.9019608, b: 0.8627451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -356,8 +356,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 12
-  m_fontSizeBase: 12
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -421,6 +421,7 @@ GameObject:
   - component: {fileID: 244289785}
   - component: {fileID: 244289784}
   - component: {fileID: 244289786}
+  - component: {fileID: 244289787}
   m_Layer: 5
   m_Name: HealthBar_Background
   m_TagString: Untagged
@@ -447,7 +448,7 @@ RectTransform:
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -40}
   m_SizeDelta: {x: 260, y: 24}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &244289784
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -501,6 +502,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0.54901963, g: 0.4509804, b: 0.32156864, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &244289787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244289782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dedb118279ae22429860ef269a82429, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariHealthBarUI
+  playerHealth: {fileID: 1778593366}
+  fillImage: {fileID: 1339495782}
 --- !u!1 &305839827
 GameObject:
   m_ObjectHideFlags: 0
@@ -2387,8 +2402,8 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 40, y: -76}
-  m_SizeDelta: {x: 220, y: 24}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_SizeDelta: {x: 220, y: 14}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &1056243053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3584,9 +3599,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 40, y: -57}
-  m_SizeDelta: {x: 150, y: 18}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 40, y: -100}
+  m_SizeDelta: {x: 220, y: 18}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &1510295047
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3616,8 +3631,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284129509
-  m_fontColor: {r: 0.8980392, g: 0.627451, b: 0.3529412, a: 1}
+    rgba: 4280847602
+  m_fontColor: {r: 0.9490196, g: 0.54901963, b: 0.15686275, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3634,8 +3649,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 11
-  m_fontSizeBase: 11
+  m_fontSize: 12
+  m_fontSizeBase: 12
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -3703,6 +3718,7 @@ GameObject:
   - component: {fileID: 1778593359}
   - component: {fileID: 1778593358}
   - component: {fileID: 1778593365}
+  - component: {fileID: 1778593366}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -3910,6 +3926,19 @@ MonoBehaviour:
   passingReaperHitboxOffset: {x: 1, y: 0}
   passingReaperHitboxSize: {x: 1.5, y: 1.2}
   comboInputWindow: 1
+--- !u!114 &1778593366
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778593357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db07eb724d4d35443bebf477756decc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariHealth
+  maxHealth: 100
 --- !u!1 &1826438213
 GameObject:
   m_ObjectHideFlags: 0
