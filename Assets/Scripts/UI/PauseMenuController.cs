@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PauseMenuController : MonoBehaviour
@@ -7,6 +8,8 @@ public class PauseMenuController : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button mainMenuButton;
+    [SerializeField] private Button quitButton;
 
     private InputAction pauseAction;
     private bool isPaused;
@@ -28,12 +31,16 @@ public class PauseMenuController : MonoBehaviour
     {
         pauseAction.Enable();
         resumeButton.onClick.AddListener(ResumeGame);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
+        quitButton.onClick.AddListener(QuitGame);
     }
 
     private void OnDisable()
     {
         pauseAction.Disable();
         resumeButton.onClick.RemoveListener(ResumeGame);
+        mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
+        quitButton.onClick.RemoveListener(QuitGame);
 
         if (isPaused)
             ResumeGame();
@@ -76,5 +83,19 @@ public class PauseMenuController : MonoBehaviour
         pauseMenuPanel.SetActive(false);
 
         Time.timeScale = previousTimeScale;
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    public void QuitGame()
+    {
+        Time.timeScale = 1f;
+        Application.Quit();
+
+        Debug.Log("Quit Game requested.");
     }
 }
