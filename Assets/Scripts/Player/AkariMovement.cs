@@ -24,6 +24,8 @@ public class AkariMovement : MonoBehaviour
 
     private bool isWallClinging;
 
+    private bool combatLocked;
+
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
     [SerializeField] private AkariInputReader inputReader;
@@ -83,7 +85,11 @@ public class AkariMovement : MonoBehaviour
             return;
 
         UpdateCoyoteTime();
-        HandleJump();
+
+        if (combatLocked)
+            jumpBufferCounter = 0f;
+        else
+            HandleJump();
 
         Vector2 velocity = rb.linearVelocity;
 
@@ -210,6 +216,12 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleHorizontalMovement(ref Vector2 velocity)
     {
+        if (combatLocked)
+        {
+            velocity.x = 0f;
+            return;
+        }
+
         if (wallJumpLockCounter > 0f)
             return;
 
@@ -285,5 +297,10 @@ public class AkariMovement : MonoBehaviour
         {
             rb.gravityScale = defaultGravityScale;
         }
+    }
+
+    public void SetCombatLocked(bool locked)
+    {
+        combatLocked = locked;
     }
 }
