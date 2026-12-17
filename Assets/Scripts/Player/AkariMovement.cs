@@ -72,6 +72,9 @@ public class AkariMovement : MonoBehaviour
 
     private void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
+
         HandleFacingDirection();
         HandleJumpInput();
         UpdateAnimationParameters();

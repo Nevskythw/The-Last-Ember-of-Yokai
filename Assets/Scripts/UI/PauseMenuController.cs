@@ -7,6 +7,7 @@ public class PauseMenuController : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private AkariCombatController combatController;
 
     private InputAction pauseAction;
     private bool isPaused;
@@ -61,6 +62,7 @@ public class PauseMenuController : MonoBehaviour
     private void PauseGame()
     {
         previousTimeScale = Time.timeScale;
+        combatController.CancelCurrentAttack();
         Time.timeScale = 0f;
 
         isPaused = true;

@@ -265,4 +265,23 @@ public class AkariCombatController : MonoBehaviour
         heavyInputBuffered = false;
         isAttacking = false;
     }
+
+    public void CancelCurrentAttack()
+    {
+        StopAllCoroutines();
+
+        if (attackHitbox != null)
+            attackHitbox.Deactivate();
+
+        if (movement != null)
+        {
+            movement.SetCombatLocked(false);
+            movement.SetAttackingAnimation(false);
+        }
+
+        lightInputBuffered = false;
+        heavyInputBuffered = false;
+        passingReaperInputPending = false;
+        isAttacking = false;
+    }
 }
