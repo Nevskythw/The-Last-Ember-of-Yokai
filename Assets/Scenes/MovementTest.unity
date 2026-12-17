@@ -1388,7 +1388,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 690016364}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Platforms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2544,7 +2544,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1245471915}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2892,7 +2892,7 @@ MonoBehaviour:
   wallJumpForce: {x: 10, y: 12}
   upwardWallJumpForce: 18
   wallJumpLockTime: 0.15
-  wallClingDuration: 0.25
+  isWallClinging: 0
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
@@ -2921,7 +2921,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 07aa2a1fc6364e14d8afeeb54a718839, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

@@ -30,7 +30,7 @@ public class AkariWallCheck : MonoBehaviour
         IsTouchingWall = touchingRight || touchingLeft;
 
         if (touchingRight && touchingLeft)
-            WallDirection = facingDirection;
+            WallDirection = -facingDirection;
         else if (touchingRight)
             WallDirection = 1;
         else if (touchingLeft)
