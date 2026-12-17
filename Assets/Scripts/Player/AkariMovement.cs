@@ -33,6 +33,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private Transform visuals;
     [SerializeField] private AkariSpiritStep spiritStep;
+    [SerializeField] private Animator animator;
 
     private float coyoteCounter;
     private float jumpBufferCounter;
@@ -53,6 +54,9 @@ public class AkariMovement : MonoBehaviour
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
 
+        if (animator == null && visuals != null)
+            animator = visuals.GetComponent<Animator>();
+
         defaultGravityScale = rb.gravityScale;
 
         if (inputReader == null)
@@ -69,6 +73,7 @@ public class AkariMovement : MonoBehaviour
     {
         HandleFacingDirection();
         HandleJumpInput();
+        UpdateAnimationParameters();
 
         if (wallJumpLockCounter > 0f)
         {
@@ -105,6 +110,16 @@ public class AkariMovement : MonoBehaviour
         HandleJumpCut(ref velocity);
 
         rb.linearVelocity = velocity;
+    }
+
+    private void UpdateAnimationParameters()
+    {
+        if (animator == null)
+            return;
+
+        animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
+        animator.SetBool("IsGrounded", groundCheck.IsGrounded);
+        animator.SetFloat("VerticalSpeed", rb.linearVelocity.y);
     }
 
     private void HandleFacingDirection()
