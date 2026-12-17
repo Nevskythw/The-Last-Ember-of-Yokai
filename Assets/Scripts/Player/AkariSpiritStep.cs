@@ -87,23 +87,16 @@ public class AkariSpiritStep : MonoBehaviour
         // No directional input: dash in the facing direction.
         if (input.sqrMagnitude < 0.01f)
         {
-            return new Vector2(
-                movement.FacingDirection,
-                0f
-            );
+            return new Vector2(movement.FacingDirection, 0f);
         }
 
-        // Snap the input to one of eight directions.
-        float angle = Mathf.Atan2(input.y, input.x);
+        // Choose only one axis. Horizontal wins ties.
+        if (Mathf.Abs(input.x) >= Mathf.Abs(input.y))
+        {
+            return new Vector2(Mathf.Sign(input.x), 0f);
+        }
 
-        float snappedAngle =
-            Mathf.Round(angle / (Mathf.PI / 4f)) *
-            (Mathf.PI / 4f);
-
-        return new Vector2(
-            Mathf.Cos(snappedAngle),
-            Mathf.Sin(snappedAngle)
-        ).normalized;
+        return new Vector2(0f, Mathf.Sign(input.y));
     }
 
     private IEnumerator DashRoutine(Vector2 direction)

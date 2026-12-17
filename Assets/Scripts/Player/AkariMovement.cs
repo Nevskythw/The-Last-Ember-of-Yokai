@@ -114,16 +114,33 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleFacingDirection()
     {
-        float horizontalInput = inputReader.MoveInput.x;
+        bool interactingWithWall =
+            !groundCheck.IsGrounded &&
+            wallCheck.IsTouchingWall &&
+            rb.linearVelocity.y <= 0f;
 
-        if (horizontalInput > 0.01f)
-            facingDirection = 1;
-        else if (horizontalInput < -0.01f)
-            facingDirection = -1;
+        if (interactingWithWall)
+        {
+            // Always face away from the wall while sliding or clinging.
+            facingDirection = -wallCheck.WallDirection;
+        }
+        else
+        {
+            float horizontalInput = inputReader.MoveInput.x;
+
+            if (horizontalInput > 0.01f)
+                facingDirection = 1;
+            else if (horizontalInput < -0.01f)
+                facingDirection = -1;
+        }
 
         if (visuals != null)
         {
-            visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
+            visuals.localScale = new Vector3(
+                initialVisualScale.x * facingDirection,
+                initialVisualScale.y,
+                initialVisualScale.z
+            );
         }
     }
 
