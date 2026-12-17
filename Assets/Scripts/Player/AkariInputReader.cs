@@ -9,17 +9,18 @@ public class AkariInputReader : MonoBehaviour
     private InputAction moveAction;
     private InputAction jumpAction;
     private InputAction dashAction;
+    private InputAction lightAttackAction;
+    private InputAction heavyAttackAction;
 
     private bool jumpPressed;
     private bool jumpReleased;
     private bool dashPressed;
+    private bool lightAttackPressed;
+    private bool heavyAttackPressed;
 
     private void Awake()
     {
-        moveAction = new InputAction(
-            "Move",
-            InputActionType.Value
-        );
+        moveAction = new InputAction("Move", InputActionType.Value);
 
         moveAction.AddCompositeBinding("2DVector")
             .With("Up", $"<Keyboard>/{KeybindSettings.Up}")
@@ -27,30 +28,33 @@ public class AkariInputReader : MonoBehaviour
             .With("Left", $"<Keyboard>/{KeybindSettings.Left}")
             .With("Right", $"<Keyboard>/{KeybindSettings.Right}");
 
-        // Keep gamepad movement.
         moveAction.AddBinding("<Gamepad>/leftStick");
         moveAction.AddBinding("<Gamepad>/dpad");
 
-        jumpAction = new InputAction(
-            "Jump",
-            InputActionType.Button
-        );
-
+        jumpAction = new InputAction("Jump", InputActionType.Button);
         jumpAction.AddBinding($"<Keyboard>/{KeybindSettings.Jump}");
         jumpAction.AddBinding("<Gamepad>/buttonSouth");
 
         jumpAction.started += OnJumpStarted;
         jumpAction.canceled += OnJumpCanceled;
 
-        dashAction = new InputAction(
-            "Dash",
-            InputActionType.Button
-        );
-
+        dashAction = new InputAction("Dash", InputActionType.Button);
         dashAction.AddBinding($"<Keyboard>/{KeybindSettings.Dash}");
         dashAction.AddBinding("<Gamepad>/rightShoulder");
 
         dashAction.started += OnDashStarted;
+
+        lightAttackAction = new InputAction("LightAttack", InputActionType.Button);
+        lightAttackAction.AddBinding("<Mouse>/leftButton");
+        lightAttackAction.AddBinding("<Gamepad>/buttonWest");
+
+        lightAttackAction.started += OnLightAttackStarted;
+
+        heavyAttackAction = new InputAction("HeavyAttack", InputActionType.Button);
+        heavyAttackAction.AddBinding("<Mouse>/rightButton");
+        heavyAttackAction.AddBinding("<Gamepad>/buttonNorth");
+
+        heavyAttackAction.started += OnHeavyAttackStarted;
     }
 
     private void OnEnable()
@@ -58,6 +62,8 @@ public class AkariInputReader : MonoBehaviour
         moveAction.Enable();
         jumpAction.Enable();
         dashAction.Enable();
+        lightAttackAction.Enable();
+        heavyAttackAction.Enable();
     }
 
     private void OnDisable()
@@ -65,6 +71,8 @@ public class AkariInputReader : MonoBehaviour
         moveAction.Disable();
         jumpAction.Disable();
         dashAction.Disable();
+        lightAttackAction.Disable();
+        heavyAttackAction.Disable();
 
         JumpHeld = false;
     }
@@ -74,10 +82,14 @@ public class AkariInputReader : MonoBehaviour
         jumpAction.started -= OnJumpStarted;
         jumpAction.canceled -= OnJumpCanceled;
         dashAction.started -= OnDashStarted;
+        lightAttackAction.started -= OnLightAttackStarted;
+        heavyAttackAction.started -= OnHeavyAttackStarted;
 
         moveAction.Dispose();
         jumpAction.Dispose();
         dashAction.Dispose();
+        lightAttackAction.Dispose();
+        heavyAttackAction.Dispose();
     }
 
     private void Update()
@@ -102,6 +114,16 @@ public class AkariInputReader : MonoBehaviour
         dashPressed = true;
     }
 
+    private void OnLightAttackStarted(InputAction.CallbackContext context)
+    {
+        lightAttackPressed = true;
+    }
+
+    private void OnHeavyAttackStarted(InputAction.CallbackContext context)
+    {
+        heavyAttackPressed = true;
+    }
+
     public bool ConsumeJumpPressed()
     {
         bool pressed = jumpPressed;
@@ -120,6 +142,20 @@ public class AkariInputReader : MonoBehaviour
     {
         bool pressed = dashPressed;
         dashPressed = false;
+        return pressed;
+    }
+
+    public bool ConsumeLightAttackPressed()
+    {
+        bool pressed = lightAttackPressed;
+        lightAttackPressed = false;
+        return pressed;
+    }
+
+    public bool ConsumeHeavyAttackPressed()
+    {
+        bool pressed = heavyAttackPressed;
+        heavyAttackPressed = false;
         return pressed;
     }
 }
