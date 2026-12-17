@@ -9,11 +9,7 @@ public class AkariInputReader : MonoBehaviour
     public Vector2 MoveInput { get; private set; }
     public bool JumpHeld { get; private set; }
 
-    public bool LightAttackHeld =>
-        !IsGamePaused &&
-        !suppressLightAttackUntilRelease &&
-        lightAttackAction != null &&
-        lightAttackAction.IsPressed();
+    public bool LightAttackHeld => !IsGamePaused && !suppressLightAttackUntilRelease && lightAttackAction != null && lightAttackAction.IsPressed();
 
     private InputActionMap playerMap;
 
@@ -52,10 +48,15 @@ public class AkariInputReader : MonoBehaviour
             return;
         }
 
-        playerMap = inputActionsAsset.FindActionMap(
-            "Player",
-            throwIfNotFound: true
-        );
+        playerMap = inputActionsAsset.FindActionMap("Player", throwIfNotFound: true);
+
+        if (!KeybindSettings.LoadAndApplyOverrides(inputActionsAsset))
+        {
+            Debug.LogWarning(
+                "Player overrides could not be fully loaded; check the KeybindSettings logs.",
+                this
+            );
+        }
 
         moveAction = playerMap.FindAction("Move", throwIfNotFound: true);
         jumpAction = playerMap.FindAction("Jump", throwIfNotFound: true);
