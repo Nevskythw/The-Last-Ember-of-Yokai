@@ -131,11 +131,7 @@ public class AkariCombatController : MonoBehaviour
 
         movement.SetAttackingAnimation(true);
 
-        attackHitbox.Activate(
-            passingReaperDamage,
-            passingReaperHitboxOffset,
-            passingReaperHitboxSize
-        );
+        attackHitbox.Activate(passingReaperDamage, passingReaperHitboxOffset, passingReaperHitboxSize);
 
         yield return new WaitForSeconds(passingReaperHitDuration);
 
@@ -183,9 +179,7 @@ public class AkariCombatController : MonoBehaviour
 
             float remainingWindow = comboInputWindow;
 
-            while (remainingWindow > 0f &&
-                   !lightInputBuffered &&
-                   !heavyInputBuffered)
+            while (remainingWindow > 0f && !lightInputBuffered && !heavyInputBuffered && !inputReader.LightAttackHeld)
             {
                 remainingWindow -= Time.deltaTime;
                 yield return null;
@@ -205,6 +199,9 @@ public class AkariCombatController : MonoBehaviour
                 lightInputBuffered = false;
                 continue;
             }
+
+            if (inputReader.LightAttackHeld)
+                continue;
 
             break;
         }
@@ -244,11 +241,7 @@ public class AkariCombatController : MonoBehaviour
             // Launch Akari upwards while preserving horizontal velocity.
             movement.ApplyMoonfallLaunch(moonfallLaunchForce);
 
-            attackHitbox.Activate(
-                moonfallDamage,
-                moonfallHitboxOffset,
-                moonfallHitboxSize
-            );
+            attackHitbox.Activate(moonfallDamage, moonfallHitboxOffset, moonfallHitboxSize);
 
             yield return new WaitForSeconds(moonfallHitDuration);
             attackHitbox.Deactivate();

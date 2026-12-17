@@ -5,7 +5,8 @@ public class AkariInputReader : MonoBehaviour
 {
     public Vector2 MoveInput { get; private set; }
     public bool JumpHeld { get; private set; }
-    public bool LightAttackHeld => lightAttackAction != null && lightAttackAction.IsPressed();
+    public bool LightAttackHeld => !IsGamePaused && !suppressLightAttackUntilRelease &&
+                                   lightAttackAction != null && lightAttackAction.IsPressed();
 
     private InputAction moveAction;
     private InputAction jumpAction;
@@ -25,6 +26,7 @@ public class AkariInputReader : MonoBehaviour
     private bool wispFlamePressed;
     private bool soulRendPressed;
     private bool passingReaperPressed;
+    private bool suppressLightAttackUntilRelease;
 
     private bool IsGamePaused => Time.timeScale == 0f;
 
@@ -62,6 +64,7 @@ public class AkariInputReader : MonoBehaviour
         lightAttackAction.AddBinding("<Gamepad>/buttonWest");
 
         lightAttackAction.started += OnLightAttackStarted;
+        lightAttackAction.canceled += OnLightAttackCanceled;
 
         heavyAttackAction = new InputAction("HeavyAttack", InputActionType.Button);
         heavyAttackAction.AddBinding(KeybindSettings.HeavyAttack);
@@ -110,6 +113,7 @@ public class AkariInputReader : MonoBehaviour
         jumpAction.canceled -= OnJumpCanceled;
         dashAction.started -= OnDashStarted;
         lightAttackAction.started -= OnLightAttackStarted;
+        lightAttackAction.canceled -= OnLightAttackCanceled;
         heavyAttackAction.started -= OnHeavyAttackStarted;
         wispFlameAction.started -= OnWispFlameStarted;
         soulRendAction.started -= OnSoulRendStarted;
@@ -137,6 +141,9 @@ public class AkariInputReader : MonoBehaviour
 
     private void ClearBufferedInputs()
     {
+        if (lightAttackAction != null && lightAttackAction.IsPressed())
+            suppressLightAttackUntilRelease = true;
+
         JumpHeld = false;
 
         jumpPressed = false;
@@ -188,6 +195,11 @@ public class AkariInputReader : MonoBehaviour
         }
 
         lightAttackPressed = true;
+    }
+
+    private void OnLightAttackCanceled(InputAction.CallbackContext context)
+    {
+        suppressLightAttackUntilRelease = false;
     }
 
     private void OnHeavyAttackStarted(InputAction.CallbackContext context)
