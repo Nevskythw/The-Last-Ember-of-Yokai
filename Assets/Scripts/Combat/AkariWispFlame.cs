@@ -39,18 +39,11 @@ public class AkariWispFlame : MonoBehaviour
         if (projectilePrefab == null || firePoint == null)
             return;
 
-        Vector2 direction = new Vector2(
-            movement.FacingDirection,
-            0f
-        );
+        Vector2 direction = new Vector2(movement.FacingDirection, 0f);
 
-        WispFlameProjectile projectile = Instantiate(
-            projectilePrefab,
-            firePoint.position,
-            Quaternion.identity
-        );
+        WispFlameProjectile projectile = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
 
-        projectile.Initialize(direction, damage);
+        projectile.Initialize(direction, damage, transform.root);
 
         nextFireTime = Time.time + fireCooldown;
     }

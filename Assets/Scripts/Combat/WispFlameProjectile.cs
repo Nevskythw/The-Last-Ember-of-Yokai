@@ -11,16 +11,18 @@ public class WispFlameProjectile : MonoBehaviour
     private int damage;
     private Vector2 direction;
     private bool hasHit;
+    private Transform owner;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    public void Initialize(Vector2 travelDirection, int projectileDamage)
+    public void Initialize(Vector2 travelDirection, int projectileDamage, Transform projectileOwner)
     {
         direction = travelDirection.normalized;
         damage = projectileDamage;
+        owner = projectileOwner;
 
         rb.gravityScale = 0f;
         rb.linearVelocity = direction * speed;
@@ -31,6 +33,9 @@ public class WispFlameProjectile : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (hasHit)
+            return;
+
+        if (owner != null && other.transform.root == owner)
             return;
 
         IDamageable target = other.GetComponentInParent<IDamageable>();
