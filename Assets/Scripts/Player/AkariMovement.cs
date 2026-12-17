@@ -48,6 +48,7 @@ public class AkariMovement : MonoBehaviour
     private float defaultGravityScale;
 
     public int FacingDirection => facingDirection;
+    public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
 
     private void Awake()
     {
@@ -317,6 +318,19 @@ public class AkariMovement : MonoBehaviour
     public void SetCombatLocked(bool locked)
     {
         combatLocked = locked;
+    }
+
+    public void ApplyMoonfallLaunch(float upwardForce)
+    {
+        Vector2 velocity = rb.linearVelocity;
+
+        // Change vertical velocity without overwriting horizontal velocity.
+        velocity.y = upwardForce;
+
+        rb.linearVelocity = velocity;
+
+        // Allow horizontal movement while Akari is launched upwards.
+        combatLocked = false;
     }
 
     public void SetAttackingAnimation(bool attacking)

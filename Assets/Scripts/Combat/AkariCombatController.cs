@@ -16,15 +16,30 @@ public class AkariCombatController : MonoBehaviour
     [Header("Falling Moon Damage")]
     [SerializeField] private int heavyAttackDamage = 25;
 
+    [Header("Moonfall Damage")]
+    [SerializeField] private int moonfallDamage = 22;
+
+    [Header("Moonfall Movement")]
+    [SerializeField] private float moonfallLaunchForce = 18f;
+
     [Header("Light Attack Timing")]
     [SerializeField] private float startupDuration = 0.12f;
     [SerializeField] private float hitDuration = 0.12f;
     [SerializeField] private float recoveryDuration = 0.18f;
 
-    [Header("Heavy Attack Timing")]
+    [Header("Falling Moon Timing")]
     [SerializeField] private float heavyStartupDuration = 0.3f;
     [SerializeField] private float heavyHitDuration = 0.16f;
     [SerializeField] private float heavyRecoveryDuration = 0.4f;
+
+    [Header("Moonfall Timing")]
+    [SerializeField] private float moonfallStartupDuration = 0.2f;
+    [SerializeField] private float moonfallHitDuration = 0.2f;
+    [SerializeField] private float moonfallRecoveryDuration = 0.35f;
+
+    [Header("Moonfall Hitbox")]
+    [SerializeField] private Vector2 moonfallHitboxOffset = new Vector2(0f, -1f);
+    [SerializeField] private Vector2 moonfallHitboxSize = new Vector2(1.2f, 1.5f);
 
     [Header("Combo Settings")]
     [SerializeField] private float comboInputWindow = 1f;
@@ -83,22 +98,17 @@ public class AkariCombatController : MonoBehaviour
 
         for (int i = 0; i < damages.Length; i++)
         {
-            // Startup
             yield return new WaitForSeconds(startupDuration);
 
-            // Active
             attackHitbox.Activate(damages[i]);
             yield return new WaitForSeconds(hitDuration);
             attackHitbox.Deactivate();
 
-            // Recovery
             yield return new WaitForSeconds(recoveryDuration);
 
-            // No branching after the final light hit.
             if (i >= damages.Length - 1)
                 break;
 
-            // Wait for either a light or heavy attack input.
             float remainingWindow = comboInputWindow;
 
             while (remainingWindow > 0f &&
@@ -109,7 +119,6 @@ public class AkariCombatController : MonoBehaviour
                 yield return null;
             }
 
-            // Heavy attack takes priority over the next light hit.
             if (heavyInputBuffered)
             {
                 lightInputBuffered = false;
@@ -144,16 +153,36 @@ public class AkariCombatController : MonoBehaviour
 
     private IEnumerator PerformHeavyAttackSequence()
     {
-        // Startup
-        yield return new WaitForSeconds(heavyStartupDuration);
+        if (movement.IsGrounded)
+        {
+            // Falling Moon
+            yield return new WaitForSeconds(heavyStartupDuration);
 
-        // Active
-        attackHitbox.Activate(heavyAttackDamage);
-        yield return new WaitForSeconds(heavyHitDuration);
-        attackHitbox.Deactivate();
+            attackHitbox.Activate(heavyAttackDamage);
+            yield return new WaitForSeconds(heavyHitDuration);
+            attackHitbox.Deactivate();
 
-        // Recovery
-        yield return new WaitForSeconds(heavyRecoveryDuration);
+            yield return new WaitForSeconds(heavyRecoveryDuration);
+        }
+        else
+        {
+            // Moonfall
+            yield return new WaitForSeconds(moonfallStartupDuration);
+
+            // Launch Akari upwards while preserving horizontal velocity.
+            movement.ApplyMoonfallLaunch(moonfallLaunchForce);
+
+            attackHitbox.Activate(
+                moonfallDamage,
+                moonfallHitboxOffset,
+                moonfallHitboxSize
+            );
+
+            yield return new WaitForSeconds(moonfallHitDuration);
+            attackHitbox.Deactivate();
+
+            yield return new WaitForSeconds(moonfallRecoveryDuration);
+        }
     }
 
     private void FinishAttack()

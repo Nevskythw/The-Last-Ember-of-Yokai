@@ -3126,9 +3126,20 @@ MonoBehaviour:
   lightAttackDamage: 10
   secondAttackDamage: 12
   thirdAttackDamage: 16
+  heavyAttackDamage: 25
+  moonfallDamage: 22
+  moonfallLaunchForce: 18
   startupDuration: 0.12
   hitDuration: 0.12
   recoveryDuration: 0.18
+  heavyStartupDuration: 0.3
+  heavyHitDuration: 0.16
+  heavyRecoveryDuration: 0.4
+  moonfallStartupDuration: 0.2
+  moonfallHitDuration: 0.2
+  moonfallRecoveryDuration: 0.35
+  moonfallHitboxOffset: {x: 0, y: -1}
+  moonfallHitboxSize: {x: 1.2, y: 1.5}
   comboInputWindow: 1
 --- !u!1 &1826438213
 GameObject:
@@ -3187,7 +3198,7 @@ GameObject:
   - component: {fileID: 1864937091}
   - component: {fileID: 1864937094}
   - component: {fileID: 1864937093}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Dummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3312,7 +3323,7 @@ CapsuleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
