@@ -7,6 +7,7 @@ public class MenuNavigationController : MonoBehaviour
     [Header("Main Menu")]
     [SerializeField] private GameObject mainMenuButtons;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject creditsPanel;
 
     [Header("Settings Pages")]
     [SerializeField] private GameObject displayPage;
@@ -21,13 +22,17 @@ public class MenuNavigationController : MonoBehaviour
     [SerializeField] private Button displayTabButton;
     [SerializeField] private Button audioTabButton;
     [SerializeField] private Button controlsTabButton;
+    [SerializeField] private Button creditsButton;
+    [SerializeField] private Button creditsBackButton;
 
     private void OnEnable()
     {
         newGameButton.onClick.AddListener(StartGame);
         settingsButton.onClick.AddListener(OpenSettings);
+        creditsButton.onClick.AddListener(OpenCredits);
         quitButton.onClick.AddListener(QuitGame);
         backButton.onClick.AddListener(CloseSettings);
+        creditsBackButton.onClick.AddListener(CloseCredits);
 
         displayTabButton.onClick.AddListener(ShowDisplay);
         audioTabButton.onClick.AddListener(ShowAudio);
@@ -40,6 +45,8 @@ public class MenuNavigationController : MonoBehaviour
         settingsButton.onClick.RemoveListener(OpenSettings);
         quitButton.onClick.RemoveListener(QuitGame);
         backButton.onClick.RemoveListener(CloseSettings);
+        creditsButton.onClick.RemoveListener(OpenCredits);
+        creditsBackButton.onClick.RemoveListener(CloseCredits);
 
         displayTabButton.onClick.RemoveListener(ShowDisplay);
         audioTabButton.onClick.RemoveListener(ShowAudio);
@@ -61,6 +68,18 @@ public class MenuNavigationController : MonoBehaviour
     private void CloseSettings()
     {
         settingsPanel.SetActive(false);
+        mainMenuButtons.SetActive(true);
+    }
+
+    private void OpenCredits()
+    {
+        mainMenuButtons.SetActive(false);
+        creditsPanel.SetActive(true);
+    }
+
+    private void CloseCredits()
+    {
+        creditsPanel.SetActive(false);
         mainMenuButtons.SetActive(true);
     }
 
