@@ -7,6 +7,7 @@ public class AkariCombatController : MonoBehaviour
     [SerializeField] private AkariInputReader inputReader;
     [SerializeField] private AkariMovement movement;
     [SerializeField] private AkariAttackHitbox attackHitbox;
+    [SerializeField] private AkariSpiritStep spiritStep;
 
     [Header("Crescent Dance Damage")]
     [SerializeField] private int lightAttackDamage = 10;
@@ -41,6 +42,13 @@ public class AkariCombatController : MonoBehaviour
     [SerializeField] private Vector2 moonfallHitboxOffset = new Vector2(0f, -1f);
     [SerializeField] private Vector2 moonfallHitboxSize = new Vector2(1.2f, 1.5f);
 
+    [Header("Passing Reaper")]
+    [SerializeField] private int passingReaperDamage = 18;
+    [SerializeField] private float passingReaperHitDuration = 0.18f;
+    [SerializeField] private float passingReaperRecoveryDuration = 0.35f;
+    [SerializeField] private Vector2 passingReaperHitboxOffset = new Vector2(1f, 0f);
+    [SerializeField] private Vector2 passingReaperHitboxSize = new Vector2(1.5f, 1.2f);
+
     [Header("Combo Settings")]
     [SerializeField] private float comboInputWindow = 1f;
 
@@ -58,10 +66,21 @@ public class AkariCombatController : MonoBehaviour
 
         if (attackHitbox == null)
             attackHitbox = GetComponentInChildren<AkariAttackHitbox>();
+
+        if (spiritStep == null)
+            spiritStep = GetComponent<AkariSpiritStep>();
     }
 
     private void Update()
     {
+        if (inputReader.ConsumePassingReaperPressed())
+        {
+            if (!isAttacking && spiritStep.CanStartDash)
+                StartCoroutine(PerformPassingReaper());
+
+            return;
+        }
+
         if (isAttacking)
         {
             if (inputReader.ConsumeLightAttackPressed())
@@ -81,6 +100,30 @@ public class AkariCombatController : MonoBehaviour
 
         if (inputReader.ConsumeLightAttackPressed())
             StartCoroutine(PerformLightCombo());
+    }
+
+    private IEnumerator PerformPassingReaper()
+    {
+        isAttacking = true;
+
+        movement.SetCombatLocked(true);
+        movement.SetAttackingAnimation(true);
+
+        yield return spiritStep.PassingReaperDash();
+
+        attackHitbox.Activate(
+            passingReaperDamage,
+            passingReaperHitboxOffset,
+            passingReaperHitboxSize
+        );
+
+        yield return new WaitForSeconds(passingReaperHitDuration);
+
+        attackHitbox.Deactivate();
+
+        yield return new WaitForSeconds(passingReaperRecoveryDuration);
+
+        FinishAttack();
     }
 
     private IEnumerator PerformLightCombo()

@@ -3123,6 +3123,7 @@ MonoBehaviour:
   inputReader: {fileID: 1778593361}
   movement: {fileID: 1778593360}
   attackHitbox: {fileID: 449899918}
+  spiritStep: {fileID: 1778593358}
   lightAttackDamage: 10
   secondAttackDamage: 12
   thirdAttackDamage: 16
@@ -3140,6 +3141,11 @@ MonoBehaviour:
   moonfallRecoveryDuration: 0.35
   moonfallHitboxOffset: {x: 0, y: -1}
   moonfallHitboxSize: {x: 1.2, y: 1.5}
+  passingReaperDamage: 18
+  passingReaperHitDuration: 0.18
+  passingReaperRecoveryDuration: 0.35
+  passingReaperHitboxOffset: {x: 1, y: 0}
+  passingReaperHitboxSize: {x: 1.5, y: 1.2}
   comboInputWindow: 1
 --- !u!1 &1826438213
 GameObject:

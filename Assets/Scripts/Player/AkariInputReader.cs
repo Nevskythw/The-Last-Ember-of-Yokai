@@ -22,6 +22,8 @@ public class AkariInputReader : MonoBehaviour
     private bool heavyAttackPressed;
     private bool wispFlamePressed;
     private bool soulRendPressed;
+    private bool passingReaperPressed;
+    private bool suppressDashPress;
 
     private void Awake()
     {
@@ -135,11 +137,17 @@ public class AkariInputReader : MonoBehaviour
     private void OnDashStarted(InputAction.CallbackContext context)
     {
         dashPressed = true;
+
+        if (lightAttackAction.IsPressed())
+            passingReaperPressed = true;
     }
 
     private void OnLightAttackStarted(InputAction.CallbackContext context)
     {
         lightAttackPressed = true;
+
+        if (dashAction.IsPressed())
+            passingReaperPressed = true;
     }
 
     private void OnHeavyAttackStarted(InputAction.CallbackContext context)
@@ -173,8 +181,30 @@ public class AkariInputReader : MonoBehaviour
 
     public bool ConsumeDashPressed()
     {
+        if (passingReaperPressed || suppressDashPress)
+        {
+            dashPressed = false;
+            suppressDashPress = false;
+            return false;
+        }
+
         bool pressed = dashPressed;
         dashPressed = false;
+        return pressed;
+    }
+
+    public bool ConsumePassingReaperPressed()
+    {
+        bool pressed = passingReaperPressed;
+        passingReaperPressed = false;
+
+        if (pressed)
+        {
+            dashPressed = false;
+            lightAttackPressed = false;
+            suppressDashPress = true;
+        }
+
         return pressed;
     }
 

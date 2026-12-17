@@ -22,6 +22,7 @@ public class AkariSpiritStep : MonoBehaviour
     private bool hasUsedAirDash;
     private bool isDashing;
     private bool isRecovering;
+    private bool isOffensiveDashing;
 
     private Coroutine dashCoroutine;
 
@@ -29,7 +30,9 @@ public class AkariSpiritStep : MonoBehaviour
     public bool IsRecovering => isRecovering;
 
     // Future damage systems can check this property.
-    public bool IsInvulnerable => isDashing;
+    public bool IsInvulnerable => isDashing && !isOffensiveDashing;
+
+    public bool CanStartDash => !isDashing && !isRecovering && (groundCheck.IsGrounded || !hasUsedAirDash);
 
     private void Awake()
     {
@@ -77,7 +80,22 @@ public class AkariSpiritStep : MonoBehaviour
             hasUsedAirDash = true;
         }
 
-        dashCoroutine = StartCoroutine(DashRoutine(direction));
+        dashCoroutine = StartCoroutine(DashRoutine(direction, false));
+    }
+
+    public IEnumerator PassingReaperDash()
+    {
+        if (!CanStartDash)
+            yield break;
+
+        bool isGrounded = groundCheck.IsGrounded;
+
+        if (!isGrounded)
+            hasUsedAirDash = true;
+
+        Vector2 direction = new Vector2(movement.FacingDirection, 0f);
+
+        yield return DashRoutine(direction, true);
     }
 
     private Vector2 GetDashDirection()
@@ -99,15 +117,14 @@ public class AkariSpiritStep : MonoBehaviour
         return new Vector2(0f, Mathf.Sign(input.y));
     }
 
-    private IEnumerator DashRoutine(Vector2 direction)
+    private IEnumerator DashRoutine(Vector2 direction, bool offensive)
     {
         isDashing = true;
+        isOffensiveDashing = offensive;
 
-        // Remove gravity during the dash.
         rb.gravityScale = 0f;
 
-        // Akari disappears while travelling.
-        if (visuals != null)
+        if (!offensive && visuals != null)
             visuals.gameObject.SetActive(false);
 
         if (dashEffect != null)
@@ -123,7 +140,6 @@ public class AkariSpiritStep : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        // End the dash.
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = defaultGravityScale;
 
@@ -135,11 +151,18 @@ public class AkariSpiritStep : MonoBehaviour
             );
         }
 
-        // Akari reforms. She is vulnerable from this point onward.
-        if (visuals != null)
+        if (!offensive && visuals != null)
             visuals.gameObject.SetActive(true);
 
         isDashing = false;
+        isOffensiveDashing = false;
+
+        if (offensive)
+        {
+            dashCoroutine = null;
+            yield break;
+        }
+
         isRecovering = true;
 
         yield return new WaitForSeconds(reformationDuration);
