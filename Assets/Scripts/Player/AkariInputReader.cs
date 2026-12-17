@@ -15,6 +15,8 @@ public class AkariInputReader : MonoBehaviour
     private InputAction wispFlameAction;
     private InputAction soulRendAction;
 
+    private AkariSpiritStep spiritStep;
+
     private bool jumpPressed;
     private bool jumpReleased;
     private bool dashPressed;
@@ -23,10 +25,12 @@ public class AkariInputReader : MonoBehaviour
     private bool wispFlamePressed;
     private bool soulRendPressed;
     private bool passingReaperPressed;
-    private bool suppressDashPress;
 
     private void Awake()
     {
+        if (spiritStep == null)
+            spiritStep = GetComponent<AkariSpiritStep>();
+
         moveAction = new InputAction("Move", InputActionType.Value);
 
         moveAction.AddCompositeBinding("2DVector")
@@ -137,17 +141,17 @@ public class AkariInputReader : MonoBehaviour
     private void OnDashStarted(InputAction.CallbackContext context)
     {
         dashPressed = true;
-
-        if (lightAttackAction.IsPressed())
-            passingReaperPressed = true;
     }
 
     private void OnLightAttackStarted(InputAction.CallbackContext context)
     {
-        lightAttackPressed = true;
-
-        if (dashAction.IsPressed())
+        if (dashPressed || (spiritStep != null && spiritStep.IsDashing))
+        {
             passingReaperPressed = true;
+            return;
+        }
+
+        lightAttackPressed = true;
     }
 
     private void OnHeavyAttackStarted(InputAction.CallbackContext context)
@@ -181,13 +185,6 @@ public class AkariInputReader : MonoBehaviour
 
     public bool ConsumeDashPressed()
     {
-        if (passingReaperPressed || suppressDashPress)
-        {
-            dashPressed = false;
-            suppressDashPress = false;
-            return false;
-        }
-
         bool pressed = dashPressed;
         dashPressed = false;
         return pressed;
@@ -197,14 +194,6 @@ public class AkariInputReader : MonoBehaviour
     {
         bool pressed = passingReaperPressed;
         passingReaperPressed = false;
-
-        if (pressed)
-        {
-            dashPressed = false;
-            lightAttackPressed = false;
-            suppressDashPress = true;
-        }
-
         return pressed;
     }
 

@@ -55,6 +55,7 @@ public class AkariCombatController : MonoBehaviour
     private bool isAttacking;
     private bool lightInputBuffered;
     private bool heavyInputBuffered;
+    private bool passingReaperInputPending;
 
     private void Awake()
     {
@@ -75,10 +76,24 @@ public class AkariCombatController : MonoBehaviour
     {
         if (inputReader.ConsumePassingReaperPressed())
         {
-            if (!isAttacking && spiritStep.CanStartDash)
-                StartCoroutine(PerformPassingReaper());
+            passingReaperInputPending = true;
+        }
 
-            return;
+        if (passingReaperInputPending)
+        {
+            if (spiritStep.IsDashing)
+            {
+                passingReaperInputPending = false;
+                spiritStep.QueuePassingReaperAttack();
+
+                if (spiritStep.IsPassingReaperQueued)
+                    StartCoroutine(PerformPassingReaperAttack());
+
+                return;
+            }
+
+            if (!spiritStep.CanStartDash)
+                passingReaperInputPending = false;
         }
 
         if (isAttacking)
@@ -102,14 +117,16 @@ public class AkariCombatController : MonoBehaviour
             StartCoroutine(PerformLightCombo());
     }
 
-    private IEnumerator PerformPassingReaper()
+    private IEnumerator PerformPassingReaperAttack()
     {
         isAttacking = true;
-
         movement.SetCombatLocked(true);
-        movement.SetAttackingAnimation(true);
 
-        yield return spiritStep.PassingReaperDash();
+        // Allow Akari to finish the entire dash.
+        while (spiritStep.IsDashing)
+            yield return null;
+
+        movement.SetAttackingAnimation(true);
 
         attackHitbox.Activate(
             passingReaperDamage,
@@ -122,6 +139,13 @@ public class AkariCombatController : MonoBehaviour
         attackHitbox.Deactivate();
 
         yield return new WaitForSeconds(passingReaperRecoveryDuration);
+
+        // Tell Spirit Step that the attack is finished.
+        spiritStep.CompletePassingReaperAttack();
+
+        // Wait for the separate exit/reformation phase.
+        while (spiritStep.IsRecovering)
+            yield return null;
 
         FinishAttack();
     }

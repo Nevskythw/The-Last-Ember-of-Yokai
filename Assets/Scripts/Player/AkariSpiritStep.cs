@@ -24,10 +24,16 @@ public class AkariSpiritStep : MonoBehaviour
     private bool isRecovering;
     private bool isOffensiveDashing;
 
+    private bool passingReaperQueued;
+    private bool passingReaperAttackFinished;
+    private bool isPassingReaperExiting;
+
     private Coroutine dashCoroutine;
 
     public bool IsDashing => isDashing;
     public bool IsRecovering => isRecovering;
+    public bool IsPassingReaperQueued => passingReaperQueued;
+    public bool IsPassingReaperExiting => isPassingReaperExiting;
 
     // Future damage systems can check this property.
     public bool IsInvulnerable => isDashing && !isOffensiveDashing;
@@ -157,15 +163,20 @@ public class AkariSpiritStep : MonoBehaviour
         isDashing = false;
         isOffensiveDashing = false;
 
-        if (offensive)
-        {
-            dashCoroutine = null;
-            yield break;
-        }
-
         isRecovering = true;
 
+        if (passingReaperQueued)
+        {
+            yield return new WaitUntil(() => passingReaperAttackFinished);
+
+            isPassingReaperExiting = true;
+        }
+
         yield return new WaitForSeconds(reformationDuration);
+
+        isPassingReaperExiting = false;
+        passingReaperQueued = false;
+        passingReaperAttackFinished = false;
 
         isRecovering = false;
         dashCoroutine = null;
@@ -200,5 +211,19 @@ public class AkariSpiritStep : MonoBehaviour
 
         isDashing = false;
         isRecovering = false;
+    }
+
+    public void QueuePassingReaperAttack()
+    {
+        if (!isDashing || passingReaperQueued)
+            return;
+
+        passingReaperQueued = true;
+        passingReaperAttackFinished = false;
+    }
+
+    public void CompletePassingReaperAttack()
+    {
+        passingReaperAttackFinished = true;
     }
 }
