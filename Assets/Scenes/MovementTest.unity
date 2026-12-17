@@ -1536,6 +1536,56 @@ Transform:
   - {fileID: 305839828}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &840077093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 840077094}
+  - component: {fileID: 840077095}
+  m_Layer: 6
+  m_Name: WispFirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &840077094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840077093}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.8, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1778593364}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &840077095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 840077093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff05bf1993f48014f84cef7ab4d95b3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariWispFlame
+  inputReader: {fileID: 1778593361}
+  movement: {fileID: 1778593360}
+  firePoint: {fileID: 840077094}
+  projectilePrefab: {fileID: 7414352810017055547, guid: 17faa6a48c77d9c44a6d22f5571aa001, type: 3}
+  damage: 8
+  fireCooldown: 2.5
 --- !u!1 &945714638
 GameObject:
   m_ObjectHideFlags: 0
@@ -2964,8 +3014,6 @@ MonoBehaviour:
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
   movement: {fileID: 1778593360}
-  visuals: {fileID: 1252934389}
-  dashEffect: {fileID: 0}
 --- !u!114 &1778593359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3106,6 +3154,7 @@ Transform:
   m_Children:
   - {fileID: 1252934389}
   - {fileID: 2124669147}
+  - {fileID: 840077094}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1778593365

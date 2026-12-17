@@ -14,7 +14,6 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private AkariInputReader inputReader;
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariMovement movement;
-    [SerializeField] private Transform visuals;
 
     private float defaultGravityScale;
 
