@@ -23,6 +23,8 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float wallJumpLockTime = 0.15f;
 
     private bool isWallClinging;
+    private bool wallJumpOrientationLocked;
+    private float wallJumpLockedScaleX;
 
     private bool combatLocked;
 
@@ -124,30 +126,44 @@ public class AkariMovement : MonoBehaviour
         animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
         animator.SetBool("IsGrounded", groundCheck.IsGrounded);
         animator.SetFloat("VerticalSpeed", rb.linearVelocity.y);
+
+        bool isWallSliding =
+            !groundCheck.IsGrounded &&
+            wallCheck.IsTouchingWall &&
+            rb.linearVelocity.y <= 0f;
+
+        animator.SetBool("IsWallSliding", isWallSliding);
     }
 
     private void HandleFacingDirection()
     {
         bool interactingWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
 
+        if (wallJumpOrientationLocked)
+        {
+            visuals.localScale = new Vector3(wallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
+
+            return;
+        }
+
         if (interactingWithWall)
         {
             facingDirection = -wallCheck.WallDirection;
-        }
-        else
-        {
-            float horizontalInput = inputReader.MoveInput.x;
 
-            if (horizontalInput > 0.01f)
-                facingDirection = 1;
-            else if (horizontalInput < -0.01f)
-                facingDirection = -1;
+            // Wall animations are authored facing left.
+            visuals.localScale = new Vector3(initialVisualScale.x * wallCheck.WallDirection, initialVisualScale.y, initialVisualScale.z);
+
+            return;
         }
 
-        if (visuals != null)
-        {
-            visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
-        }
+        float horizontalInput = inputReader.MoveInput.x;
+
+        if (horizontalInput > 0.01f)
+            facingDirection = 1;
+        else if (horizontalInput < -0.01f)
+            facingDirection = -1;
+
+        visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
     private void HandleJumpInput()
@@ -212,6 +228,13 @@ public class AkariMovement : MonoBehaviour
             }
 
             facingDirection = -wallCheck.WallDirection;
+            wallJumpLockedScaleX = initialVisualScale.x * wallCheck.WallDirection;
+            wallJumpOrientationLocked = true;
+
+            if (animator != null)
+            {
+                animator.SetTrigger("WallJump");
+            }
 
             rb.linearVelocity = velocity;
 
@@ -342,5 +365,11 @@ public class AkariMovement : MonoBehaviour
             return;
 
         animator.SetBool("IsAttacking", attacking);
+    }
+
+    public void UnlockWallJumpOrientation()
+    {
+        wallJumpOrientationLocked = false;
+        visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
     }
 }

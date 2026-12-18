@@ -3991,6 +3991,7 @@ GameObject:
   - component: {fileID: 1252934389}
   - component: {fileID: 1252934390}
   - component: {fileID: 1252934391}
+  - component: {fileID: 1252934392}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -4097,6 +4098,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1252934392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252934388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e95d73b47f41288438abe2e18ba1bd88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariAnimationEvents
 --- !u!1 &1339495780
 GameObject:
   m_ObjectHideFlags: 0
@@ -4788,7 +4801,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c60b9f8b6a82b534b888ae8de2a1afee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariWallCheck
-  checkOffset: {x: 0.65, y: -1}
+  checkOffset: {x: 0.8125, y: -0.85}
   checkSize: {x: 0.12, y: 1.8}
   wallLayer:
     serializedVersion: 2
@@ -5908,7 +5921,7 @@ Transform:
   m_GameObject: {fileID: 2124669145}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0625, y: -2.46, z: 0}
+  m_LocalPosition: {x: 0.125, y: -2.0625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
