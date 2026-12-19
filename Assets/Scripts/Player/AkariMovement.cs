@@ -192,6 +192,9 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
+        if (combatLocked)
+            return;
+
         if (interactingWithWall)
         {
             facingDirection = -wallCheck.WallDirection;
@@ -333,7 +336,23 @@ public class AkariMovement : MonoBehaviour
         if (wallJumpLockCounter > 0f || verticalWallJumpLocked)
             return;
 
-        float targetSpeed = inputReader.MoveInput.x * moveSpeed;
+        float horizontalInput = inputReader.MoveInput.x;
+        float targetSpeed;
+
+        if (groundCheck.IsGrounded)
+        {
+            bool hasHorizontalInput = Mathf.Abs(horizontalInput) > 0.01f;
+            bool hasHorizontalMomentum = Mathf.Abs(velocity.x) > 0.1f;
+
+            ChangeState(hasHorizontalInput || hasHorizontalMomentum ? AkariMovementState.Run : AkariMovementState.Idle);
+
+            targetSpeed = currentState == AkariMovementState.Run ? horizontalInput * moveSpeed : 0f;
+        }
+        else
+        {
+            // Preserve the existing input-based air control.
+            targetSpeed = horizontalInput * moveSpeed;
+        }
 
         float speedChange = Mathf.Abs(targetSpeed) > 0.01f ? acceleration : deceleration;
 
@@ -438,26 +457,19 @@ public class AkariMovement : MonoBehaviour
         if (!wallJumpOrientationLocked)
             return;
 
-        if (animator == null ||
-            !animator.isActiveAndEnabled ||
-            animator.runtimeAnimatorController == null)
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
         {
             ReleaseWallJumpOrientationLock();
             return;
         }
 
-        AnimatorStateInfo currentStateInfo =
-            animator.GetCurrentAnimatorStateInfo(0);
+        AnimatorStateInfo currentStateInfo = animator.GetCurrentAnimatorStateInfo(0);
 
-        bool currentStateIsWallJump =
-            currentStateInfo.IsName("Base Layer.WallJump");
+        bool currentStateIsWallJump = currentStateInfo.IsName("Base Layer.WallJump");
 
         bool isTransitioning = animator.IsInTransition(0);
 
-        bool nextStateIsWallJump =
-            isTransitioning &&
-            animator.GetNextAnimatorStateInfo(0)
-                .IsName("Base Layer.WallJump");
+        bool nextStateIsWallJump = isTransitioning && animator.GetNextAnimatorStateInfo(0).IsName("Base Layer.WallJump");
 
         if (currentStateIsWallJump || nextStateIsWallJump)
         {
@@ -471,9 +483,7 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        if (!wallJumpAnimatorEntered &&
-            !isTransitioning &&
-            Time.frameCount > wallJumpAnimatorEntryDeadlineFrame)
+        if (!wallJumpAnimatorEntered && !isTransitioning && Time.frameCount > wallJumpAnimatorEntryDeadlineFrame)
         {
             ReleaseWallJumpOrientationLock();
         }
@@ -507,29 +517,22 @@ public class AkariMovement : MonoBehaviour
 
         if (groundCheck.IsGrounded)
         {
-            ChangeState(
-                Mathf.Abs(velocity.x) > 0.1f
-                    ? AkariMovementState.Run
-                    : AkariMovementState.Idle
-            );
+            bool hasHorizontalInput = Mathf.Abs(inputReader.MoveInput.x) > 0.01f;
+
+            bool hasHorizontalMomentum = Mathf.Abs(velocity.x) > 0.1f;
+
+            ChangeState(!combatLocked && (hasHorizontalInput || hasHorizontalMomentum) ? AkariMovementState.Run : AkariMovementState.Idle);
+
             return;
         }
 
         if (wallCheck.IsTouchingWall && velocity.y <= 0f)
         {
-            ChangeState(
-                isWallClinging
-                    ? AkariMovementState.WallCling
-                    : AkariMovementState.WallSlide
-            );
+            ChangeState(isWallClinging ? AkariMovementState.WallCling : AkariMovementState.WallSlide);
             return;
         }
 
-        ChangeState(
-            velocity.y > 0f
-                ? AkariMovementState.Jump
-                : AkariMovementState.Fall
-        );
+        ChangeState(velocity.y > 0f ? AkariMovementState.Jump : AkariMovementState.Fall);
     }
 
     private void ChangeState(AkariMovementState newState)
