@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class AkariMovement : MonoBehaviour
 {
+    private AkariMovementState currentState = AkariMovementState.Idle;
+    public AkariMovementState CurrentState => currentState;
+
     [Header("Horizontal Movement")]
     [SerializeField] private float moveSpeed = 7.5f;
     [SerializeField] private float acceleration = 60f;
@@ -24,9 +27,26 @@ public class AkariMovement : MonoBehaviour
 
     private bool isWallClinging;
     private bool wallJumpOrientationLocked;
+
+    private bool wallJumpAnimatorEntered;
+    private int wallJumpAnimatorEntryDeadlineFrame;
+
+    private const int WallJumpAnimatorEntryGraceFrames = 2;
+
+    private bool verticalWallJumpLocked;
     private float wallJumpLockedScaleX;
 
     private bool combatLocked;
+
+    private int verticalWallJumpDirection;
+
+    [Header("Wall Visual Offset")]
+    [SerializeField] private float wallVisualOffset = 0.75f;
+    [SerializeField] private float wallVisualSmoothTime = 0.08f;
+
+    private float visualPositionVelocity;
+    private float currentWallOffset;
+    private float targetWallOffset;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -77,6 +97,7 @@ public class AkariMovement : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        UpdateWallJumpOrientationLock();
         HandleFacingDirection();
         HandleJumpInput();
         UpdateAnimationParameters();
@@ -87,13 +108,21 @@ public class AkariMovement : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        ReleaseWallJumpOrientationLock();
+    }
+
     private void FixedUpdate()
     {
         groundCheck.CheckGrounded();
         wallCheck.CheckWall(facingDirection);
 
         if (spiritStep != null && spiritStep.IsDashing)
+        {
+            UpdateMovementState(rb.linearVelocity);
             return;
+        }
 
         UpdateCoyoteTime();
 
@@ -112,8 +141,16 @@ public class AkariMovement : MonoBehaviour
             HandleWallSlide(ref velocity);
             HandleBetterGravity(ref velocity);
         }
-
         HandleJumpCut(ref velocity);
+
+        if (verticalWallJumpLocked && velocity.y <= 0f)
+        {
+            verticalWallJumpLocked = false;
+            wallJumpOrientationLocked = false;
+        }
+
+        UpdateMovementState(velocity);
+        UpdateWallVisualOffset();
 
         rb.linearVelocity = velocity;
     }
@@ -142,6 +179,15 @@ public class AkariMovement : MonoBehaviour
         if (wallJumpOrientationLocked)
         {
             visuals.localScale = new Vector3(wallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
+
+            return;
+        }
+
+        if (verticalWallJumpLocked)
+        {
+            facingDirection = -verticalWallJumpDirection;
+
+            visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
 
             return;
         }
@@ -212,13 +258,17 @@ public class AkariMovement : MonoBehaviour
         // Wall jump takes priority over coyote time.
         if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
         {
-            bool pressingUp = inputReader.MoveInput.y > 0.5f;
+            bool verticalWallJump = isWallClinging && inputReader.MoveInput.y > 0.1f;
 
-            if (pressingUp)
+            if (verticalWallJump)
             {
-                // Space + W: jump upwards.
+                // Jump vertically while maintaining the orientation towards the wall.
+                verticalWallJumpDirection = wallCheck.WallDirection;
+
                 velocity.x = 0f;
                 velocity.y = upwardWallJumpForce;
+
+                verticalWallJumpLocked = true;
             }
             else
             {
@@ -228,12 +278,28 @@ public class AkariMovement : MonoBehaviour
             }
 
             facingDirection = -wallCheck.WallDirection;
-            wallJumpLockedScaleX = initialVisualScale.x * wallCheck.WallDirection;
-            wallJumpOrientationLocked = true;
+
+            if (!verticalWallJump)
+            {
+                wallJumpAnimatorEntered = false;
+                wallJumpAnimatorEntryDeadlineFrame = Time.frameCount + WallJumpAnimatorEntryGraceFrames;
+
+                wallJumpLockedScaleX = initialVisualScale.x * wallCheck.WallDirection;
+                wallJumpOrientationLocked = true;
+
+                visuals.localScale = new Vector3(wallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
+            }
 
             if (animator != null)
             {
-                animator.SetTrigger("WallJump");
+                if (verticalWallJump)
+                {
+                    animator.SetTrigger("VerticalWallJump");
+                }
+                else
+                {
+                    animator.SetTrigger("WallJump");
+                }
             }
 
             rb.linearVelocity = velocity;
@@ -264,7 +330,7 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        if (wallJumpLockCounter > 0f)
+        if (wallJumpLockCounter > 0f || verticalWallJumpLocked)
             return;
 
         float targetSpeed = inputReader.MoveInput.x * moveSpeed;
@@ -367,9 +433,146 @@ public class AkariMovement : MonoBehaviour
         animator.SetBool("IsAttacking", attacking);
     }
 
-    public void UnlockWallJumpOrientation()
+    private void UpdateWallJumpOrientationLock()
+    {
+        if (!wallJumpOrientationLocked)
+            return;
+
+        if (animator == null ||
+            !animator.isActiveAndEnabled ||
+            animator.runtimeAnimatorController == null)
+        {
+            ReleaseWallJumpOrientationLock();
+            return;
+        }
+
+        AnimatorStateInfo currentStateInfo =
+            animator.GetCurrentAnimatorStateInfo(0);
+
+        bool currentStateIsWallJump =
+            currentStateInfo.IsName("Base Layer.WallJump");
+
+        bool isTransitioning = animator.IsInTransition(0);
+
+        bool nextStateIsWallJump =
+            isTransitioning &&
+            animator.GetNextAnimatorStateInfo(0)
+                .IsName("Base Layer.WallJump");
+
+        if (currentStateIsWallJump || nextStateIsWallJump)
+        {
+            wallJumpAnimatorEntered = true;
+            return;
+        }
+
+        if (wallJumpAnimatorEntered && !isTransitioning)
+        {
+            ReleaseWallJumpOrientationLock();
+            return;
+        }
+
+        if (!wallJumpAnimatorEntered &&
+            !isTransitioning &&
+            Time.frameCount > wallJumpAnimatorEntryDeadlineFrame)
+        {
+            ReleaseWallJumpOrientationLock();
+        }
+    }
+
+    private void ReleaseWallJumpOrientationLock()
     {
         wallJumpOrientationLocked = false;
-        visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
+        wallJumpAnimatorEntered = false;
+    }
+
+    private void UpdateMovementState(Vector2 velocity)
+    {
+        if (spiritStep != null && spiritStep.IsDashing)
+        {
+            ChangeState(AkariMovementState.SpiritStep);
+            return;
+        }
+
+        if (verticalWallJumpLocked)
+        {
+            ChangeState(AkariMovementState.VerticalWallJump);
+            return;
+        }
+
+        if (wallJumpOrientationLocked)
+        {
+            ChangeState(AkariMovementState.WallJump);
+            return;
+        }
+
+        if (groundCheck.IsGrounded)
+        {
+            ChangeState(
+                Mathf.Abs(velocity.x) > 0.1f
+                    ? AkariMovementState.Run
+                    : AkariMovementState.Idle
+            );
+            return;
+        }
+
+        if (wallCheck.IsTouchingWall && velocity.y <= 0f)
+        {
+            ChangeState(
+                isWallClinging
+                    ? AkariMovementState.WallCling
+                    : AkariMovementState.WallSlide
+            );
+            return;
+        }
+
+        ChangeState(
+            velocity.y > 0f
+                ? AkariMovementState.Jump
+                : AkariMovementState.Fall
+        );
+    }
+
+    private void ChangeState(AkariMovementState newState)
+    {
+        if (currentState == newState)
+            return;
+
+        currentState = newState;
+    }
+
+    private void UpdateWallVisualOffset()
+    {
+        bool shouldOffset = isWallClinging || (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f) || verticalWallJumpLocked || (wallJumpOrientationLocked);
+
+        if (shouldOffset)
+        {
+            int wallDirection;
+
+            if (verticalWallJumpLocked)
+            {
+                wallDirection = verticalWallJumpDirection;
+            }
+            else if (wallJumpOrientationLocked)
+            {
+                wallDirection = Mathf.RoundToInt(wallJumpLockedScaleX / initialVisualScale.x);
+            }
+            else
+            {
+                wallDirection = wallCheck.WallDirection;
+            }
+
+            if (wallDirection != 0)
+                targetWallOffset = -wallDirection * wallVisualOffset;
+        }
+        else
+        {
+            targetWallOffset = 0f;
+        }
+
+        currentWallOffset = Mathf.SmoothDamp(currentWallOffset, targetWallOffset, ref visualPositionVelocity, wallVisualSmoothTime);
+
+        Vector3 position = visuals.localPosition;
+        position.x = currentWallOffset;
+        visuals.localPosition = position;
     }
 }
