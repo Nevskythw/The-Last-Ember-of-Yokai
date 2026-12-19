@@ -1,0 +1,70 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody2D))]
+public class AkariController : MonoBehaviour
+{
+    [Header("Core Components")]
+    [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private AkariMovement movement;
+    [SerializeField] private AkariInputReader inputReader;
+    [SerializeField] private AkariGroundCheck groundCheck;
+    [SerializeField] private AkariWallCheck wallCheck;
+    [SerializeField] private AkariSpiritStep spiritStep;
+
+    [Header("Visual Components")]
+    [SerializeField] private Transform visuals;
+    [SerializeField] private Animator animator;
+
+    public Rigidbody2D Rigidbody => rb;
+    public AkariMovement Movement => movement;
+    public AkariInputReader InputReader => inputReader;
+    public AkariGroundCheck GroundCheck => groundCheck;
+    public AkariWallCheck WallCheck => wallCheck;
+    public AkariSpiritStep SpiritStep => spiritStep;
+    public Transform Visuals => visuals;
+    public Animator Animator => animator;
+
+    public AkariStateMachine StateMachine { get; private set; }
+
+    private void Awake()
+    {
+        if (rb == null)
+            rb = GetComponent<Rigidbody2D>();
+
+        if (movement == null)
+            movement = GetComponent<AkariMovement>();
+
+        if (inputReader == null)
+            inputReader = GetComponent<AkariInputReader>();
+
+        if (groundCheck == null)
+            groundCheck = GetComponent<AkariGroundCheck>();
+
+        if (wallCheck == null)
+            wallCheck = GetComponent<AkariWallCheck>();
+
+        if (spiritStep == null)
+            spiritStep = GetComponent<AkariSpiritStep>();
+
+        if (animator == null && visuals != null)
+            animator = visuals.GetComponent<Animator>();
+
+        StateMachine = new AkariStateMachine();
+    }
+
+    private void Update()
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        StateMachine.Update();
+    }
+
+    private void FixedUpdate()
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        StateMachine.FixedUpdate();
+    }
+}
