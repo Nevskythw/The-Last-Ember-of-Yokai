@@ -463,13 +463,6 @@ public class AkariMovement : MonoBehaviour
         if (!wallJumpOrientationLocked)
             return;
 
-        // Landing always releases the wall-jump orientation lock.
-        if (groundCheck != null && groundCheck.IsGrounded)
-        {
-            ReleaseWallJumpOrientationLock();
-            return;
-        }
-
         if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
         {
             ReleaseWallJumpOrientationLock();

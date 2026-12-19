@@ -5827,20 +5827,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c972425de5c1bd41982f62c7730f7c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariMovement
-  moveSpeed: 7.5
-  acceleration: 60
-  deceleration: 80
+  moveSpeed: 10
+  acceleration: 50
+  deceleration: 1000
   jumpForce: 23
   jumpCutMultiplier: 0.5
   coyoteTime: 0.12
   jumpBufferTime: 0.12
   fallGravityMultiplier: 1.67
   maxFallSpeed: 25
-  wallSlideSpeed: 2.5
-  wallJumpForce: {x: 15, y: 12}
+  wallSlideSpeed: 4
+  wallJumpForce: {x: 16, y: 16}
   upwardWallJumpForce: 18
   wallJumpLockTime: 0.15
-  wallVisualOffset: 0.75
+  wallVisualOffsetRight: 0.75
+  wallVisualOffsetLeft: 1.125
   wallVisualSmoothTime: 0.01
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
