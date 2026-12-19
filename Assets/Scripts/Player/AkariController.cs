@@ -26,6 +26,9 @@ public class AkariController : MonoBehaviour
 
     public AkariStateMachine StateMachine { get; private set; }
 
+    public AkariIdleState IdleState { get; private set; }
+    public AkariRunState RunState { get; private set; }
+
     private void Awake()
     {
         if (rb == null)
@@ -50,6 +53,11 @@ public class AkariController : MonoBehaviour
             animator = visuals.GetComponent<Animator>();
 
         StateMachine = new AkariStateMachine();
+
+        IdleState = new AkariIdleState(this, StateMachine);
+        RunState = new AkariRunState(this, StateMachine);
+
+        StateMachine.Initialize(IdleState);
     }
 
     private void Update()
