@@ -136,11 +136,14 @@ public class AkariMovement : MonoBehaviour
         HandleHorizontalMovement(ref velocity);
         HandleWallCling(ref velocity);
 
-        if (!isWallClinging)
+        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded & wallCheck.IsTouchingWall & rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
+
+        if (!useWallClingPath)
         {
             HandleWallSlide(ref velocity);
             HandleBetterGravity(ref velocity);
         }
+
         HandleJumpCut(ref velocity);
 
         if (verticalWallJumpLocked && velocity.y <= 0f)
@@ -187,7 +190,7 @@ public class AkariMovement : MonoBehaviour
         {
             facingDirection = -verticalWallJumpDirection;
 
-            visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
+            visuals.localScale = new Vector3(initialVisualScale.x * verticalWallJumpDirection, initialVisualScale.y, initialVisualScale.z);
 
             return;
         }
@@ -376,17 +379,41 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallCling(ref Vector2 velocity)
     {
-        bool pressingIntoWall = inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
+        bool pressingIntoWall =
+            inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
 
-        bool canCling = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f && pressingIntoWall;
+        bool canDescendAlongWall =
+            !groundCheck.IsGrounded &&
+            wallCheck.IsTouchingWall &&
+            velocity.y <= 0f;
 
+        bool canCling = canDescendAlongWall && pressingIntoWall;
+
+        // Retain this flag during the first integration step.
         isWallClinging = canCling;
 
-        if (isWallClinging)
+        // Do not replace higher-priority jump states with a wall state.
+        if (canDescendAlongWall &&
+            !verticalWallJumpLocked &&
+            !wallJumpOrientationLocked)
         {
-            // Clinging slows the fall instead of stopping it.
-            rb.gravityScale = defaultGravityScale;
+            ChangeState(
+                canCling
+                    ? AkariMovementState.WallCling
+                    : AkariMovementState.WallSlide
+            );
+        }
 
+        bool useClingSpeed =
+            canDescendAlongWall &&
+            isWallClinging &&
+            currentState == AkariMovementState.WallCling &&
+            !verticalWallJumpLocked &&
+            !wallJumpOrientationLocked;
+
+        if (useClingSpeed)
+        {
+            rb.gravityScale = defaultGravityScale;
             velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed * 0.5f);
         }
     }

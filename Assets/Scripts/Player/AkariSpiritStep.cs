@@ -74,6 +74,9 @@ public class AkariSpiritStep : MonoBehaviour
         if (!CanStartDash)
             return;
 
+        if (movement.CurrentState == AkariMovementState.WallSlide || movement.CurrentState == AkariMovementState.WallCling)
+            return;
+
         bool isGrounded = groundCheck.IsGrounded;
 
         // Akari can only use one dash before landing.

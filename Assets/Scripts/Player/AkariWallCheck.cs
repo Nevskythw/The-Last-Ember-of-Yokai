@@ -14,7 +14,7 @@ public class AkariWallCheck : MonoBehaviour
     {
         Vector2 rightPosition = (Vector2)transform.position + checkOffset;
 
-        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x, checkOffset.y);
+        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x + 0.375f, checkOffset.y);
 
         bool touchingRight = Physics2D.OverlapBox(rightPosition, checkSize, 0f, wallLayer);
 
@@ -38,7 +38,7 @@ public class AkariWallCheck : MonoBehaviour
 
         Vector2 rightPosition = (Vector2)transform.position + checkOffset;
 
-        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x, checkOffset.y);
+        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x + 0.375f, checkOffset.y);
 
         Gizmos.DrawWireCube(rightPosition, checkSize);
         Gizmos.DrawWireCube(leftPosition, checkSize);
