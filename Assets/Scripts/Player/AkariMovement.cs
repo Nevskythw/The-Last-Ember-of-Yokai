@@ -41,7 +41,8 @@ public class AkariMovement : MonoBehaviour
     private int verticalWallJumpDirection;
 
     [Header("Wall Visual Offset")]
-    [SerializeField] private float wallVisualOffset = 0.75f;
+    [SerializeField] private float wallVisualOffsetRight = 0.75f;
+    [SerializeField] private float wallVisualOffsetLeft = 1.125f;
     [SerializeField] private float wallVisualSmoothTime = 0.08f;
 
     private float visualPositionVelocity;
@@ -462,6 +463,13 @@ public class AkariMovement : MonoBehaviour
         if (!wallJumpOrientationLocked)
             return;
 
+        // Landing always releases the wall-jump orientation lock.
+        if (groundCheck != null && groundCheck.IsGrounded)
+        {
+            ReleaseWallJumpOrientationLock();
+            return;
+        }
+
         if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
         {
             ReleaseWallJumpOrientationLock();
@@ -570,7 +578,11 @@ public class AkariMovement : MonoBehaviour
             }
 
             if (wallDirection != 0)
-                targetWallOffset = -wallDirection * wallVisualOffset;
+            {
+                float offset = wallDirection == 1 ? wallVisualOffsetRight : wallVisualOffsetLeft;
+
+                targetWallOffset = -wallDirection * offset;
+            }
         }
         else
         {
