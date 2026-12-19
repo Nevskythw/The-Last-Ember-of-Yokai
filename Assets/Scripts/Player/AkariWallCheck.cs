@@ -12,20 +12,13 @@ public class AkariWallCheck : MonoBehaviour
 
     public void CheckWall(int facingDirection)
     {
-        Vector2 rightPosition =
-            (Vector2)transform.position + checkOffset;
+        Vector2 rightPosition = (Vector2)transform.position + checkOffset;
 
-        Vector2 leftPosition =
-            (Vector2)transform.position +
-            new Vector2(-checkOffset.x, checkOffset.y);
+        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x, checkOffset.y);
 
-        bool touchingRight = Physics2D.OverlapBox(
-            rightPosition, checkSize, 0f, wallLayer
-        );
+        bool touchingRight = Physics2D.OverlapBox(rightPosition, checkSize, 0f, wallLayer);
 
-        bool touchingLeft = Physics2D.OverlapBox(
-            leftPosition, checkSize, 0f, wallLayer
-        );
+        bool touchingLeft = Physics2D.OverlapBox(leftPosition, checkSize, 0f, wallLayer);
 
         IsTouchingWall = touchingRight || touchingLeft;
 
@@ -43,12 +36,9 @@ public class AkariWallCheck : MonoBehaviour
     {
         Gizmos.color = Color.cyan;
 
-        Vector2 rightPosition =
-            (Vector2)transform.position + checkOffset;
+        Vector2 rightPosition = (Vector2)transform.position + checkOffset;
 
-        Vector2 leftPosition =
-            (Vector2)transform.position +
-            new Vector2(-checkOffset.x, checkOffset.y);
+        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x, checkOffset.y);
 
         Gizmos.DrawWireCube(rightPosition, checkSize);
         Gizmos.DrawWireCube(leftPosition, checkSize);
