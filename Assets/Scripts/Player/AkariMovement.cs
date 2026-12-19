@@ -37,6 +37,8 @@ public class AkariMovement : MonoBehaviour
     private float wallJumpLockedScaleX;
 
     private bool combatLocked;
+    private bool movementFrozen;
+    private float gravityBeforeFreeze;
 
     private int verticalWallJumpDirection;
 
@@ -118,6 +120,14 @@ public class AkariMovement : MonoBehaviour
     {
         groundCheck.CheckGrounded();
         wallCheck.CheckWall(facingDirection);
+
+        if (movementFrozen)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
+            UpdateMovementState(Vector2.zero);
+            return;
+        }
 
         if (spiritStep != null && spiritStep.IsDashing)
         {
