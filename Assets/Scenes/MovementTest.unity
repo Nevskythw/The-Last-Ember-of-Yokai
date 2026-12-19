@@ -4788,8 +4788,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c60b9f8b6a82b534b888ae8de2a1afee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariWallCheck
-  checkOffset: {x: 0.8125, y: 0}
-  checkSize: {x: 0.12, y: 1}
+  checkOffset: {x: 0.8125, y: 0.5}
+  checkSize: {x: 0.12, y: 0.5}
   wallLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -4819,7 +4819,7 @@ MonoBehaviour:
   upwardWallJumpForce: 18
   wallJumpLockTime: 0.15
   wallVisualOffset: 0.75
-  wallVisualSmoothTime: 0.08
+  wallVisualSmoothTime: 0.01
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
