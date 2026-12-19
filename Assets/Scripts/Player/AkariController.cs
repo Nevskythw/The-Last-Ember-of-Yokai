@@ -28,6 +28,8 @@ public class AkariController : MonoBehaviour
 
     public AkariIdleState IdleState { get; private set; }
     public AkariRunState RunState { get; private set; }
+    public AkariJumpState JumpState { get; private set; }
+    public AkariFallState FallState { get; private set; }
 
     private void Awake()
     {
@@ -56,6 +58,8 @@ public class AkariController : MonoBehaviour
 
         IdleState = new AkariIdleState(this, StateMachine);
         RunState = new AkariRunState(this, StateMachine);
+        JumpState = new AkariJumpState(this, StateMachine);
+        FallState = new AkariFallState(this, StateMachine);
 
         StateMachine.Initialize(IdleState);
     }

@@ -7,9 +7,19 @@ public class AkariRunState : AkariState
 
     public override void Update()
     {
-        if (akari.Movement.CurrentState == AkariMovementState.Idle)
+        switch (akari.Movement.CurrentState)
         {
-            stateMachine.ChangeState(akari.IdleState);
+            case AkariMovementState.Idle:
+                stateMachine.ChangeState(akari.IdleState);
+                break;
+
+            case AkariMovementState.Jump:
+                stateMachine.ChangeState(akari.JumpState);
+                break;
+
+            case AkariMovementState.Fall:
+                stateMachine.ChangeState(akari.FallState);
+                break;
         }
     }
 }
