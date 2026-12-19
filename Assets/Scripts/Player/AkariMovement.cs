@@ -346,10 +346,9 @@ public class AkariMovement : MonoBehaviour
         {
             bool hasHorizontalInput = Mathf.Abs(horizontalInput) > 0.01f;
             bool hasHorizontalMomentum = Mathf.Abs(velocity.x) > 0.1f;
+            bool shouldRun = hasHorizontalInput || hasHorizontalMomentum;
 
-            ChangeState(hasHorizontalInput || hasHorizontalMomentum ? AkariMovementState.Run : AkariMovementState.Idle);
-
-            targetSpeed = currentState == AkariMovementState.Run ? horizontalInput * moveSpeed : 0f;
+            targetSpeed = shouldRun ? horizontalInput * moveSpeed : 0f;
         }
         else
         {
@@ -379,37 +378,16 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallCling(ref Vector2 velocity)
     {
-        bool pressingIntoWall =
-            inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
+        bool pressingIntoWall = inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
 
-        bool canDescendAlongWall =
-            !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall &&
-            velocity.y <= 0f;
+        bool canDescendAlongWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
 
         bool canCling = canDescendAlongWall && pressingIntoWall;
 
         // Retain this flag during the first integration step.
         isWallClinging = canCling;
 
-        // Do not replace higher-priority jump states with a wall state.
-        if (canDescendAlongWall &&
-            !verticalWallJumpLocked &&
-            !wallJumpOrientationLocked)
-        {
-            ChangeState(
-                canCling
-                    ? AkariMovementState.WallCling
-                    : AkariMovementState.WallSlide
-            );
-        }
-
-        bool useClingSpeed =
-            canDescendAlongWall &&
-            isWallClinging &&
-            currentState == AkariMovementState.WallCling &&
-            !verticalWallJumpLocked &&
-            !wallJumpOrientationLocked;
+        bool useClingSpeed = canDescendAlongWall && isWallClinging && !verticalWallJumpLocked && !wallJumpOrientationLocked;
 
         if (useClingSpeed)
         {
