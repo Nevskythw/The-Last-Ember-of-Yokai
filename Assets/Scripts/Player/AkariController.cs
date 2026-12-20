@@ -10,6 +10,7 @@ public class AkariController : MonoBehaviour
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private AkariSpiritStep spiritStep;
+    [SerializeField] private AkariCombatController combatController;
 
     [Header("Visual Components")]
     [SerializeField] private Transform visuals;
@@ -23,6 +24,7 @@ public class AkariController : MonoBehaviour
     public AkariSpiritStep SpiritStep => spiritStep;
     public Transform Visuals => visuals;
     public Animator Animator => animator;
+    public AkariCombatController CombatController => combatController;
 
     public AkariStateMachine StateMachine { get; private set; }
 
@@ -58,6 +60,9 @@ public class AkariController : MonoBehaviour
 
         if (animator == null && visuals != null)
             animator = visuals.GetComponent<Animator>();
+
+        if (combatController == null)
+            combatController = GetComponent<AkariCombatController>();
 
         StateMachine = new AkariStateMachine();
 
