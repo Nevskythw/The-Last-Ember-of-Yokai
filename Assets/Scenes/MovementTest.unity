@@ -5819,13 +5819,14 @@ MonoBehaviour:
   groundCheck: {fileID: 2124669146}
   movement: {fileID: 1778593360}
   ballPrefab: {fileID: 2372243716869310246, guid: 363f7dcdf8cf60b438ff7df24f2852a1, type: 3}
-  bodyCollider: {fileID: 0}
+  bodyCollider: {fileID: 1778593362}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 128
   ballDistance: 14
   ballSpeed: 18
   maxHorizontalStepTime: 4
+  reformOffset: {x: 0, y: 0}
 --- !u!114 &1778593359
 MonoBehaviour:
   m_ObjectHideFlags: 0
