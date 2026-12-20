@@ -9,7 +9,7 @@ public class AkariWallClingState : AkariMovementStateBase
 
     }
 
-    public void ApplyWallClingMovement(ref Vector2 velocity)
+    public bool ApplyWallClingMovement(ref Vector2 velocity)
     {
         bool canDescendAlongWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f;
 
@@ -22,5 +22,7 @@ public class AkariWallClingState : AkariMovementStateBase
             akari.Rigidbody.gravityScale = akari.Movement.DefaultGravityScale;
             velocity.y = Mathf.Max(velocity.y, -akari.Movement.WallSlideSpeed * 0.5f);
         }
+
+        return akari.Movement.CurrentState == AkariMovementState.WallCling && useClingSpeed;
     }
 }
