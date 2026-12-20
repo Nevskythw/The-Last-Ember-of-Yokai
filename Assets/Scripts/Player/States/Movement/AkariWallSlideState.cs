@@ -11,7 +11,7 @@ public class AkariWallSlideState : AkariMovementStateBase
     {
         base.ApplyVerticalMovement(ref velocity);
 
-        bool canInteractWithWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && akari.Rigidbody.linearVelocity.y <= 0f;
+        bool canInteractWithWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f;
 
         if (!canInteractWithWall)
             return;

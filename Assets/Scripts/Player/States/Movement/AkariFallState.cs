@@ -11,13 +11,8 @@ public class AkariFallState : AkariMovementStateBase
     {
         base.ApplyVerticalMovement(ref velocity);
 
-        akari.Rigidbody.gravityScale =
-            akari.Movement.DefaultGravityScale *
-            akari.Movement.FallGravityMultiplier;
+        akari.Rigidbody.gravityScale = akari.Movement.DefaultGravityScale * akari.Movement.FallGravityMultiplier;
 
-        velocity.y = Mathf.Max(
-            velocity.y,
-            -akari.Movement.MaxFallSpeed
-        );
+        velocity.y = Mathf.Max(velocity.y, -akari.Movement.MaxFallSpeed);
     }
 }
