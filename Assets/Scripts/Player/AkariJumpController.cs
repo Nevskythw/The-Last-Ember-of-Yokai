@@ -165,7 +165,7 @@ public class AkariJumpController : MonoBehaviour
         ClearCoyoteTime();
     }
 
-    public void StartWallJumpOrientationLock(int wallDirection, float initialVisualScaleX)
+    private void StartWallJumpOrientationLock(int wallDirection, float initialVisualScaleX)
     {
         wallJumpAnimatorEntered = false;
         wallJumpAnimatorEntryDeadlineFrame = Time.frameCount + WallJumpAnimatorEntryGraceFrames;
@@ -212,13 +212,13 @@ public class AkariJumpController : MonoBehaviour
         }
     }
 
-    public void ReleaseWallJumpOrientationLock()
+    private void ReleaseWallJumpOrientationLock()
     {
         wallJumpOrientationLocked = false;
         wallJumpAnimatorEntered = false;
     }
 
-    public void StartVerticalWallJump(int wallDirection)
+    private void StartVerticalWallJump(int wallDirection)
     {
         verticalWallJumpDirection = wallDirection;
         verticalWallJumpLocked = true;
@@ -232,7 +232,7 @@ public class AkariJumpController : MonoBehaviour
         }
     }
 
-    public void StartWallJumpMovementLock()
+    private void StartWallJumpMovementLock()
     {
         wallJumpMovementLockCounter = wallJumpMovementLockTime;
     }
