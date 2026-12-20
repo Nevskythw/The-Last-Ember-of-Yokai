@@ -19,6 +19,9 @@ public abstract class AkariState
 
     protected void UpdateMovementTransition()
     {
+        if (UpdateCombatTransition())
+            return;
+
         switch (akari.Movement.CurrentState)
         {
             case AkariMovementState.Idle:
@@ -57,5 +60,35 @@ public abstract class AkariState
                 stateMachine.ChangeState(akari.SpiritStepState);
                 break;
         }
+    }
+
+    protected bool UpdateCombatTransition()
+    {
+        if (akari.CombatController == null ||
+            !akari.CombatController.IsAttacking)
+        {
+            return false;
+        }
+
+        switch (akari.CombatController.CurrentAttack)
+        {
+            case AkariCombatAttackType.CrescentDance:
+                stateMachine.ChangeState(akari.CrescentDanceState);
+                break;
+
+            case AkariCombatAttackType.FallingMoon:
+                stateMachine.ChangeState(akari.FallingMoonState);
+                break;
+
+            case AkariCombatAttackType.Moonfall:
+                stateMachine.ChangeState(akari.MoonfallState);
+                break;
+
+            case AkariCombatAttackType.PassingReaper:
+                stateMachine.ChangeState(akari.PassingReaperState);
+                break;
+        }
+
+        return true;
     }
 }

@@ -235,6 +235,8 @@ public class AkariCombatController : MonoBehaviour
 
     private IEnumerator PerformHeavyAttackSequence()
     {
+        CurrentAttack = movement.IsGrounded ? AkariCombatAttackType.FallingMoon : AkariCombatAttackType.Moonfall;
+
         if (movement.IsGrounded)
         {
             // Falling Moon

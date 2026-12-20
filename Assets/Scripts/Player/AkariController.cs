@@ -32,11 +32,17 @@ public class AkariController : MonoBehaviour
     public AkariRunState RunState { get; private set; }
     public AkariJumpState JumpState { get; private set; }
     public AkariFallState FallState { get; private set; }
+
     public AkariWallSlideState WallSlideState { get; private set; }
     public AkariWallClingState WallClingState { get; private set; }
     public AkariWallJumpState WallJumpState { get; private set; }
     public AkariVerticalWallJumpState VerticalWallJumpState { get; private set; }
+
     public AkariSpiritStepState SpiritStepState { get; private set; }
+    public AkariCrescentDanceState CrescentDanceState { get; private set; }
+    public AkariFallingMoonState FallingMoonState { get; private set; }
+    public AkariMoonfallState MoonfallState { get; private set; }
+    public AkariPassingReaperState PassingReaperState { get; private set; }
 
     private void Awake()
     {
@@ -70,11 +76,17 @@ public class AkariController : MonoBehaviour
         RunState = new AkariRunState(this, StateMachine);
         JumpState = new AkariJumpState(this, StateMachine);
         FallState = new AkariFallState(this, StateMachine);
+
         WallSlideState = new AkariWallSlideState(this, StateMachine);
         WallClingState = new AkariWallClingState(this, StateMachine);
         WallJumpState = new AkariWallJumpState(this, StateMachine);
         VerticalWallJumpState = new AkariVerticalWallJumpState(this, StateMachine);
+
         SpiritStepState = new AkariSpiritStepState(this, StateMachine);
+        CrescentDanceState = new AkariCrescentDanceState(this, StateMachine);
+        FallingMoonState = new AkariFallingMoonState(this, StateMachine);
+        MoonfallState = new AkariMoonfallState(this, StateMachine);
+        PassingReaperState = new AkariPassingReaperState(this, StateMachine);
 
         StateMachine.Initialize(IdleState);
     }
