@@ -2881,6 +2881,8 @@ MonoBehaviour:
   lookAheadSmoothTime: 0.5
   movementThreshold: 0.1
   cameraBounds: {fileID: 9870130}
+  spiritStep: {fileID: 1778593358}
+  ballFollowSmoothTime: 0.08
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5013,6 +5015,7 @@ GameObject:
   - component: {fileID: 1252934389}
   - component: {fileID: 1252934390}
   - component: {fileID: 1252934391}
+  - component: {fileID: 1252934392}
   m_Layer: 0
   m_Name: Visuals
   m_TagString: Untagged
@@ -5119,6 +5122,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1252934392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252934388}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f181623f240220145abc0518dceb30c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariAnimationEvents
+  spiritStep: {fileID: 1778593358}
 --- !u!1 &1339495780
 GameObject:
   m_ObjectHideFlags: 0
@@ -5802,11 +5818,11 @@ MonoBehaviour:
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
   movement: {fileID: 1778593360}
-  ballPrefab: {fileID: 0}
+  ballPrefab: {fileID: 2372243716869310246, guid: 363f7dcdf8cf60b438ff7df24f2852a1, type: 3}
   bodyCollider: {fileID: 0}
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   ballDistance: 14
   ballSpeed: 18
   maxHorizontalStepTime: 4

@@ -257,15 +257,17 @@ public class AkariSpiritStep : MonoBehaviour
 
         float travel = ballDistance;
         var filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleMask, useTriggers = false };
-        var hits = new RaycastHit2D[1];
+        var hits = new RaycastHit2D[8];
 
-        if (bodyCollider.Cast(stepDirection, filter, hits, ballDistance) > 0)
-            travel = Mathf.Max(0f, hits[0].distance - 0.02f);
+        int count = bodyCollider.Cast(stepDirection, filter, hits, ballDistance);
+        for (int i = 0; i < count; i++)
+        {
+            // Only walls count; skip floor/ceiling contacts.
+            if (Mathf.Abs(hits[i].normal.x) < 0.5f)
+                continue;
 
-        ballTarget = rb.position + stepDirection * travel;
-
-        activeBall = Instantiate(ballPrefab, transform.position, Quaternion.identity);
-        activeBall.Launch(ballTarget, ballSpeed, stepDirection.x, () => ballArrived = true);
+            travel = Mathf.Min(travel, Mathf.Max(0f, hits[i].distance - 0.02f));
+        }
     }
 
     // Animation event on the last Dash frame

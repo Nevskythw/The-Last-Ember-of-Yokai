@@ -19,6 +19,13 @@ public class AkariCameraController : MonoBehaviour
     [Header("Camera Bounds")]
     [SerializeField] private BoxCollider2D cameraBounds;
 
+    [Header("Spirit Step")]
+    [SerializeField] private AkariSpiritStep spiritStep;
+    [SerializeField] private float ballFollowSmoothTime = 0.08f;
+
+    private float lastBallX;
+    private bool wasFollowingBall;
+
     private Camera cam;
 
     private Vector3 smoothVelocity;
@@ -41,21 +48,31 @@ public class AkariCameraController : MonoBehaviour
         if (target == null || targetRigidbody == null)
             return;
 
-        HandleLookAhead();
+        Transform ball = spiritStep != null ? spiritStep.ActiveBallTransform : null;
+        bool followingBall = ball != null;
 
-        Vector3 targetPosition = new Vector3(
-            target.position.x + followOffset.x + currentLookAhead,
-            target.position.y + followOffset.y,
-            transform.position.z
-        );
+        Vector3 followPosition = followingBall ? ball.position : target.position;
+
+        float horizontalVelocity = targetRigidbody.linearVelocity.x;
+        if (followingBall)
+        {
+            // Ball isn't a rigidbody, so derive its velocity from movement.
+            horizontalVelocity = wasFollowingBall ? (ball.position.x - lastBallX) / Mathf.Max(Time.deltaTime, 0.0001f) : 0f;
+            lastBallX = ball.position.x;
+        }
+        wasFollowingBall = followingBall;
+
+        HandleLookAhead(horizontalVelocity);
+
+        Vector3 targetPosition = new Vector3(followPosition.x + followOffset.x + currentLookAhead, followPosition.y + followOffset.y, transform.position.z);
 
         targetPosition = ClampToBounds(targetPosition);
 
-        Vector3 smoothedPosition = Vector3.SmoothDamp(transform.position, targetPosition, ref smoothVelocity, followSmoothTime);
+        float smoothTime = followingBall ? ballFollowSmoothTime : followSmoothTime;
+        Vector3 smoothedPosition = Vector3.SmoothDamp(transform.position, targetPosition, ref smoothVelocity, smoothTime);
 
         Vector3 clampedPosition = ClampToBounds(smoothedPosition);
 
-        // Stop smoothing momentum from pulling against the camera bounds.
         if (!Mathf.Approximately(smoothedPosition.x, clampedPosition.x))
             smoothVelocity.x = 0f;
 
@@ -65,27 +82,16 @@ public class AkariCameraController : MonoBehaviour
         transform.position = clampedPosition;
     }
 
-    private void HandleLookAhead()
+    private void HandleLookAhead(float horizontalVelocity)
     {
-        float horizontalVelocity = targetRigidbody.linearVelocity.x;
-
         float targetLookAhead = 0f;
 
         if (horizontalVelocity > movementThreshold)
-        {
             targetLookAhead = lookAheadDistance;
-        }
         else if (horizontalVelocity < -movementThreshold)
-        {
             targetLookAhead = -lookAheadDistance;
-        }
 
-        currentLookAhead = Mathf.SmoothDamp(
-            currentLookAhead,
-            targetLookAhead,
-            ref lookAheadVelocity,
-            lookAheadSmoothTime
-        );
+        currentLookAhead = Mathf.SmoothDamp(currentLookAhead, targetLookAhead, ref lookAheadVelocity, lookAheadSmoothTime);
     }
 
     private Vector3 ClampToBounds(Vector3 position)
