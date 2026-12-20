@@ -49,6 +49,7 @@ public class AkariJumpController : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
+        UpdateJumpInput();
         UpdateWallJumpMovementLock(Time.deltaTime);
     }
 
@@ -68,7 +69,7 @@ public class AkariJumpController : MonoBehaviour
         verticalWallJumpDirection = 0;
     }
 
-    public void UpdateJumpInput()
+    private void UpdateJumpInput()
     {
         if (inputReader.ConsumeJumpPressed())
         {

@@ -97,7 +97,6 @@ public class AkariMovement : MonoBehaviour
         jumpController.UpdateWallJumpOrientationLock(animator);
         HandleFacingDirection();
         UpdateCapsuleColliderOffset();
-        jumpController.UpdateJumpInput();
         UpdateAnimationParameters();
     }
 
