@@ -68,14 +68,14 @@ public class AkariMovement : MonoBehaviour
 
     public int FacingDirection => facingDirection;
     public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
-
     public bool IsCombatLocked => combatLocked;
     public bool IsHorizontalMovementLocked => wallJumpLockCounter > 0f || verticalWallJumpLocked;
-
     public float MoveSpeed => moveSpeed;
     public float HorizontalInput => inputReader != null ? inputReader.MoveInput.x : 0f;
-
     public float WallSlideSpeed => wallSlideSpeed;
+    public float DefaultGravityScale => defaultGravityScale;
+    public float FallGravityMultiplier => fallGravityMultiplier;
+    public float MaxFallSpeed => maxFallSpeed;
 
     private void Awake()
     {
@@ -169,12 +169,22 @@ public class AkariMovement : MonoBehaviour
 
         bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
 
-        if (!useWallClingPath)
+        if (!useWallClingPath && akariController != null)
         {
-            if (akariController != null)
-                akariController.WallSlideState.ApplyVerticalMovement(ref velocity);
+            bool canSlideOnWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
 
-            HandleBetterGravity(ref velocity);
+            if (canSlideOnWall)
+            {
+                akariController.WallSlideState.ApplyVerticalMovement(ref velocity);
+            }
+            else if (!groundCheck.IsGrounded && velocity.y < 0f)
+            {
+                akariController.FallState.ApplyVerticalMovement(ref velocity);
+            }
+            else if (akariController.StateMachine.CurrentState != null)
+            {
+                akariController.StateMachine.CurrentState.ApplyVerticalMovement(ref velocity);
+            }
         }
 
         HandleJumpCut(ref velocity);
@@ -390,28 +400,6 @@ public class AkariMovement : MonoBehaviour
             }
 
             jumpCutQueued = false;
-        }
-    }
-
-    private void HandleBetterGravity(ref Vector2 velocity)
-    {
-        bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
-
-        if (isWallSliding)
-        {
-            rb.gravityScale = defaultGravityScale;
-            return;
-        }
-
-        if (velocity.y < 0f)
-        {
-            rb.gravityScale = defaultGravityScale * fallGravityMultiplier;
-
-            velocity.y = Mathf.Max(velocity.y, -maxFallSpeed);
-        }
-        else
-        {
-            rb.gravityScale = defaultGravityScale;
         }
     }
 

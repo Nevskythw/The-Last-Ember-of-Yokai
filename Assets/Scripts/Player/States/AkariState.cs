@@ -27,6 +27,6 @@ public abstract class AkariState
 
     public virtual void ApplyVerticalMovement(ref Vector2 velocity)
     {
-
+        akari.Rigidbody.gravityScale = akari.Movement.DefaultGravityScale;
     }
 }
