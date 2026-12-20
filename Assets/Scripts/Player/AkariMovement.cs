@@ -26,12 +26,13 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private Transform visuals;
     [SerializeField] private AkariSpiritStep spiritStep;
-    [SerializeField] private Animator animator;
     [SerializeField] private AkariJumpController jumpController;
     [SerializeField] private AkariFacingController facingController;
+    [SerializeField] private AkariAnimationController animationController;
 
     private AkariController akariController;
     private AkariMovementStateResolver stateResolver;
+
 
     [Header("Collider")]
     [SerializeField] private CapsuleCollider2D capsuleCollider;
@@ -68,9 +69,6 @@ public class AkariMovement : MonoBehaviour
 
         facingController.InitializeCollider(capsuleCollider);
 
-        if (animator == null && visuals != null)
-            animator = visuals.GetComponent<Animator>();
-
         if (akariController == null)
             akariController = GetComponent<AkariController>();
 
@@ -90,6 +88,9 @@ public class AkariMovement : MonoBehaviour
 
         if (facingController == null)
             facingController = GetComponent<AkariFacingController>();
+
+        if (animationController == null)
+            animationController = GetComponent<AkariAnimationController>();
     }
 
     private void Update()
@@ -97,10 +98,10 @@ public class AkariMovement : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
 
-        jumpController.UpdateWallJumpOrientationLock(animator);
+        jumpController.UpdateWallJumpOrientationLock(animationController.Animator);
         facingController.UpdateFacingDirection();
         facingController.UpdateColliderOffset();
-        UpdateAnimationParameters();
+        animationController.UpdateAnimationParameters();
     }
 
     private void FixedUpdate()
@@ -164,23 +165,6 @@ public class AkariMovement : MonoBehaviour
         rb.linearVelocity = velocity;
     }
 
-    private void UpdateAnimationParameters()
-    {
-        if (animator == null)
-            return;
-
-        animator.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
-        animator.SetBool("IsGrounded", groundCheck.IsGrounded);
-        animator.SetFloat("VerticalSpeed", rb.linearVelocity.y);
-
-        bool isWallSliding =
-            !groundCheck.IsGrounded &&
-            wallCheck.IsTouchingWall &&
-            rb.linearVelocity.y <= 0f;
-
-        animator.SetBool("IsWallSliding", isWallSliding);
-    }
-
     private void HandleJump()
     {
         Vector2 velocity = rb.linearVelocity;
@@ -207,14 +191,6 @@ public class AkariMovement : MonoBehaviour
 
         // Allow horizontal movement while Akari is launched upwards.
         combatLocked = false;
-    }
-
-    public void SetAttackingAnimation(bool attacking)
-    {
-        if (animator == null)
-            return;
-
-        animator.SetBool("IsAttacking", attacking);
     }
 
     private void UpdateMovementState(Vector2 velocity)

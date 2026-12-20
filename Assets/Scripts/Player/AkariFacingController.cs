@@ -11,8 +11,7 @@ public class AkariFacingController : MonoBehaviour
     public int FacingDirection => facingDirection;
     public float InitialVisualScaleX => initialVisualScale.x;
 
-    public int VisualDirection =>
-        akari.Visuals.localScale.x / initialVisualScale.x >= 0f ? 1 : -1;
+    public int VisualDirection => akari.Visuals.localScale.x / initialVisualScale.x >= 0f ? 1 : -1;
 
     private void Awake()
     {
@@ -22,18 +21,11 @@ public class AkariFacingController : MonoBehaviour
 
     public void UpdateFacingDirection()
     {
-        bool interactingWithWall =
-            !akari.GroundCheck.IsGrounded &&
-            akari.WallCheck.IsTouchingWall &&
-            akari.Rigidbody.linearVelocity.y <= 0f;
+        bool interactingWithWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && akari.Rigidbody.linearVelocity.y <= 0f;
 
         if (akari.JumpController.IsWallJumpOrientationLocked)
         {
-            akari.Visuals.localScale = new Vector3(
-                akari.JumpController.WallJumpLockedScaleX,
-                initialVisualScale.y,
-                initialVisualScale.z
-            );
+            akari.Visuals.localScale = new Vector3(akari.JumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
             return;
         }
 
@@ -41,11 +33,7 @@ public class AkariFacingController : MonoBehaviour
         {
             facingDirection = -akari.JumpController.VerticalWallJumpDirection;
 
-            akari.Visuals.localScale = new Vector3(
-                initialVisualScale.x * akari.JumpController.VerticalWallJumpDirection,
-                initialVisualScale.y,
-                initialVisualScale.z
-            );
+            akari.Visuals.localScale = new Vector3(initialVisualScale.x * akari.JumpController.VerticalWallJumpDirection, initialVisualScale.y, initialVisualScale.z);
             return;
         }
 
@@ -57,11 +45,7 @@ public class AkariFacingController : MonoBehaviour
             facingDirection = -akari.WallCheck.WallDirection;
 
             // Wall animations are authored facing left.
-            akari.Visuals.localScale = new Vector3(
-                initialVisualScale.x * akari.WallCheck.WallDirection,
-                initialVisualScale.y,
-                initialVisualScale.z
-            );
+            akari.Visuals.localScale = new Vector3(initialVisualScale.x * akari.WallCheck.WallDirection, initialVisualScale.y, initialVisualScale.z);
             return;
         }
 
@@ -72,33 +56,21 @@ public class AkariFacingController : MonoBehaviour
         else if (horizontalInput < -0.01f)
             facingDirection = -1;
 
-        akari.Visuals.localScale = new Vector3(
-            initialVisualScale.x * facingDirection,
-            initialVisualScale.y,
-            initialVisualScale.z
-        );
+        akari.Visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
     public void SetWallJumpFacing(int wallDirection)
     {
         facingDirection = -wallDirection;
 
-        akari.Visuals.localScale = new Vector3(
-            akari.JumpController.WallJumpLockedScaleX,
-            initialVisualScale.y,
-            initialVisualScale.z
-        );
+        akari.Visuals.localScale = new Vector3(akari.JumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
     }
 
     public void SetVerticalWallJumpFacing(int wallDirection)
     {
         facingDirection = -wallDirection;
 
-        akari.Visuals.localScale = new Vector3(
-            initialVisualScale.x * wallDirection,
-            initialVisualScale.y,
-            initialVisualScale.z
-        );
+        akari.Visuals.localScale = new Vector3(initialVisualScale.x * wallDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
     public void InitializeCollider(CapsuleCollider2D collider)

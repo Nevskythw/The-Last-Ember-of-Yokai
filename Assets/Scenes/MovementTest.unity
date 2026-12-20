@@ -5774,6 +5774,7 @@ GameObject:
   - component: {fileID: 1778593368}
   - component: {fileID: 1778593369}
   - component: {fileID: 1778593370}
+  - component: {fileID: 1778593371}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -5841,9 +5842,9 @@ MonoBehaviour:
   wallCheck: {fileID: 1778593359}
   visuals: {fileID: 1252934389}
   spiritStep: {fileID: 0}
-  animator: {fileID: 0}
   jumpController: {fileID: 0}
   facingController: {fileID: 0}
+  animationController: {fileID: 0}
   capsuleCollider: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
@@ -5955,6 +5956,7 @@ MonoBehaviour:
   movement: {fileID: 1778593360}
   attackHitbox: {fileID: 449899918}
   spiritStep: {fileID: 1778593358}
+  animationController: {fileID: 0}
   lightAttackDamage: 10
   secondAttackDamage: 12
   thirdAttackDamage: 16
@@ -6061,6 +6063,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91fed555ed20b1d408eec9a69e503cdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariFacingController
+--- !u!114 &1778593371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778593357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 939dfdee020f1d446a826f0c6217ef33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariAnimationController
+  rb: {fileID: 1778593363}
+  groundCheck: {fileID: 2124669146}
+  wallCheck: {fileID: 1778593359}
+  animator: {fileID: 1252934391}
 --- !u!1 &1809805847
 GameObject:
   m_ObjectHideFlags: 0

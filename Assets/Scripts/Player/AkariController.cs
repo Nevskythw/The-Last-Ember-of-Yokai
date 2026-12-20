@@ -49,6 +49,7 @@ public class AkariController : MonoBehaviour
     public AkariPassingReaperState PassingReaperState { get; private set; }
 
     public AkariFacingController FacingController { get; private set; }
+    public AkariAnimationController AnimationController { get; private set; }
 
     private void Awake()
     {
@@ -81,6 +82,9 @@ public class AkariController : MonoBehaviour
 
         if (FacingController == null)
             FacingController = GetComponent<AkariFacingController>();
+
+        if (AnimationController == null)
+            AnimationController = GetComponent<AkariAnimationController>();
 
         StateMachine = new AkariStateMachine();
         stateResolver = new AkariStateResolver();

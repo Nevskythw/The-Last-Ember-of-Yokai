@@ -8,6 +8,7 @@ public class AkariCombatController : MonoBehaviour
     [SerializeField] private AkariMovement movement;
     [SerializeField] private AkariAttackHitbox attackHitbox;
     [SerializeField] private AkariSpiritStep spiritStep;
+    [SerializeField] private AkariAnimationController animationController;
 
     [Header("Crescent Dance Damage")]
     [SerializeField] private int lightAttackDamage = 10;
@@ -74,6 +75,9 @@ public class AkariCombatController : MonoBehaviour
 
         if (spiritStep == null)
             spiritStep = GetComponent<AkariSpiritStep>();
+
+        if (animationController == null)
+            animationController = GetComponent<AkariAnimationController>();
     }
 
     private bool CanStartLightAttack()
@@ -154,7 +158,7 @@ public class AkariCombatController : MonoBehaviour
         while (spiritStep.IsDashing)
             yield return null;
 
-        movement.SetAttackingAnimation(true);
+        animationController.SetAttacking(true);
 
         attackHitbox.Activate(passingReaperDamage, passingReaperHitboxOffset, passingReaperHitboxSize);
 
@@ -183,7 +187,7 @@ public class AkariCombatController : MonoBehaviour
         CurrentAttack = AkariCombatAttackType.CrescentDance;
 
         movement.SetCombatLocked(true);
-        movement.SetAttackingAnimation(true);
+        animationController.SetAttacking(true);
 
         int[] damages =
         {
@@ -244,7 +248,7 @@ public class AkariCombatController : MonoBehaviour
         CurrentAttack = movement.IsGrounded ? AkariCombatAttackType.FallingMoon : AkariCombatAttackType.Moonfall;
 
         movement.SetCombatLocked(true);
-        movement.SetAttackingAnimation(true);
+        animationController.SetAttacking(true);
 
         yield return PerformHeavyAttackSequence();
 
@@ -288,7 +292,7 @@ public class AkariCombatController : MonoBehaviour
         attackHitbox.Deactivate();
 
         movement.SetCombatLocked(false);
-        movement.SetAttackingAnimation(false);
+        animationController.SetAttacking(false);
 
         lightInputBuffered = false;
         heavyInputBuffered = false;
@@ -307,7 +311,7 @@ public class AkariCombatController : MonoBehaviour
         if (movement != null)
         {
             movement.SetCombatLocked(false);
-            movement.SetAttackingAnimation(false);
+            animationController.SetAttacking(false);
         }
 
         lightInputBuffered = false;
