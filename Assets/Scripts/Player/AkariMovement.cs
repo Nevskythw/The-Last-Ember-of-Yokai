@@ -101,11 +101,6 @@ public class AkariMovement : MonoBehaviour
         UpdateAnimationParameters();
     }
 
-    private void OnDisable()
-    {
-        jumpController.ReleaseWallJumpOrientationLock();
-    }
-
     private void FixedUpdate()
     {
         groundCheck.CheckGrounded();

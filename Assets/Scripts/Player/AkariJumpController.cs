@@ -52,6 +52,22 @@ public class AkariJumpController : MonoBehaviour
         UpdateWallJumpMovementLock(Time.deltaTime);
     }
 
+    private void OnDisable()
+    {
+        // Clear temporary jump input.
+        coyoteCounter = 0f;
+        jumpBufferCounter = 0f;
+        jumpReleased = false;
+
+        // Clear normal wall-jump locks.
+        wallJumpMovementLockCounter = 0f;
+        ReleaseWallJumpOrientationLock();
+
+        // Clear vertical wall-jump lock.
+        verticalWallJumpLocked = false;
+        verticalWallJumpDirection = 0;
+    }
+
     public void UpdateJumpInput()
     {
         if (inputReader.ConsumeJumpPressed())
