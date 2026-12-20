@@ -11,6 +11,8 @@ public class AkariWallCheck : MonoBehaviour
     [SerializeField] private LayerMask wallLayer;
 
     public bool IsTouchingWall { get; private set; }
+    public bool IsTouchingLeftWall { get; private set; }
+    public bool IsTouchingRightWall { get; private set; }
     public int WallDirection { get; private set; }
 
     private void Awake()
@@ -23,8 +25,7 @@ public class AkariWallCheck : MonoBehaviour
     {
         Bounds bounds = capsuleCollider.bounds;
 
-        float x = bounds.center.x +
-            direction * (bounds.extents.x + checkSize.x * 0.5f - checkOverlap);
+        float x = bounds.center.x + direction * (bounds.extents.x + checkSize.x * 0.5f - checkOverlap);
 
         return new Vector2(x, bounds.center.y + verticalOffset);
     }
@@ -34,20 +35,23 @@ public class AkariWallCheck : MonoBehaviour
         if (capsuleCollider == null)
         {
             IsTouchingWall = false;
+            IsTouchingLeftWall = false;
+            IsTouchingRightWall = false;
             WallDirection = 0;
             return;
         }
 
-        Vector2 position = GetCheckPosition(visualDirection);
+        IsTouchingRightWall = Physics2D.OverlapBox(GetCheckPosition(1), checkSize, 0f, wallLayer);
 
-        IsTouchingWall = Physics2D.OverlapBox(
-            position,
-            checkSize,
-            0f,
-            wallLayer
-        );
+        IsTouchingLeftWall = Physics2D.OverlapBox(GetCheckPosition(-1), checkSize, 0f, wallLayer);
 
-        WallDirection = IsTouchingWall ? visualDirection : 0;
+        IsTouchingWall = IsTouchingLeftWall || IsTouchingRightWall;
+
+        // Prefer the wall Akari is facing, otherwise use the other side.
+        if (visualDirection > 0)
+            WallDirection = IsTouchingRightWall ? 1 : IsTouchingLeftWall ? -1 : 0;
+        else
+            WallDirection = IsTouchingLeftWall ? -1 : IsTouchingRightWall ? 1 : 0;
     }
 
     private void OnDrawGizmosSelected()

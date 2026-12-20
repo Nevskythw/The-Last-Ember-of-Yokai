@@ -6,6 +6,8 @@ public class AkariJumpController : MonoBehaviour
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
     [SerializeField] private float wallJumpMovementLockTime = 0.15f;
+    [SerializeField] private float wallJumpReentryBufferTime = 0.25f;
+    private float wallJumpReentryBufferCounter;
     private float wallJumpMovementLockCounter;
 
     [Header("Jump Execution")]
@@ -38,6 +40,7 @@ public class AkariJumpController : MonoBehaviour
     public bool IsVerticalWallJumpLocked => verticalWallJumpLocked;
     public int VerticalWallJumpDirection => verticalWallJumpDirection;
     public bool IsWallJumpMovementLocked => wallJumpMovementLockCounter > 0f;
+    public bool IsWallJumpReentryBlocked => wallJumpReentryBufferCounter > 0f;
 
     private void Awake()
     {
@@ -51,6 +54,7 @@ public class AkariJumpController : MonoBehaviour
 
         UpdateJumpInput();
         UpdateWallJumpMovementLock(Time.deltaTime);
+        UpdateWallJumpReentryBuffer(Time.deltaTime);
     }
 
     private void OnDisable()
@@ -67,6 +71,14 @@ public class AkariJumpController : MonoBehaviour
         // Clear vertical wall-jump lock.
         verticalWallJumpLocked = false;
         verticalWallJumpDirection = 0;
+
+        wallJumpReentryBufferCounter = 0f;
+    }
+
+    private void UpdateWallJumpReentryBuffer(float deltaTime)
+    {
+        if (wallJumpReentryBufferCounter > 0f)
+            wallJumpReentryBufferCounter -= deltaTime;
     }
 
     private void UpdateJumpInput()
@@ -124,6 +136,8 @@ public class AkariJumpController : MonoBehaviour
             return false;
 
         velocity.y = jumpForce;
+
+        wallJumpReentryBufferCounter = wallJumpReentryBufferTime;
 
         ClearJumpBuffer();
         ClearCoyoteTime();

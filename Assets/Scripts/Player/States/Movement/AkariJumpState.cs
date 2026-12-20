@@ -10,7 +10,7 @@ public class AkariJumpState : AkariMovementStateBase
             return false;
 
         // Wall jump takes priority over normal jump.
-        if (!akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f)
+        if (!akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f && !akari.JumpController.IsWallJumpReentryBlocked)
         {
             bool verticalWallJump = akari.WallClingState.IsClinging && akari.InputReader.MoveInput.y > 0.1f;
 
