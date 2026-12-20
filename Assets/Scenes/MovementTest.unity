@@ -5797,13 +5797,19 @@ MonoBehaviour:
   dashSpeed: 18
   dashDuration: 0.3333
   reformationDuration: 0.12
-  horizontalDashAnimationDuration: 1
-  horizontalBallDuration: 0.8
   horizontalReformAnimationDuration: 0.8
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
   movement: {fileID: 1778593360}
+  ballPrefab: {fileID: 0}
+  bodyCollider: {fileID: 0}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  ballDistance: 14
+  ballSpeed: 18
+  maxHorizontalStepTime: 4
 --- !u!114 &1778593359
 MonoBehaviour:
   m_ObjectHideFlags: 0

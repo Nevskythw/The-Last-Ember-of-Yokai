@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -8,8 +9,6 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private float dashSpeed = 18f;
     [SerializeField] private float dashDuration = 0.16f;
     [SerializeField] private float reformationDuration = 0.12f;
-    [SerializeField] private float horizontalDashAnimationDuration = 1f;
-    [SerializeField] private float horizontalBallDuration = 0.8f;
     [SerializeField] private float horizontalReformAnimationDuration = 0.8f;
 
     [Header("References")]
@@ -17,6 +16,23 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private AkariInputReader inputReader;
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariMovement movement;
+
+    [Header("Spirit Ball")]
+    [SerializeField] private SpiritBall ballPrefab;
+    [SerializeField] private Collider2D bodyCollider;
+    [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private float ballDistance = 14f;
+    [SerializeField] private float ballSpeed = 18f;
+    [SerializeField] private float maxHorizontalStepTime = 4f; // safety net if an event is missing
+
+    public int SpiritStepPhase { get; private set; } // 0 none, 1 dash, 2 ball (hidden), 3 reform
+    public Transform ActiveBallTransform => activeBall != null ? activeBall.transform : null;
+
+    private SpiritBall activeBall;
+    private Vector2 stepDirection;
+    private Vector2 ballTarget;
+    private bool ballLaunched, ballArrived, dashClipFinished;
+    private readonly List<SpriteRenderer> hiddenRenderers = new List<SpriteRenderer>();
 
     private float defaultGravityScale;
 
@@ -190,29 +206,98 @@ public class AkariSpiritStep : MonoBehaviour
         rb.gravityScale = 0f;
         rb.linearVelocity = Vector2.zero;
 
-        // Dash animation: hold Akari's world position.
-        yield return new WaitForSeconds(horizontalDashAnimationDuration);
+        stepDirection = direction;
+        ballLaunched = ballArrived = dashClipFinished = false;
 
-        // Ball animation: actual horizontal movement.
-        isInHorizontalBallPhase = true;
-        rb.linearVelocity = direction * dashSpeed;
+        SpiritStepPhase = 1; // Animator plays SpiritStep_Dash, whose events drive the next steps
 
-        yield return new WaitForSeconds(horizontalBallDuration);
+        float timer = 0f;
+        while (!(dashClipFinished && ballArrived) && timer < maxHorizontalStepTime)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        // Akari reappears where the ball ended.
+        if (ballLaunched)
+        {
+            transform.position = new Vector3(ballTarget.x, ballTarget.y, transform.position.z);
+            Physics2D.SyncTransforms();
+        }
+
+        if (activeBall != null)
+            Destroy(activeBall.gameObject);
+
+        rb.simulated = true;
+        SetVisualVisible(true);
 
         rb.linearVelocity = Vector2.zero;
         rb.gravityScale = defaultGravityScale;
         isInHorizontalBallPhase = false;
-
         isDashing = false;
         isOffensiveDashing = false;
         isRecovering = true;
 
-        // Reform animation.
+        SpiritStepPhase = 3;
         yield return new WaitForSeconds(horizontalReformAnimationDuration);
 
+        SpiritStepPhase = 0;
         isHorizontalSpiritStep = false;
         isRecovering = false;
         dashCoroutine = null;
+    }
+
+    // Animation event on Akari-dash_4
+    public void LaunchBall()
+    {
+        if (SpiritStepPhase != 1 || ballLaunched)
+            return;
+
+        ballLaunched = true;
+
+        float travel = ballDistance;
+        var filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleMask, useTriggers = false };
+        var hits = new RaycastHit2D[1];
+
+        if (bodyCollider.Cast(stepDirection, filter, hits, ballDistance) > 0)
+            travel = Mathf.Max(0f, hits[0].distance - 0.02f);
+
+        ballTarget = rb.position + stepDirection * travel;
+
+        activeBall = Instantiate(ballPrefab, transform.position, Quaternion.identity);
+        activeBall.Launch(ballTarget, ballSpeed, stepDirection.x, () => ballArrived = true);
+    }
+
+    // Animation event on the last Dash frame
+    public void OnDashClipFinished()
+    {
+        if (SpiritStepPhase != 1)
+            return;
+
+        dashClipFinished = true;
+        SetVisualVisible(false);
+        rb.simulated = false;          // also makes her untouchable while she's the ball
+        isInHorizontalBallPhase = true;
+        SpiritStepPhase = 2;
+    }
+
+    private void SetVisualVisible(bool visible)
+    {
+        if (!visible)
+        {
+            foreach (var r in GetComponentsInChildren<SpriteRenderer>())
+            {
+                if (!r.enabled) continue;
+                r.enabled = false;
+                hiddenRenderers.Add(r);
+            }
+            return;
+        }
+
+        foreach (var r in hiddenRenderers)
+            if (r != null) r.enabled = true;
+
+        hiddenRenderers.Clear();
     }
 
     private void OnDisable()
@@ -229,7 +314,13 @@ public class AkariSpiritStep : MonoBehaviour
                 rb.linearVelocity = Vector2.zero;
 
             rb.gravityScale = defaultGravityScale;
+            rb.simulated = true;
+            SetVisualVisible(true);
         }
+
+        SpiritStepPhase = 0;
+        if (activeBall != null)
+            Destroy(activeBall.gameObject);
 
         isDashing = false;
         isRecovering = false;
@@ -238,6 +329,7 @@ public class AkariSpiritStep : MonoBehaviour
         isPassingReaperExiting = false;
         isHorizontalSpiritStep = false;
         isInHorizontalBallPhase = false;
+        SpiritStepPhase = 0;
     }
 
     public void QueuePassingReaperAttack()

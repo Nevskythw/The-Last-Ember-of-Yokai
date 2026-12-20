@@ -44,8 +44,7 @@ public class AkariAnimationController : MonoBehaviour
 
         if (spiritStep != null)
         {
-            animator.SetBool("IsSpiritStepping", spiritStep.IsHorizontalSpiritStepping);
-            animator.SetBool("IsSpiritStepReforming", spiritStep.IsHorizontalSpiritStepReforming);
+            animator.SetInteger("SpiritStepPhase", spiritStep.SpiritStepPhase);
         }
     }
 
