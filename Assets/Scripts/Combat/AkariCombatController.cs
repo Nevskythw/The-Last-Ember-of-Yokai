@@ -57,6 +57,10 @@ public class AkariCombatController : MonoBehaviour
     private bool heavyInputBuffered;
     private bool passingReaperInputPending;
 
+    public bool IsAttacking => isAttacking;
+
+    public AkariCombatAttackType CurrentAttack { get; private set; }
+
     private void Awake()
     {
         if (inputReader == null)
@@ -123,6 +127,9 @@ public class AkariCombatController : MonoBehaviour
     private IEnumerator PerformPassingReaperAttack()
     {
         isAttacking = true;
+
+        CurrentAttack = AkariCombatAttackType.PassingReaper;
+
         movement.SetCombatLocked(true);
 
         // Allow Akari to finish the entire dash.
@@ -154,6 +161,9 @@ public class AkariCombatController : MonoBehaviour
     private IEnumerator PerformLightCombo()
     {
         isAttacking = true;
+
+        CurrentAttack = AkariCombatAttackType.CrescentDance;
+
         movement.SetCombatLocked(true);
         movement.SetAttackingAnimation(true);
 
@@ -212,6 +222,9 @@ public class AkariCombatController : MonoBehaviour
     private IEnumerator PerformHeavyAttack()
     {
         isAttacking = true;
+
+        CurrentAttack = movement.IsGrounded ? AkariCombatAttackType.FallingMoon : AkariCombatAttackType.Moonfall;
+
         movement.SetCombatLocked(true);
         movement.SetAttackingAnimation(true);
 
@@ -260,6 +273,8 @@ public class AkariCombatController : MonoBehaviour
         lightInputBuffered = false;
         heavyInputBuffered = false;
         isAttacking = false;
+
+        CurrentAttack = AkariCombatAttackType.None;
     }
 
     public void CancelCurrentAttack()
@@ -279,5 +294,7 @@ public class AkariCombatController : MonoBehaviour
         heavyInputBuffered = false;
         passingReaperInputPending = false;
         isAttacking = false;
+
+        CurrentAttack = AkariCombatAttackType.None;
     }
 }
