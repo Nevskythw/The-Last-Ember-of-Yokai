@@ -112,8 +112,8 @@ TextureImporter:
         y: 0
         width: 176
         height: 96
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.5681818, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -134,8 +134,8 @@ TextureImporter:
         y: 0
         width: 176
         height: 96
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.5681818, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -144,6 +144,28 @@ TextureImporter:
       bones: []
       spriteID: 5d2f028c2771bd030800000000000000
       internalID: 3520433315471487701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Akari-wall hold_2
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 0
+        width: 176
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5681818, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7147c5cacd1fa124696fbecec83ef4e1
+      internalID: -16314507
       vertices: []
       indices: 
       edges: []
@@ -166,6 +188,7 @@ TextureImporter:
     nameFileIdTable:
       Akari-wall hold_0: 1381690913895946463
       Akari-wall hold_1: 3520433315471487701
+      Akari-wall hold_2: -16314507
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
