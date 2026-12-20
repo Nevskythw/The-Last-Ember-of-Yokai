@@ -99,8 +99,6 @@ public class AkariMovement : MonoBehaviour
         UpdateCapsuleColliderOffset();
         jumpController.UpdateJumpInput();
         UpdateAnimationParameters();
-
-        jumpController.UpdateWallJumpMovementLock(Time.deltaTime);
     }
 
     private void OnDisable()
@@ -246,19 +244,12 @@ public class AkariMovement : MonoBehaviour
         {
             bool verticalWallJump = isWallClinging && inputReader.MoveInput.y > 0.1f;
 
-            jumpController.PerformWallJump(ref velocity, wallCheck.WallDirection, verticalWallJump);
-
-            if (verticalWallJump)
-            {
-                jumpController.StartVerticalWallJump(wallCheck.WallDirection);
-            }
+            jumpController.PerformWallJump(ref velocity, wallCheck.WallDirection, verticalWallJump, initialVisualScale.x);
 
             facingDirection = -wallCheck.WallDirection;
 
             if (!verticalWallJump)
             {
-                jumpController.StartWallJumpOrientationLock(wallCheck.WallDirection, initialVisualScale.x);
-
                 visuals.localScale = new Vector3(jumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
             }
 
@@ -271,10 +262,6 @@ public class AkariMovement : MonoBehaviour
             }
 
             rb.linearVelocity = velocity;
-
-            jumpController.ClearJumpBuffer();
-            jumpController.ClearCoyoteTime();
-            jumpController.StartWallJumpMovementLock();
 
             return;
         }

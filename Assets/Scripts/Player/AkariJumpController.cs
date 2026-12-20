@@ -44,6 +44,14 @@ public class AkariJumpController : MonoBehaviour
         inputReader = GetComponent<AkariInputReader>();
     }
 
+    private void Update()
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        UpdateWallJumpMovementLock(Time.deltaTime);
+    }
+
     public void UpdateJumpInput()
     {
         if (inputReader.ConsumeJumpPressed())
@@ -117,18 +125,24 @@ public class AkariJumpController : MonoBehaviour
         }
     }
 
-    public void PerformWallJump(ref Vector2 velocity, int wallDirection, bool verticalWallJump)
+    public void PerformWallJump(ref Vector2 velocity, int wallDirection, bool verticalWallJump, float initialVisualScaleX)
     {
         if (verticalWallJump)
         {
             velocity.x = 0f;
             velocity.y = upwardWallJumpForce;
+
+            StartVerticalWallJump(wallDirection);
         }
         else
         {
             velocity.x = -wallDirection * wallJumpForce.x;
             velocity.y = wallJumpForce.y;
+
+            StartWallJumpOrientationLock(wallDirection, initialVisualScaleX);
         }
+
+        StartWallJumpMovementLock();
 
         ClearJumpBuffer();
         ClearCoyoteTime();
@@ -206,7 +220,7 @@ public class AkariJumpController : MonoBehaviour
         wallJumpMovementLockCounter = wallJumpMovementLockTime;
     }
 
-    public void UpdateWallJumpMovementLock(float deltaTime)
+    private void UpdateWallJumpMovementLock(float deltaTime)
     {
         if (wallJumpMovementLockCounter > 0f)
         {
