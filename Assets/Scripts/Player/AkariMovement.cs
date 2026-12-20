@@ -15,7 +15,6 @@ public class AkariMovement : MonoBehaviour
 
     [Header("Wall Movement")]
     [SerializeField] private float wallSlideSpeed = 2.5f;
-    private bool isWallClinging;
 
     private bool combatLocked;
     private bool movementFrozen;
@@ -54,6 +53,7 @@ public class AkariMovement : MonoBehaviour
     public float FallGravityMultiplier => fallGravityMultiplier;
     public float MaxFallSpeed => maxFallSpeed;
     public bool IsWallJumpOrientationLocked => jumpController.IsWallJumpOrientationLocked;
+    public bool IsVerticalWallJumpLocked => jumpController.IsVerticalWallJumpLocked;
 
     private void Awake()
     {
@@ -135,9 +135,9 @@ public class AkariMovement : MonoBehaviour
             akariController.StateMachine.CurrentState.ApplyHorizontalMovement(ref velocity);
         }
 
-        HandleWallCling(ref velocity);
+        akariController.WallClingState.ApplyWallClingMovement(ref velocity);
 
-        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !jumpController.IsVerticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
+        bool useWallClingPath = currentState == AkariMovementState.WallCling && akariController.WallClingState.IsClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !jumpController.IsVerticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
 
         if (!useWallClingPath && akariController != null)
         {
@@ -236,7 +236,7 @@ public class AkariMovement : MonoBehaviour
         // Wall jump takes priority over normal jump.
         if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
         {
-            bool verticalWallJump = isWallClinging && inputReader.MoveInput.y > 0.1f;
+            bool verticalWallJump = akariController.WallClingState.IsClinging && inputReader.MoveInput.y > 0.1f;
 
             jumpController.PerformWallJump(ref velocity, wallCheck.WallDirection, verticalWallJump, initialVisualScale.x);
 
@@ -264,24 +264,6 @@ public class AkariMovement : MonoBehaviour
         if (jumpController.TryPerformNormalJump(ref velocity, groundCheck.IsGrounded))
         {
             rb.linearVelocity = velocity;
-        }
-    }
-
-    private void HandleWallCling(ref Vector2 velocity)
-    {
-        bool canDescendAlongWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
-
-        bool canCling = canDescendAlongWall && inputReader.WallClingHeld;
-
-        // Retain this flag during the first integration step.
-        isWallClinging = canCling;
-
-        bool useClingSpeed = canDescendAlongWall && isWallClinging && !jumpController.IsVerticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
-
-        if (useClingSpeed)
-        {
-            rb.gravityScale = defaultGravityScale;
-            velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed * 0.5f);
         }
     }
 
@@ -313,7 +295,7 @@ public class AkariMovement : MonoBehaviour
 
     private void UpdateMovementState(Vector2 velocity)
     {
-        currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, jumpController.IsVerticalWallJumpLocked, jumpController.IsWallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
+        currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, jumpController.IsVerticalWallJumpLocked, jumpController.IsWallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, akariController.WallClingState.IsClinging, combatLocked, inputReader.MoveInput.x, velocity);
     }
 
     private void UpdateCapsuleColliderOffset()
