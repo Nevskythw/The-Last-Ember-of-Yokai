@@ -12,8 +12,6 @@ public class AkariMovement : MonoBehaviour
     [Header("Jump")]
     [SerializeField] private float jumpForce = 23f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
-    [SerializeField] private float coyoteTime = 0.12f;
-    [SerializeField] private float jumpBufferTime = 0.12f;
     [SerializeField] private float fallGravityMultiplier = 1.67f;
     [SerializeField] private float maxFallSpeed = 25f;
 
@@ -60,8 +58,6 @@ public class AkariMovement : MonoBehaviour
 
     private Vector3 initialVisualScale;
     private Vector2 initialCapsuleColliderOffset;
-
-    private bool jumpCutQueued;
 
     private float defaultGravityScale;
 
