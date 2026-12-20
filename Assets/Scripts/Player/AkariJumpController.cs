@@ -6,6 +6,10 @@ public class AkariJumpController : MonoBehaviour
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
 
+    [Header("Jump Execution")]
+    [SerializeField] private float jumpForce = 23f;
+    [SerializeField] private float jumpCutMultiplier = 0.5f;
+
     private AkariInputReader inputReader;
 
     private float coyoteCounter;
@@ -65,5 +69,32 @@ public class AkariJumpController : MonoBehaviour
     public void ClearCoyoteTime()
     {
         coyoteCounter = 0f;
+    }
+
+    public bool TryPerformNormalJump(ref Vector2 velocity, bool isGrounded)
+    {
+        if (!HasBufferedJump)
+            return false;
+
+        if (!isGrounded && !CanUseCoyoteTime)
+            return false;
+
+        velocity.y = jumpForce;
+
+        ClearJumpBuffer();
+        ClearCoyoteTime();
+
+        return true;
+    }
+
+    public void ApplyJumpCut(ref Vector2 velocity)
+    {
+        if (!ConsumeJumpReleased())
+            return;
+
+        if (velocity.y > 0f)
+        {
+            velocity.y *= jumpCutMultiplier;
+        }
     }
 }

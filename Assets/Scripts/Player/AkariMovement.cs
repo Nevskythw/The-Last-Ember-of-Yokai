@@ -10,8 +10,6 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 10f;
 
     [Header("Jump")]
-    [SerializeField] private float jumpForce = 23f;
-    [SerializeField] private float jumpCutMultiplier = 0.5f;
     [SerializeField] private float fallGravityMultiplier = 1.67f;
     [SerializeField] private float maxFallSpeed = 25f;
 
@@ -185,7 +183,7 @@ public class AkariMovement : MonoBehaviour
             }
         }
 
-        HandleJumpCut(ref velocity);
+        jumpController.ApplyJumpCut(ref velocity);
 
         if (verticalWallJumpLocked && velocity.y <= 0f)
         {
@@ -265,14 +263,13 @@ public class AkariMovement : MonoBehaviour
 
         Vector2 velocity = rb.linearVelocity;
 
-        // Wall jump takes priority over coyote time.
+        // Wall jump takes priority over normal jump.
         if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
         {
             bool verticalWallJump = isWallClinging && inputReader.MoveInput.y > 0.1f;
 
             if (verticalWallJump)
             {
-                // Jump vertically while maintaining the orientation towards the wall.
                 verticalWallJumpDirection = wallCheck.WallDirection;
 
                 velocity.x = 0f;
@@ -282,7 +279,6 @@ public class AkariMovement : MonoBehaviour
             }
             else
             {
-                // Space alone: jump away from the wall.
                 velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
                 velocity.y = wallJumpForce.y;
             }
@@ -303,13 +299,9 @@ public class AkariMovement : MonoBehaviour
             if (animator != null)
             {
                 if (verticalWallJump)
-                {
                     animator.SetTrigger("VerticalWallJump");
-                }
                 else
-                {
                     animator.SetTrigger("WallJump");
-                }
             }
 
             rb.linearVelocity = velocity;
@@ -321,14 +313,10 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        // Normal jump.
-        if (groundCheck.IsGrounded || jumpController.CanUseCoyoteTime)
+        // Normal jump is handled by AkariJumpController.
+        if (jumpController.TryPerformNormalJump(ref velocity, groundCheck.IsGrounded))
         {
-            velocity.y = jumpForce;
             rb.linearVelocity = velocity;
-
-            jumpController.ClearJumpBuffer();
-            jumpController.ClearCoyoteTime();
         }
     }
 
@@ -349,17 +337,6 @@ public class AkariMovement : MonoBehaviour
         {
             rb.gravityScale = defaultGravityScale;
             velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed * 0.5f);
-        }
-    }
-
-    private void HandleJumpCut(ref Vector2 velocity)
-    {
-        if (jumpController.ConsumeJumpReleased())
-        {
-            if (velocity.y > 0f)
-            {
-                velocity.y *= jumpCutMultiplier;
-            }
         }
     }
 
