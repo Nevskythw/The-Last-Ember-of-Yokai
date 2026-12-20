@@ -5797,6 +5797,9 @@ MonoBehaviour:
   dashSpeed: 18
   dashDuration: 0.3333
   reformationDuration: 0.12
+  horizontalDashAnimationDuration: 1
+  horizontalBallDuration: 0.8
+  horizontalReformAnimationDuration: 0.8
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
@@ -5836,16 +5839,15 @@ MonoBehaviour:
   fallGravityMultiplier: 1.67
   maxFallSpeed: 25
   wallSlideSpeed: 4
+  capsuleCollider: {fileID: 0}
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
   wallCheck: {fileID: 1778593359}
-  visuals: {fileID: 1252934389}
   spiritStep: {fileID: 0}
   jumpController: {fileID: 0}
   facingController: {fileID: 0}
   animationController: {fileID: 0}
-  capsuleCollider: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6031,7 +6033,6 @@ MonoBehaviour:
   combatController: {fileID: 0}
   jumpController: {fileID: 0}
   visuals: {fileID: 1252934389}
-  animator: {fileID: 1252934391}
 --- !u!114 &1778593369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6079,6 +6080,7 @@ MonoBehaviour:
   groundCheck: {fileID: 2124669146}
   wallCheck: {fileID: 1778593359}
   animator: {fileID: 1252934391}
+  spiritStep: {fileID: 1778593358}
 --- !u!1 &1809805847
 GameObject:
   m_ObjectHideFlags: 0

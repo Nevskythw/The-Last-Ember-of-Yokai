@@ -8,6 +8,9 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private float dashSpeed = 18f;
     [SerializeField] private float dashDuration = 0.16f;
     [SerializeField] private float reformationDuration = 0.12f;
+    [SerializeField] private float horizontalDashAnimationDuration = 1f;
+    [SerializeField] private float horizontalBallDuration = 0.8f;
+    [SerializeField] private float horizontalReformAnimationDuration = 0.8f;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -21,6 +24,8 @@ public class AkariSpiritStep : MonoBehaviour
     private bool isDashing;
     private bool isRecovering;
     private bool isOffensiveDashing;
+    private bool isHorizontalSpiritStep;
+    private bool isInHorizontalBallPhase;
 
     private bool passingReaperQueued;
     private bool passingReaperAttackFinished;
@@ -32,9 +37,11 @@ public class AkariSpiritStep : MonoBehaviour
     public bool IsRecovering => isRecovering;
     public bool IsPassingReaperQueued => passingReaperQueued;
     public bool IsPassingReaperExiting => isPassingReaperExiting;
+    public bool IsHorizontalSpiritStepping => isHorizontalSpiritStep && isDashing;
+    public bool IsHorizontalSpiritStepReforming => isHorizontalSpiritStep && isRecovering;
 
     // Future damage systems can check this property.
-    public bool IsInvulnerable => isDashing && !isOffensiveDashing;
+    public bool IsInvulnerable => isDashing && !isOffensiveDashing && (!isHorizontalSpiritStep || isInHorizontalBallPhase);
 
     public bool CanStartDash => !isDashing && !isRecovering && !passingReaperQueued && (groundCheck.IsGrounded || !hasUsedAirDash);
 
@@ -132,6 +139,14 @@ public class AkariSpiritStep : MonoBehaviour
         isDashing = true;
         isOffensiveDashing = offensive;
 
+        isHorizontalSpiritStep = !offensive && Mathf.Abs(direction.x) > 0.5f;
+
+        if (isHorizontalSpiritStep)
+        {
+            yield return HorizontalSpiritStepRoutine(direction);
+            yield break;
+        }
+
         rb.gravityScale = 0f;
 
         float elapsed = 0f;
@@ -164,6 +179,38 @@ public class AkariSpiritStep : MonoBehaviour
         isPassingReaperExiting = false;
         passingReaperAttackFinished = false;
 
+        isHorizontalSpiritStep = false;
+
+        isRecovering = false;
+        dashCoroutine = null;
+    }
+
+    private IEnumerator HorizontalSpiritStepRoutine(Vector2 direction)
+    {
+        rb.gravityScale = 0f;
+        rb.linearVelocity = Vector2.zero;
+
+        // Dash animation: hold Akari's world position.
+        yield return new WaitForSeconds(horizontalDashAnimationDuration);
+
+        // Ball animation: actual horizontal movement.
+        isInHorizontalBallPhase = true;
+        rb.linearVelocity = direction * dashSpeed;
+
+        yield return new WaitForSeconds(horizontalBallDuration);
+
+        rb.linearVelocity = Vector2.zero;
+        rb.gravityScale = defaultGravityScale;
+        isInHorizontalBallPhase = false;
+
+        isDashing = false;
+        isOffensiveDashing = false;
+        isRecovering = true;
+
+        // Reform animation.
+        yield return new WaitForSeconds(horizontalReformAnimationDuration);
+
+        isHorizontalSpiritStep = false;
         isRecovering = false;
         dashCoroutine = null;
     }
@@ -189,6 +236,8 @@ public class AkariSpiritStep : MonoBehaviour
         passingReaperQueued = false;
         passingReaperAttackFinished = false;
         isPassingReaperExiting = false;
+        isHorizontalSpiritStep = false;
+        isInHorizontalBallPhase = false;
     }
 
     public void QueuePassingReaperAttack()

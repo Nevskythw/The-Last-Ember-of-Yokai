@@ -7,6 +7,7 @@ public class AkariAnimationController : MonoBehaviour
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private Animator animator;
+    [SerializeField] private AkariSpiritStep spiritStep;
 
     public Animator Animator => animator;
 
@@ -23,6 +24,9 @@ public class AkariAnimationController : MonoBehaviour
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
+        if (spiritStep == null)
+            spiritStep = GetComponent<AkariSpiritStep>();
     }
 
     public void UpdateAnimationParameters()
@@ -37,6 +41,12 @@ public class AkariAnimationController : MonoBehaviour
         bool isWallSliding = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
 
         animator.SetBool("IsWallSliding", isWallSliding);
+
+        if (spiritStep != null)
+        {
+            animator.SetBool("IsSpiritStepping", spiritStep.IsHorizontalSpiritStepping);
+            animator.SetBool("IsSpiritStepReforming", spiritStep.IsHorizontalSpiritStepReforming);
+        }
     }
 
     public void SetAttacking(bool attacking)
