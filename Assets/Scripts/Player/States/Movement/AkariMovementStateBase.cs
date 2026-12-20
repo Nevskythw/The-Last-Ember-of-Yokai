@@ -2,10 +2,7 @@ using UnityEngine;
 
 public abstract class AkariMovementStateBase : AkariState
 {
-    protected AkariMovementStateBase(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    protected AkariMovementStateBase(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 
     public override void ApplyHorizontalMovement(ref Vector2 velocity)
     {

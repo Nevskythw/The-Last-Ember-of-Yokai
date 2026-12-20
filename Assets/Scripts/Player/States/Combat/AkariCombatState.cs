@@ -1,7 +1,4 @@
 public abstract class AkariCombatState : AkariState
 {
-    protected AkariCombatState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    protected AkariCombatState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 }

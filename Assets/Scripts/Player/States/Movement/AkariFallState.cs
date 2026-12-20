@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class AkariFallState : AkariMovementStateBase
 {
-    public AkariFallState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    public AkariFallState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 
     public override void ApplyVerticalMovement(ref Vector2 velocity)
     {

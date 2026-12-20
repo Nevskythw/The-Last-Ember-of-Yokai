@@ -15,7 +15,6 @@ public class AkariController : MonoBehaviour
 
     [Header("Visual Components")]
     [SerializeField] private Transform visuals;
-    [SerializeField] private Animator animator;
 
     public Rigidbody2D Rigidbody => rb;
     public AkariMovement Movement => movement;
@@ -24,7 +23,6 @@ public class AkariController : MonoBehaviour
     public AkariWallCheck WallCheck => wallCheck;
     public AkariSpiritStep SpiritStep => spiritStep;
     public Transform Visuals => visuals;
-    public Animator Animator => animator;
     public AkariCombatController CombatController => combatController;
     public AkariJumpController JumpController => jumpController;
 
@@ -70,9 +68,6 @@ public class AkariController : MonoBehaviour
 
         if (spiritStep == null)
             spiritStep = GetComponent<AkariSpiritStep>();
-
-        if (animator == null && visuals != null)
-            animator = visuals.GetComponent<Animator>();
 
         if (combatController == null)
             combatController = GetComponent<AkariCombatController>();

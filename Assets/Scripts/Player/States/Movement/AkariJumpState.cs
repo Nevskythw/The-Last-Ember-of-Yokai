@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class AkariJumpState : AkariMovementStateBase
 {
-    public AkariJumpState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    public AkariJumpState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 
     public bool TryHandleJump(ref Vector2 velocity)
     {

@@ -24,7 +24,6 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariInputReader inputReader;
     [SerializeField] private AkariGroundCheck groundCheck;
     [SerializeField] private AkariWallCheck wallCheck;
-    [SerializeField] private Transform visuals;
     [SerializeField] private AkariSpiritStep spiritStep;
     [SerializeField] private AkariJumpController jumpController;
     [SerializeField] private AkariFacingController facingController;
@@ -36,8 +35,6 @@ public class AkariMovement : MonoBehaviour
 
     [Header("Collider")]
     [SerializeField] private CapsuleCollider2D capsuleCollider;
-
-    private Vector3 initialVisualScale;
 
     private float defaultGravityScale;
 
@@ -77,17 +74,11 @@ public class AkariMovement : MonoBehaviour
         if (inputReader == null)
             inputReader = GetComponent<AkariInputReader>();
 
-        if (visuals != null)
-            initialVisualScale = visuals.localScale;
-
         if (spiritStep == null)
             spiritStep = GetComponent<AkariSpiritStep>();
 
         if (jumpController == null)
             jumpController = GetComponent<AkariJumpController>();
-
-        if (facingController == null)
-            facingController = GetComponent<AkariFacingController>();
 
         if (animationController == null)
             animationController = GetComponent<AkariAnimationController>();

@@ -2,10 +2,7 @@ using UnityEngine;
 
 public class AkariVerticalWallJumpState : AkariMovementStateBase
 {
-    public AkariVerticalWallJumpState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    public AkariVerticalWallJumpState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 
     public void StartVerticalWallJump(ref Vector2 velocity, int wallDirection)
     {
@@ -13,7 +10,7 @@ public class AkariVerticalWallJumpState : AkariMovementStateBase
 
         akari.FacingController.SetVerticalWallJumpFacing(wallDirection);
 
-        if (akari.Animator != null)
-            akari.Animator.SetTrigger("VerticalWallJump");
+        if (akari.AnimationController.Animator != null)
+            akari.AnimationController.Animator.SetTrigger("VerticalWallJump");
     }
 }

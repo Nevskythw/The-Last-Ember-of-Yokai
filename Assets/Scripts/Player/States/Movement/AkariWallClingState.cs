@@ -4,10 +4,7 @@ public class AkariWallClingState : AkariMovementStateBase
 {
     public bool IsClinging { get; private set; }
 
-    public AkariWallClingState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine)
-    {
-
-    }
+    public AkariWallClingState(AkariController akari, AkariStateMachine stateMachine) : base(akari, stateMachine) { }
 
     public bool ApplyWallClingMovement(ref Vector2 velocity)
     {
