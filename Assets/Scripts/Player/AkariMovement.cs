@@ -36,8 +36,6 @@ public class AkariMovement : MonoBehaviour
     [Header("Collider")]
     [SerializeField] private CapsuleCollider2D capsuleCollider;
 
-    private int facingDirection = 1;
-
     private Vector3 initialVisualScale;
     private Vector2 initialCapsuleColliderOffset;
 
@@ -190,20 +188,6 @@ public class AkariMovement : MonoBehaviour
         {
             rb.linearVelocity = velocity;
         }
-    }
-
-    public void SetWallJumpFacing(int wallDirection)
-    {
-        facingDirection = -wallDirection;
-
-        visuals.localScale = new Vector3(jumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
-    }
-
-    public void SetVerticalWallJumpFacing(int wallDirection)
-    {
-        facingDirection = -wallDirection;
-
-        visuals.localScale = new Vector3(initialVisualScale.x * wallDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
     public void SetCombatLocked(bool locked)
