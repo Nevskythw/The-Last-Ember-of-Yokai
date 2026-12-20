@@ -6031,6 +6031,7 @@ MonoBehaviour:
   groundCheck: {fileID: 2124669146}
   wallCheck: {fileID: 1778593359}
   spiritStep: {fileID: 1778593358}
+  combatController: {fileID: 0}
   visuals: {fileID: 1252934389}
   animator: {fileID: 1252934391}
 --- !u!1 &1809805847
