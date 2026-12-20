@@ -94,6 +94,7 @@ public class KeybindUIController : MonoBehaviour
             "HeavyAttack" => "36e52cba-0905-478e-a818-f4bfcb9f3b9a",
             "WispFlame" => "1534dc16-a6aa-499d-9c3a-22b47347b52a",
             "SoulRend" => "cbac6039-9c09-46a1-b5f2-4e5124ccb5ed",
+            "WallCling" => "19e06cf9-a717-4db1-9fbf-f987236b29f5",
             _ => null
         };
     }
@@ -342,6 +343,7 @@ public class KeybindUIController : MonoBehaviour
             "HeavyAttack" => KeybindSettings.HeavyAttack,
             "WispFlame" => KeybindSettings.WispFlame,
             "SoulRend" => KeybindSettings.SoulRend,
+            "WallCling" => KeybindSettings.WallCling,
             _ => ""
         };
     }

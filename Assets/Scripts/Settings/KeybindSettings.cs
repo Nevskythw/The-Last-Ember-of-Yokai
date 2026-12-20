@@ -17,14 +17,12 @@ public static class KeybindSettings
     private const string HeavyAttackKey = "Keybind_HeavyAttack";
     private const string WispFlameKey = "Keybind_WispFlame";
     private const string SoulRendKey = "Keybind_SoulRend";
+    private const string WallClingKey = "Keybind_WallCling";
 
     private const string PlayerMapName = "Player";
-    private const string KeyboardMouseStoreKey =
-        "InputOverrides.KeyboardMouse.v1";
-    private const string GamepadStoreKey =
-        "InputOverrides.Gamepad.v1";
-    private const string LegacyMigrationKey =
-        "InputOverrides.LegacyKeyboardMouseMigration.v1";
+    private const string KeyboardMouseStoreKey = "InputOverrides.KeyboardMouse.v1";
+    private const string GamepadStoreKey = "InputOverrides.Gamepad.v1";
+    private const string LegacyMigrationKey = "InputOverrides.LegacyKeyboardMouseMigration.v1";
 
     private const int StoreVersion = 1;
 
@@ -37,27 +35,22 @@ public static class KeybindSettings
     public static string Right => PlayerPrefs.GetString(RightKey, "<Keyboard>/d");
     public static string Jump => PlayerPrefs.GetString(JumpKey, "<Keyboard>/space");
     public static string Dash => PlayerPrefs.GetString(DashKey, "<Keyboard>/leftShift");
-    public static string LightAttack =>
-        PlayerPrefs.GetString(LightAttackKey, "<Mouse>/leftButton");
-    public static string HeavyAttack =>
-        PlayerPrefs.GetString(HeavyAttackKey, "<Mouse>/rightButton");
-    public static string WispFlame =>
-        PlayerPrefs.GetString(WispFlameKey, "<Keyboard>/q");
-    public static string SoulRend =>
-        PlayerPrefs.GetString(SoulRendKey, "<Keyboard>/e");
+    public static string LightAttack => PlayerPrefs.GetString(LightAttackKey, "<Mouse>/leftButton");
+    public static string HeavyAttack => PlayerPrefs.GetString(HeavyAttackKey, "<Mouse>/rightButton");
+    public static string WispFlame => PlayerPrefs.GetString(WispFlameKey, "<Keyboard>/q");
+    public static string SoulRend => PlayerPrefs.GetString(SoulRendKey, "<Keyboard>/e");
+    public static string WallCling => PlayerPrefs.GetString(WallClingKey, "<Keyboard>/leftCtrl");
 
     [Serializable]
     public sealed class BindingOverrideStore
     {
         public int version;
         public string deviceCategory;
-        public List<BindingOverrideRecord> bindings =
-            new List<BindingOverrideRecord>();
+        public List<BindingOverrideRecord> bindings = new List<BindingOverrideRecord>();
 
         // Invalid records are retained here during recovery so they do not
         // compete with a validated active record for the same binding ID.
-        public List<BindingOverrideRecord> rejectedBindings =
-            new List<BindingOverrideRecord>();
+        public List<BindingOverrideRecord> rejectedBindings = new List<BindingOverrideRecord>();
     }
 
     [Serializable]
@@ -180,6 +173,10 @@ public static class KeybindSettings
             "1c04ea5f-b012-41d1-a6f7-02e963b52893",
             "Interact", "<Keyboard>/f", KeyboardMouseCategory,
             ControlRequirement.ButtonAction),
+        new BindingDefinition(
+            "19e06cf9-a717-4db1-9fbf-f987236b29f5",
+            "WallCling", "<Keyboard>/leftCtrl", KeyboardMouseCategory,
+            ControlRequirement.ButtonAction),
 
         // Gamepad Move actions.
         new BindingDefinition(
@@ -219,6 +216,10 @@ public static class KeybindSettings
         new BindingDefinition(
             "b3f66d0b-7751-423f-908b-a11c5bd95930",
             "Interact", "<Gamepad>/buttonNorth", GamepadCategory,
+            ControlRequirement.ButtonAction),
+        new BindingDefinition(
+            "2f2cde20-f474-442a-b881-8d127655664b",
+            "WallCling", "<Gamepad>/buttonWest", GamepadCategory,
             ControlRequirement.ButtonAction)
     };
 
@@ -273,17 +274,13 @@ public static class KeybindSettings
         }
         else if (!keyboardMouse.valid)
         {
-            Debug.LogWarning(
-                "Keyboard/Mouse store is malformed or unsupported. " +
-                "It was preserved and not applied.");
+            Debug.LogWarning("Keyboard/Mouse store is malformed or unsupported. " + "It was preserved and not applied.");
         }
 
         if (gamepad.valid && gamepadCleared)
             ApplyStore(playerMap, gamepad);
         else if (!gamepad.valid)
-            Debug.LogWarning(
-                "Gamepad store is malformed or unsupported. " +
-                "It was preserved and not applied.");
+            Debug.LogWarning("Gamepad store is malformed or unsupported. " + "It was preserved and not applied.");
 
         return keyboardMouse.valid &&
                gamepad.valid &&
@@ -294,17 +291,11 @@ public static class KeybindSettings
     /// <summary>
     /// Applies and persists a single validated override on a Player binding.
     /// </summary>
-    public static bool SaveBindingOverride(
-        InputActionMap playerMap,
-        string bindingId,
-        string deviceCategory,
-        string overridePath)
+    public static bool SaveBindingOverride(InputActionMap playerMap, string bindingId, string deviceCategory, string overridePath)
     {
-        if (!IsPlayerMap(playerMap) ||
-            !Guid.TryParse(bindingId, out Guid id))
+        if (!IsPlayerMap(playerMap) || !Guid.TryParse(bindingId, out Guid id))
         {
-            Debug.LogWarning(
-                "Cannot save override: invalid Player map or binding ID.");
+            Debug.LogWarning("Cannot save override: invalid Player map or binding ID.");
             return false;
         }
 

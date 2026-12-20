@@ -197,6 +197,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 68, y: 48}
   m_EdgeRadius: 0
+--- !u!114 &45212827 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1256637095657521920, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+  m_PrefabInstance: {fileID: 2081319891}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &103647604
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,6 +680,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 346734867}
   m_CullTransparentMesh: 1
+--- !u!114 &358622141 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2822150859456309616, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+  m_PrefabInstance: {fileID: 2081319891}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &365200550
 GameObject:
   m_ObjectHideFlags: 0
@@ -6762,6 +6784,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1006805745}
     m_Modifications:
+    - target: {fileID: 4583851514353330960, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+      propertyPath: keybinds.Array.size
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 4583851514353330960, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+      propertyPath: keybinds.Array.data[10].button
+      value: 
+      objectReference: {fileID: 45212827}
+    - target: {fileID: 4583851514353330960, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+      propertyPath: keybinds.Array.data[10].keyText
+      value: 
+      objectReference: {fileID: 358622141}
+    - target: {fileID: 4583851514353330960, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
+      propertyPath: keybinds.Array.data[10].actionName
+      value: WallCling
+      objectReference: {fileID: 0}
     - target: {fileID: 6882675329214670395, guid: 5e00473ea4dcc564c80619d9a307b1a0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
