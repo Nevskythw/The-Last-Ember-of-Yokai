@@ -5,6 +5,7 @@ public class AkariJumpController : MonoBehaviour
     [Header("Jump Timing")]
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
+    private float wallJumpMovementLockCounter;
 
     [Header("Jump Execution")]
     [SerializeField] private float jumpForce = 23f;
@@ -35,6 +36,7 @@ public class AkariJumpController : MonoBehaviour
     public bool CanUseCoyoteTime => coyoteCounter > 0f;
     public bool IsVerticalWallJumpLocked => verticalWallJumpLocked;
     public int VerticalWallJumpDirection => verticalWallJumpDirection;
+    public bool IsWallJumpMovementLocked => wallJumpMovementLockCounter > 0f;
 
     private void Awake()
     {
@@ -195,6 +197,19 @@ public class AkariJumpController : MonoBehaviour
         if (verticalWallJumpLocked && verticalVelocity <= 0f)
         {
             verticalWallJumpLocked = false;
+        }
+    }
+
+    public void StartWallJumpMovementLock(float duration)
+    {
+        wallJumpMovementLockCounter = duration;
+    }
+
+    public void UpdateWallJumpMovementLock(float deltaTime)
+    {
+        if (wallJumpMovementLockCounter > 0f)
+        {
+            wallJumpMovementLockCounter -= deltaTime;
         }
     }
 }

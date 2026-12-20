@@ -38,8 +38,6 @@ public class AkariMovement : MonoBehaviour
     [Header("Collider")]
     [SerializeField] private CapsuleCollider2D capsuleCollider;
 
-    private float wallJumpLockCounter;
-
     private int facingDirection = 1;
 
     private Vector3 initialVisualScale;
@@ -50,7 +48,7 @@ public class AkariMovement : MonoBehaviour
     public int FacingDirection => facingDirection;
     public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
     public bool IsCombatLocked => combatLocked;
-    public bool IsHorizontalMovementLocked => wallJumpLockCounter > 0f || jumpController.IsVerticalWallJumpLocked;
+    public bool IsHorizontalMovementLocked => jumpController.IsWallJumpMovementLocked || jumpController.IsVerticalWallJumpLocked;
     public float MoveSpeed => moveSpeed;
     public float HorizontalInput => inputReader != null ? inputReader.MoveInput.x : 0f;
     public float WallSlideSpeed => wallSlideSpeed;
@@ -104,10 +102,7 @@ public class AkariMovement : MonoBehaviour
         jumpController.UpdateJumpInput();
         UpdateAnimationParameters();
 
-        if (wallJumpLockCounter > 0f)
-        {
-            wallJumpLockCounter -= Time.deltaTime;
-        }
+        jumpController.UpdateWallJumpMovementLock(Time.deltaTime);
     }
 
     private void OnDisable()
@@ -281,7 +276,7 @@ public class AkariMovement : MonoBehaviour
 
             jumpController.ClearJumpBuffer();
             jumpController.ClearCoyoteTime();
-            wallJumpLockCounter = wallJumpLockTime;
+            jumpController.StartWallJumpMovementLock(wallJumpLockTime);
 
             return;
         }
