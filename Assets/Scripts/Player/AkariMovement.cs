@@ -173,7 +173,7 @@ public class AkariMovement : MonoBehaviour
 
         HandleWallCling(ref velocity);
 
-        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded & wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
+        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
 
         if (!useWallClingPath)
         {
