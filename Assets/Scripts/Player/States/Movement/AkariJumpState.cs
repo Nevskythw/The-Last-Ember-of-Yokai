@@ -9,9 +9,15 @@ public class AkariJumpState : AkariMovementStateBase
         if (!akari.JumpController.HasBufferedJump)
             return false;
 
-        // Wall jump takes priority over normal jump.
-        if (!akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f && !akari.JumpController.IsWallJumpReentryBlocked)
+        bool isGrounded = akari.GroundCheck.IsGrounded;
+        bool isTouchingWall = akari.WallCheck.IsTouchingWall;
+
+        // While airborne against a wall, never fall back to a normal jump.
+        if (!isGrounded && isTouchingWall)
         {
+            if (velocity.y > 0f || akari.JumpController.IsWallJumpReentryBlocked)
+                return false;
+
             bool verticalWallJump = akari.WallClingState.IsClinging && akari.InputReader.MoveInput.y > 0.1f;
 
             if (verticalWallJump)
@@ -26,6 +32,6 @@ public class AkariJumpState : AkariMovementStateBase
             return true;
         }
 
-        return akari.JumpController.TryPerformNormalJump(ref velocity, akari.GroundCheck.IsGrounded);
+        return akari.JumpController.TryPerformNormalJump(ref velocity, isGrounded);
     }
 }
