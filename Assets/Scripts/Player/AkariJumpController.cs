@@ -9,6 +9,8 @@ public class AkariJumpController : MonoBehaviour
     [Header("Jump Execution")]
     [SerializeField] private float jumpForce = 23f;
     [SerializeField] private float jumpCutMultiplier = 0.5f;
+    [SerializeField] private Vector2 wallJumpForce = new Vector2(16f, 16f);
+    [SerializeField] private float upwardWallJumpForce = 12f;
 
     private AkariInputReader inputReader;
 
@@ -96,5 +98,22 @@ public class AkariJumpController : MonoBehaviour
         {
             velocity.y *= jumpCutMultiplier;
         }
+    }
+
+    public void PerformWallJump(ref Vector2 velocity, int wallDirection, bool verticalWallJump)
+    {
+        if (verticalWallJump)
+        {
+            velocity.x = 0f;
+            velocity.y = upwardWallJumpForce;
+        }
+        else
+        {
+            velocity.x = -wallDirection * wallJumpForce.x;
+            velocity.y = wallJumpForce.y;
+        }
+
+        ClearJumpBuffer();
+        ClearCoyoteTime();
     }
 }

@@ -15,8 +15,6 @@ public class AkariMovement : MonoBehaviour
 
     [Header("Wall Movement")]
     [SerializeField] private float wallSlideSpeed = 2.5f;
-    [SerializeField] private Vector2 wallJumpForce = new Vector2(10f, 12f);
-    [SerializeField] private float upwardWallJumpForce = 18f;
     [SerializeField] private float wallJumpLockTime = 0.15f;
 
     private bool isWallClinging;
@@ -268,19 +266,12 @@ public class AkariMovement : MonoBehaviour
         {
             bool verticalWallJump = isWallClinging && inputReader.MoveInput.y > 0.1f;
 
+            jumpController.PerformWallJump(ref velocity, wallCheck.WallDirection, verticalWallJump);
+
             if (verticalWallJump)
             {
                 verticalWallJumpDirection = wallCheck.WallDirection;
-
-                velocity.x = 0f;
-                velocity.y = upwardWallJumpForce;
-
                 verticalWallJumpLocked = true;
-            }
-            else
-            {
-                velocity.x = -wallCheck.WallDirection * wallJumpForce.x;
-                velocity.y = wallJumpForce.y;
             }
 
             facingDirection = -wallCheck.WallDirection;
