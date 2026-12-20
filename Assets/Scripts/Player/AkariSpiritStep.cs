@@ -212,7 +212,6 @@ public class AkariSpiritStep : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
 
         stepDirection = direction;
-        ballLaunched = ballArrived = dashClipFinished = false;
 
         SpiritStepPhase = 1; // Animator plays SpiritStep_Dash, whose events drive the next steps
 
@@ -362,7 +361,6 @@ public class AkariSpiritStep : MonoBehaviour
         isPassingReaperExiting = false;
         isHorizontalSpiritStep = false;
         isInHorizontalBallPhase = false;
-        SpiritStepPhase = 0;
     }
 
     public void QueuePassingReaperAttack()
