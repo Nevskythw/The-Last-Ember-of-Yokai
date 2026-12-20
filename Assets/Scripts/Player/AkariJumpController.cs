@@ -103,14 +103,14 @@ public class AkariJumpController : MonoBehaviour
         jumpBufferCounter = 0f;
     }
 
-    public bool ConsumeJumpReleased()
+    private bool ConsumeJumpReleased()
     {
         bool released = jumpReleased;
         jumpReleased = false;
         return released;
     }
 
-    public void ClearCoyoteTime()
+    private void ClearCoyoteTime()
     {
         coyoteCounter = 0f;
     }
