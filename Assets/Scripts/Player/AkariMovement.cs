@@ -499,14 +499,6 @@ public class AkariMovement : MonoBehaviour
         currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, verticalWallJumpLocked, wallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
     }
 
-    private void ChangeState(AkariMovementState newState)
-    {
-        if (currentState == newState)
-            return;
-
-        currentState = newState;
-    }
-
     private void UpdateWallVisualOffset()
     {
         bool shouldOffset = isWallClinging || (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f) || verticalWallJumpLocked || (wallJumpOrientationLocked);
