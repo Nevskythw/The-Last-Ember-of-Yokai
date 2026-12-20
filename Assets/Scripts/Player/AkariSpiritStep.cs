@@ -24,6 +24,7 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private float ballDistance = 14f;
     [SerializeField] private float ballSpeed = 18f;
     [SerializeField] private float maxHorizontalStepTime = 4f; // safety net if an event is missing
+    [SerializeField] private Vector2 reformOffset = new Vector2(1, 0);
 
     public int SpiritStepPhase { get; private set; } // 0 none, 1 dash, 2 ball (hidden), 3 reform
     public Transform ActiveBallTransform => activeBall != null ? activeBall.transform : null;
@@ -219,10 +220,14 @@ public class AkariSpiritStep : MonoBehaviour
         }
 
         // Akari reappears where the ball ended.
-        if (ballLaunched)
+        if (ballLaunched && activeBall != null)
         {
-            transform.position = new Vector3(ballTarget.x, ballTarget.y, transform.position.z);
+            Vector2 offset = new Vector2(reformOffset.x * Mathf.Sign(stepDirection.x), reformOffset.y);
+            Vector2 reformPosition = ballTarget + offset;
+
+            transform.position = new Vector3(reformPosition.x, reformPosition.y, transform.position.z);
             Physics2D.SyncTransforms();
+            rb.position = reformPosition;
         }
 
         if (activeBall != null)
@@ -268,6 +273,11 @@ public class AkariSpiritStep : MonoBehaviour
 
             travel = Mathf.Min(travel, Mathf.Max(0f, hits[i].distance - 0.02f));
         }
+
+        ballTarget = rb.position + stepDirection * travel;
+
+        activeBall = Instantiate(ballPrefab, transform.position, Quaternion.identity);
+        activeBall.Launch(ballTarget, ballSpeed, stepDirection.x, () => ballArrived = true);
     }
 
     // Animation event on the last Dash frame
