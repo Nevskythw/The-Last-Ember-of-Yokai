@@ -5773,6 +5773,7 @@ GameObject:
   - component: {fileID: 1778593367}
   - component: {fileID: 1778593368}
   - component: {fileID: 1778593369}
+  - component: {fileID: 1778593370}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -5834,7 +5835,6 @@ MonoBehaviour:
   fallGravityMultiplier: 1.67
   maxFallSpeed: 25
   wallSlideSpeed: 4
-  wallJumpLockTime: 0.15
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
@@ -5843,6 +5843,7 @@ MonoBehaviour:
   spiritStep: {fileID: 0}
   animator: {fileID: 0}
   jumpController: {fileID: 0}
+  facingController: {fileID: 0}
   capsuleCollider: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
@@ -6026,6 +6027,7 @@ MonoBehaviour:
   wallCheck: {fileID: 1778593359}
   spiritStep: {fileID: 1778593358}
   combatController: {fileID: 0}
+  jumpController: {fileID: 0}
   visuals: {fileID: 1252934389}
   animator: {fileID: 1252934391}
 --- !u!114 &1778593369
@@ -6042,10 +6044,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AkariJumpController
   coyoteTime: 0.12
   jumpBufferTime: 0.12
+  wallJumpMovementLockTime: 0.15
   jumpForce: 23
   jumpCutMultiplier: 0.5
   wallJumpForce: {x: 16, y: 16}
   upwardWallJumpForce: 12
+--- !u!114 &1778593370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778593357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91fed555ed20b1d408eec9a69e503cdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariFacingController
 --- !u!1 &1809805847
 GameObject:
   m_ObjectHideFlags: 0
