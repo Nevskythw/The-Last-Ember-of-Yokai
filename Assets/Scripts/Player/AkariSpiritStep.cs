@@ -36,6 +36,7 @@ public class AkariSpiritStep : MonoBehaviour
     private bool ballLaunched, ballArrived, dashClipFinished;
     private readonly List<SpriteRenderer> hiddenRenderers = new List<SpriteRenderer>();
 
+    private float reformForward;
     private float defaultGravityScale;
 
     private bool hasUsedAirDash;
@@ -225,7 +226,7 @@ public class AkariSpiritStep : MonoBehaviour
         // Akari reappears where the ball ended.
         if (ballLaunched && activeBall != null)
         {
-            Vector2 offset = ballHitWall ? Vector2.zero : new Vector2(reformOffset.x * Mathf.Sign(stepDirection.x), reformOffset.y);
+            Vector2 offset = ballHitWall ? Vector2.zero : new Vector2(reformForward * Mathf.Sign(stepDirection.x), reformOffset.y);
             Vector2 reformPosition = ballTarget + offset;
 
             transform.position = new Vector3(reformPosition.x, reformPosition.y, transform.position.z);
@@ -265,18 +266,29 @@ public class AkariSpiritStep : MonoBehaviour
         ballHitWall = false;
 
         float travel = ballDistance;
+        reformForward = Mathf.Max(0f, reformOffset.x);
+
         var filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleMask, useTriggers = false };
         var hits = new RaycastHit2D[8];
 
-        int count = bodyCollider.Cast(stepDirection, filter, hits, ballDistance);
+        int count = bodyCollider.Cast(stepDirection, filter, hits, ballDistance + reformForward);
         for (int i = 0; i < count; i++)
         {
             // Only walls count; skip floor/ceiling contacts.
             if (Mathf.Abs(hits[i].normal.x) < 0.5f)
                 continue;
 
-            ballHitWall = true;
-            travel = Mathf.Min(travel, Mathf.Max(0f, hits[i].distance - 0.02f));
+            if (hits[i].distance < ballDistance)
+            {
+                // Wall stops the ball: no reform offset at all.
+                ballHitWall = true;
+                travel = Mathf.Min(travel, Mathf.Max(0f, hits[i].distance - 0.02f));
+            }
+            else
+            {
+                // Wall sits inside the offset zone: shorten the offset to fit.
+                reformForward = Mathf.Min(reformForward, Mathf.Max(0f, hits[i].distance - ballDistance - 0.02f));
+            }
         }
 
         ballTarget = rb.position + stepDirection * travel;
