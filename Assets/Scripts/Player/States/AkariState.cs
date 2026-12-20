@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public abstract class AkariState
 {
     protected AkariController akari;
@@ -90,5 +92,10 @@ public abstract class AkariState
         }
 
         return true;
+    }
+
+    public virtual void ApplyHorizontalMovement(ref Vector2 velocity)
+    {
+        akari.Movement.ApplyDefaultHorizontalMovement(ref velocity);
     }
 }

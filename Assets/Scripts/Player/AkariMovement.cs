@@ -60,6 +60,8 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariSpiritStep spiritStep;
     [SerializeField] private Animator animator;
 
+    private AkariController akariController;
+
     private float coyoteCounter;
     private float jumpBufferCounter;
     private float wallJumpLockCounter;
@@ -82,6 +84,9 @@ public class AkariMovement : MonoBehaviour
 
         if (animator == null && visuals != null)
             animator = visuals.GetComponent<Animator>();
+
+        if (akariController == null)
+            akariController = GetComponent<AkariController>();
 
         defaultGravityScale = rb.gravityScale;
 
@@ -144,7 +149,15 @@ public class AkariMovement : MonoBehaviour
 
         Vector2 velocity = rb.linearVelocity;
 
-        HandleHorizontalMovement(ref velocity);
+        if (akariController != null && akariController.StateMachine != null && akariController.StateMachine.CurrentState != null)
+        {
+            akariController.StateMachine.CurrentState.ApplyHorizontalMovement(ref velocity);
+        }
+        else
+        {
+            ApplyDefaultHorizontalMovement(ref velocity);
+        }
+
         HandleWallCling(ref velocity);
 
         bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded & wallCheck.IsTouchingWall & rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
@@ -339,7 +352,7 @@ public class AkariMovement : MonoBehaviour
         }
     }
 
-    private void HandleHorizontalMovement(ref Vector2 velocity)
+    public void ApplyDefaultHorizontalMovement(ref Vector2 velocity)
     {
         if (combatLocked)
         {
