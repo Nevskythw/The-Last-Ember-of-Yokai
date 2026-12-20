@@ -5860,7 +5860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariMovement
   moveSpeed: 10
-  fallGravityMultiplier: 1.67
+  fallGravityMultiplier: 5
   maxFallSpeed: 25
   wallSlideSpeed: 4
   capsuleCollider: {fileID: 0}
