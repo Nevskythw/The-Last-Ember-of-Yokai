@@ -7,8 +7,13 @@ public class AkariWallJumpState : AkariMovementStateBase
 
     }
 
-    public bool TryStartJump(ref Vector2 velocity, bool isGrounded)
+    public void StartWallJump(ref Vector2 velocity, int wallDirection, float initialVisualScaleX)
     {
-        return akari.JumpController.TryPerformNormalJump(ref velocity, isGrounded);
+        akari.JumpController.PerformWallJump(ref velocity, wallDirection, false, initialVisualScaleX);
+
+        akari.Movement.SetWallJumpFacing(wallDirection);
+
+        if (akari.Animator != null)
+            akari.Animator.SetTrigger("WallJump");
     }
 }

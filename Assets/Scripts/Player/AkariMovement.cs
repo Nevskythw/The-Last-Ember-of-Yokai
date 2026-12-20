@@ -236,27 +236,9 @@ public class AkariMovement : MonoBehaviour
         // Wall jump takes priority over normal jump.
         if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
         {
-            bool verticalWallJump = akariController.WallClingState.IsClinging && inputReader.MoveInput.y > 0.1f;
-
-            jumpController.PerformWallJump(ref velocity, wallCheck.WallDirection, verticalWallJump, initialVisualScale.x);
-
-            facingDirection = -wallCheck.WallDirection;
-
-            if (!verticalWallJump)
-            {
-                visuals.localScale = new Vector3(jumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
-            }
-
-            if (animator != null)
-            {
-                if (verticalWallJump)
-                    animator.SetTrigger("VerticalWallJump");
-                else
-                    animator.SetTrigger("WallJump");
-            }
+            akariController.WallJumpState.StartWallJump(ref velocity, wallCheck.WallDirection, initialVisualScale.x);
 
             rb.linearVelocity = velocity;
-
             return;
         }
 
@@ -265,6 +247,13 @@ public class AkariMovement : MonoBehaviour
         {
             rb.linearVelocity = velocity;
         }
+    }
+
+    public void SetWallJumpFacing(int wallDirection)
+    {
+        facingDirection = -wallDirection;
+
+        visuals.localScale = new Vector3(jumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
     }
 
     public void SetCombatLocked(bool locked)
