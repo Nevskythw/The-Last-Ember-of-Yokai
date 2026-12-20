@@ -15,8 +15,6 @@ public class AkariMovement : MonoBehaviour
 
     [Header("Wall Movement")]
     [SerializeField] private float wallSlideSpeed = 2.5f;
-    [SerializeField] private float wallJumpLockTime = 0.15f;
-
     private bool isWallClinging;
 
     private bool combatLocked;
@@ -276,7 +274,7 @@ public class AkariMovement : MonoBehaviour
 
             jumpController.ClearJumpBuffer();
             jumpController.ClearCoyoteTime();
-            jumpController.StartWallJumpMovementLock(wallJumpLockTime);
+            jumpController.StartWallJumpMovementLock();
 
             return;
         }

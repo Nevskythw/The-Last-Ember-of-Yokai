@@ -5,6 +5,7 @@ public class AkariJumpController : MonoBehaviour
     [Header("Jump Timing")]
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
+    [SerializeField] private float wallJumpMovementLockTime = 0.15f;
     private float wallJumpMovementLockCounter;
 
     [Header("Jump Execution")]
@@ -200,9 +201,9 @@ public class AkariJumpController : MonoBehaviour
         }
     }
 
-    public void StartWallJumpMovementLock(float duration)
+    public void StartWallJumpMovementLock()
     {
-        wallJumpMovementLockCounter = duration;
+        wallJumpMovementLockCounter = wallJumpMovementLockTime;
     }
 
     public void UpdateWallJumpMovementLock(float deltaTime)
