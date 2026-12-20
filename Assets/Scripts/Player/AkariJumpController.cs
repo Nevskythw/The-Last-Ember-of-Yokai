@@ -1,0 +1,69 @@
+using UnityEngine;
+
+public class AkariJumpController : MonoBehaviour
+{
+    [Header("Jump Timing")]
+    [SerializeField] private float coyoteTime = 0.12f;
+    [SerializeField] private float jumpBufferTime = 0.12f;
+
+    private AkariInputReader inputReader;
+
+    private float coyoteCounter;
+    private float jumpBufferCounter;
+
+    private bool jumpReleased;
+
+    public bool HasBufferedJump => jumpBufferCounter > 0f;
+    public bool CanUseCoyoteTime => coyoteCounter > 0f;
+
+    private void Awake()
+    {
+        inputReader = GetComponent<AkariInputReader>();
+    }
+
+    public void UpdateJumpInput()
+    {
+        if (inputReader.ConsumeJumpPressed())
+        {
+            jumpBufferCounter = jumpBufferTime;
+        }
+        else
+        {
+            jumpBufferCounter -= Time.deltaTime;
+        }
+
+        if (inputReader.ConsumeJumpReleased())
+        {
+            jumpReleased = true;
+        }
+    }
+
+    public void UpdateCoyoteTime(bool isGrounded)
+    {
+        if (isGrounded)
+        {
+            coyoteCounter = coyoteTime;
+        }
+        else
+        {
+            coyoteCounter -= Time.fixedDeltaTime;
+        }
+    }
+
+    public void ClearJumpBuffer()
+    {
+        jumpBufferCounter = 0f;
+    }
+
+    public bool ConsumeJumpReleased()
+    {
+        bool released = jumpReleased;
+        jumpReleased = false;
+        return released;
+    }
+
+    public void ClearCoyoteTime()
+    {
+        coyoteCounter = 0f;
+    }
+}

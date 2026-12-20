@@ -46,6 +46,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private Transform visuals;
     [SerializeField] private AkariSpiritStep spiritStep;
     [SerializeField] private Animator animator;
+    [SerializeField] private AkariJumpController jumpController;
 
     private AkariController akariController;
     private AkariMovementStateResolver stateResolver;
@@ -53,8 +54,6 @@ public class AkariMovement : MonoBehaviour
     [Header("Collider")]
     [SerializeField] private CapsuleCollider2D capsuleCollider;
 
-    private float coyoteCounter;
-    private float jumpBufferCounter;
     private float wallJumpLockCounter;
 
     private int facingDirection = 1;
@@ -106,6 +105,9 @@ public class AkariMovement : MonoBehaviour
 
         if (spiritStep == null)
             spiritStep = GetComponent<AkariSpiritStep>();
+
+        if (jumpController == null)
+            jumpController = GetComponent<AkariJumpController>();
     }
 
     private void Update()
@@ -116,7 +118,7 @@ public class AkariMovement : MonoBehaviour
         UpdateWallJumpOrientationLock();
         HandleFacingDirection();
         UpdateCapsuleColliderOffset();
-        HandleJumpInput();
+        jumpController.UpdateJumpInput();
         UpdateAnimationParameters();
 
         if (wallJumpLockCounter > 0f)
@@ -151,10 +153,10 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        UpdateCoyoteTime();
+        jumpController.UpdateCoyoteTime(groundCheck.IsGrounded);
 
         if (combatLocked)
-            jumpBufferCounter = 0f;
+            jumpController.ClearJumpBuffer();
         else
             HandleJump();
 
@@ -260,44 +262,15 @@ public class AkariMovement : MonoBehaviour
         visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
-    private void HandleJumpInput()
-    {
-        if (inputReader.ConsumeJumpPressed())
-        {
-            jumpBufferCounter = jumpBufferTime;
-        }
-        else
-        {
-            jumpBufferCounter -= Time.deltaTime;
-        }
-
-        if (inputReader.ConsumeJumpReleased())
-        {
-            jumpCutQueued = true;
-        }
-    }
-
-    private void UpdateCoyoteTime()
-    {
-        if (groundCheck.IsGrounded)
-        {
-            coyoteCounter = coyoteTime;
-        }
-        else
-        {
-            coyoteCounter -= Time.fixedDeltaTime;
-        }
-    }
-
     private void HandleJump()
     {
-        if (jumpBufferCounter <= 0f)
+        if (!jumpController.HasBufferedJump)
             return;
 
         // Prevent another jump immediately after a wall jump.
-        if (wallJumpLockCounter > 0f)
+        if (jumpController.CanUseCoyoteTime)
         {
-            jumpBufferCounter = 0f;
+            jumpController.ClearJumpBuffer();
             return;
         }
 
@@ -352,21 +325,21 @@ public class AkariMovement : MonoBehaviour
 
             rb.linearVelocity = velocity;
 
-            jumpBufferCounter = 0f;
-            coyoteCounter = 0f;
+            jumpController.ClearJumpBuffer();
+            jumpController.ClearCoyoteTime();
             wallJumpLockCounter = wallJumpLockTime;
 
             return;
         }
 
         // Normal jump.
-        if (groundCheck.IsGrounded || coyoteCounter > 0f)
+        if (groundCheck.IsGrounded || jumpController.CanUseCoyoteTime)
         {
             velocity.y = jumpForce;
             rb.linearVelocity = velocity;
 
-            jumpBufferCounter = 0f;
-            coyoteCounter = 0f;
+            jumpController.ClearJumpBuffer();
+            jumpController.ClearCoyoteTime();
         }
     }
 
@@ -392,14 +365,12 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleJumpCut(ref Vector2 velocity)
     {
-        if (jumpCutQueued)
+        if (jumpController.ConsumeJumpReleased())
         {
             if (velocity.y > 0f)
             {
                 velocity.y *= jumpCutMultiplier;
             }
-
-            jumpCutQueued = false;
         }
     }
 
