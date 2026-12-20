@@ -18,4 +18,15 @@ public class AkariWallSlideState : AkariMovementStateBase
 
         velocity.y = Mathf.Max(velocity.y, -akari.Movement.WallSlideSpeed);
     }
+
+    public bool TryApplyVerticalMovement(ref Vector2 velocity)
+    {
+        bool canSlide = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f;
+
+        if (!canSlide)
+            return false;
+
+        ApplyVerticalMovement(ref velocity);
+        return true;
+    }
 }

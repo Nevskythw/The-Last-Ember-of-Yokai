@@ -15,4 +15,15 @@ public class AkariFallState : AkariMovementStateBase
 
         velocity.y = Mathf.Max(velocity.y, -akari.Movement.MaxFallSpeed);
     }
+
+    public bool TryApplyVerticalMovement(ref Vector2 velocity)
+    {
+        bool isFalling = !akari.GroundCheck.IsGrounded && velocity.y < 0f;
+
+        if (!isFalling)
+            return false;
+
+        ApplyVerticalMovement(ref velocity);
+        return true;
+    }
 }

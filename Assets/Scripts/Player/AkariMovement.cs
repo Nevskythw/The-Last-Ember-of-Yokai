@@ -139,17 +139,14 @@ public class AkariMovement : MonoBehaviour
 
         if (!useWallClingPath && akariController != null)
         {
-            bool canSlideOnWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
+            bool verticalMovementHandled = akariController.WallSlideState.TryApplyVerticalMovement(ref velocity);
 
-            if (canSlideOnWall)
+            if (!verticalMovementHandled)
             {
-                akariController.WallSlideState.ApplyVerticalMovement(ref velocity);
+                verticalMovementHandled = akariController.FallState.TryApplyVerticalMovement(ref velocity);
             }
-            else if (!groundCheck.IsGrounded && velocity.y < 0f)
-            {
-                akariController.FallState.ApplyVerticalMovement(ref velocity);
-            }
-            else if (akariController.StateMachine.CurrentState != null)
+
+            if (!verticalMovementHandled && akariController.StateMachine.CurrentState != null)
             {
                 akariController.StateMachine.CurrentState.ApplyVerticalMovement(ref velocity);
             }
