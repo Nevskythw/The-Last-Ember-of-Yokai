@@ -223,31 +223,9 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleJump()
     {
-        if (!jumpController.HasBufferedJump)
-            return;
-
         Vector2 velocity = rb.linearVelocity;
 
-        // Wall jump takes priority over normal jump.
-        if (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f)
-        {
-            bool verticalWallJump = akariController.WallClingState.IsClinging && inputReader.MoveInput.y > 0.1f;
-
-            if (verticalWallJump)
-            {
-                akariController.VerticalWallJumpState.StartVerticalWallJump(ref velocity, wallCheck.WallDirection);
-            }
-            else
-            {
-                akariController.WallJumpState.StartWallJump(ref velocity, wallCheck.WallDirection, initialVisualScale.x);
-            }
-
-            rb.linearVelocity = velocity;
-            return;
-        }
-
-        // Normal jump is handled by AkariJumpState.
-        if (akariController.JumpState.TryStartJump(ref velocity, groundCheck.IsGrounded))
+        if (akariController.JumpState.TryHandleJump(ref velocity))
         {
             rb.linearVelocity = velocity;
         }

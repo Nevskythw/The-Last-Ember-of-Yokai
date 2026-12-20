@@ -7,8 +7,28 @@ public class AkariJumpState : AkariMovementStateBase
 
     }
 
-    public bool TryStartJump(ref Vector2 velocity, bool isGrounded)
+    public bool TryHandleJump(ref Vector2 velocity)
     {
-        return akari.JumpController.TryPerformNormalJump(ref velocity, isGrounded);
+        if (!akari.JumpController.HasBufferedJump)
+            return false;
+
+        // Wall jump takes priority over normal jump.
+        if (!akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f)
+        {
+            bool verticalWallJump = akari.WallClingState.IsClinging && akari.InputReader.MoveInput.y > 0.1f;
+
+            if (verticalWallJump)
+            {
+                akari.VerticalWallJumpState.StartVerticalWallJump(ref velocity, akari.WallCheck.WallDirection);
+            }
+            else
+            {
+                akari.WallJumpState.StartWallJump(ref velocity, akari.WallCheck.WallDirection, akari.Visuals.localScale.x);
+            }
+
+            return true;
+        }
+
+        return akari.JumpController.TryPerformNormalJump(ref velocity, akari.GroundCheck.IsGrounded);
     }
 }
