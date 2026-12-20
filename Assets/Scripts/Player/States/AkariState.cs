@@ -24,4 +24,9 @@ public abstract class AkariState
         if (akari.Movement.IsCombatLocked)
             velocity.x = 0f;
     }
+
+    public virtual void ApplyVerticalMovement(ref Vector2 velocity)
+    {
+
+    }
 }

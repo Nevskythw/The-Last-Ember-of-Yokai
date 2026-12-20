@@ -40,11 +40,6 @@ public class AkariMovement : MonoBehaviour
 
     private int verticalWallJumpDirection;
 
-    [Header("Wall Visual Offset")]
-    [SerializeField] private float wallVisualOffsetRight = 0.75f;
-    [SerializeField] private float wallVisualOffsetLeft = 1.125f;
-    [SerializeField] private float wallVisualSmoothTime = 0.08f;
-
     private float visualPositionVelocity;
     private float currentWallOffset;
     private float targetWallOffset;
@@ -61,6 +56,9 @@ public class AkariMovement : MonoBehaviour
     private AkariController akariController;
     private AkariMovementStateResolver stateResolver;
 
+    [Header("Collider")]
+    [SerializeField] private CapsuleCollider2D capsuleCollider;
+
     private float coyoteCounter;
     private float jumpBufferCounter;
     private float wallJumpLockCounter;
@@ -68,6 +66,7 @@ public class AkariMovement : MonoBehaviour
     private int facingDirection = 1;
 
     private Vector3 initialVisualScale;
+    private Vector2 initialCapsuleColliderOffset;
 
     private bool jumpCutQueued;
 
@@ -82,12 +81,20 @@ public class AkariMovement : MonoBehaviour
     public float MoveSpeed => moveSpeed;
     public float HorizontalInput => inputReader != null ? inputReader.MoveInput.x : 0f;
 
+    public float WallSlideSpeed => wallSlideSpeed;
+
     private void Awake()
     {
         stateResolver = new AkariMovementStateResolver();
 
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
+
+        if (capsuleCollider == null)
+            capsuleCollider = GetComponent<CapsuleCollider2D>();
+
+        if (capsuleCollider != null)
+            initialCapsuleColliderOffset = capsuleCollider.offset;
 
         if (animator == null && visuals != null)
             animator = visuals.GetComponent<Animator>();
@@ -114,6 +121,7 @@ public class AkariMovement : MonoBehaviour
 
         UpdateWallJumpOrientationLock();
         HandleFacingDirection();
+        UpdateCapsuleColliderOffset();
         HandleJumpInput();
         UpdateAnimationParameters();
 
@@ -131,7 +139,9 @@ public class AkariMovement : MonoBehaviour
     private void FixedUpdate()
     {
         groundCheck.CheckGrounded();
-        wallCheck.CheckWall(facingDirection);
+
+        int visualDirection = visuals.localScale.x / initialVisualScale.x >= 0f ? 1 : -1;
+        wallCheck.CheckWall(visualDirection);
 
         if (movementFrozen)
         {
@@ -163,11 +173,13 @@ public class AkariMovement : MonoBehaviour
 
         HandleWallCling(ref velocity);
 
-        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded & wallCheck.IsTouchingWall & rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
+        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded & wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !wallJumpOrientationLocked;
 
         if (!useWallClingPath)
         {
-            HandleWallSlide(ref velocity);
+            if (akariController != null)
+                akariController.WallSlideState.ApplyVerticalMovement(ref velocity);
+
             HandleBetterGravity(ref velocity);
         }
 
@@ -180,7 +192,6 @@ public class AkariMovement : MonoBehaviour
         }
 
         UpdateMovementState(velocity);
-        UpdateWallVisualOffset();
 
         rb.linearVelocity = velocity;
     }
@@ -499,43 +510,16 @@ public class AkariMovement : MonoBehaviour
         currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, verticalWallJumpLocked, wallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
     }
 
-    private void UpdateWallVisualOffset()
+    private void UpdateCapsuleColliderOffset()
     {
-        bool shouldOffset = isWallClinging || (!groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f) || verticalWallJumpLocked || (wallJumpOrientationLocked);
+        if (capsuleCollider == null || visuals == null)
+            return;
 
-        if (shouldOffset)
-        {
-            int wallDirection;
+        float visualDirection = Mathf.Sign(visuals.localScale.x / initialVisualScale.x);
 
-            if (verticalWallJumpLocked)
-            {
-                wallDirection = verticalWallJumpDirection;
-            }
-            else if (wallJumpOrientationLocked)
-            {
-                wallDirection = Mathf.RoundToInt(wallJumpLockedScaleX / initialVisualScale.x);
-            }
-            else
-            {
-                wallDirection = wallCheck.WallDirection;
-            }
+        Vector2 offset = initialCapsuleColliderOffset;
+        offset.x *= visualDirection;
 
-            if (wallDirection != 0)
-            {
-                float offset = wallDirection == 1 ? wallVisualOffsetRight : wallVisualOffsetLeft;
-
-                targetWallOffset = -wallDirection * offset;
-            }
-        }
-        else
-        {
-            targetWallOffset = 0f;
-        }
-
-        currentWallOffset = Mathf.SmoothDamp(currentWallOffset, targetWallOffset, ref visualPositionVelocity, wallVisualSmoothTime);
-
-        Vector3 position = visuals.localPosition;
-        position.x = currentWallOffset;
-        visuals.localPosition = position;
+        capsuleCollider.offset = offset;
     }
 }

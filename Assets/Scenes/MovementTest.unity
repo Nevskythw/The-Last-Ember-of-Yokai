@@ -5810,8 +5810,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c60b9f8b6a82b534b888ae8de2a1afee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariWallCheck
-  checkOffset: {x: 0.8125, y: 0.5}
-  checkSize: {x: 0.12, y: 0.5}
+  capsuleCollider: {fileID: 1778593362}
+  checkSize: {x: 0.15, y: 1.2}
+  checkOverlap: 0.02
+  verticalOffset: 0
   wallLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -5828,8 +5830,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariMovement
   moveSpeed: 10
-  acceleration: 50
-  deceleration: 1000
   jumpForce: 23
   jumpCutMultiplier: 0.5
   coyoteTime: 0.12
@@ -5840,9 +5840,6 @@ MonoBehaviour:
   wallJumpForce: {x: 16, y: 16}
   upwardWallJumpForce: 18
   wallJumpLockTime: 0.15
-  wallVisualOffsetRight: 0.75
-  wallVisualOffsetLeft: 1.125
-  wallVisualSmoothTime: 0.01
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
   groundCheck: {fileID: 2124669146}
@@ -5850,6 +5847,7 @@ MonoBehaviour:
   visuals: {fileID: 1252934389}
   spiritStep: {fileID: 0}
   animator: {fileID: 0}
+  capsuleCollider: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
   m_ObjectHideFlags: 0

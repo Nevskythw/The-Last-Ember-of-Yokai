@@ -3,44 +3,64 @@ using UnityEngine;
 public class AkariWallCheck : MonoBehaviour
 {
     [Header("Wall Detection")]
-    [SerializeField] private Vector2 checkOffset = new Vector2(0.45f, 0.8f);
+    [SerializeField] private CapsuleCollider2D capsuleCollider;
     [SerializeField] private Vector2 checkSize = new Vector2(0.15f, 1.2f);
+    [SerializeField] private float checkOverlap = 0.02f;
+    [SerializeField] private float verticalOffset;
+
     [SerializeField] private LayerMask wallLayer;
 
     public bool IsTouchingWall { get; private set; }
     public int WallDirection { get; private set; }
 
-    public void CheckWall(int facingDirection)
+    private void Awake()
     {
-        Vector2 rightPosition = (Vector2)transform.position + checkOffset;
+        if (capsuleCollider == null)
+            capsuleCollider = GetComponent<CapsuleCollider2D>();
+    }
 
-        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x + 0.375f, checkOffset.y);
+    private Vector2 GetCheckPosition(int direction)
+    {
+        Bounds bounds = capsuleCollider.bounds;
 
-        bool touchingRight = Physics2D.OverlapBox(rightPosition, checkSize, 0f, wallLayer);
+        float x = bounds.center.x +
+            direction * (bounds.extents.x + checkSize.x * 0.5f - checkOverlap);
 
-        bool touchingLeft = Physics2D.OverlapBox(leftPosition, checkSize, 0f, wallLayer);
+        return new Vector2(x, bounds.center.y + verticalOffset);
+    }
 
-        IsTouchingWall = touchingRight || touchingLeft;
-
-        if (touchingRight && touchingLeft)
-            WallDirection = -facingDirection;
-        else if (touchingRight)
-            WallDirection = 1;
-        else if (touchingLeft)
-            WallDirection = -1;
-        else
+    public void CheckWall(int visualDirection)
+    {
+        if (capsuleCollider == null)
+        {
+            IsTouchingWall = false;
             WallDirection = 0;
+            return;
+        }
+
+        Vector2 position = GetCheckPosition(visualDirection);
+
+        IsTouchingWall = Physics2D.OverlapBox(
+            position,
+            checkSize,
+            0f,
+            wallLayer
+        );
+
+        WallDirection = IsTouchingWall ? visualDirection : 0;
     }
 
     private void OnDrawGizmosSelected()
     {
+        if (capsuleCollider == null)
+            capsuleCollider = GetComponent<CapsuleCollider2D>();
+
+        if (capsuleCollider == null)
+            return;
+
         Gizmos.color = Color.cyan;
 
-        Vector2 rightPosition = (Vector2)transform.position + checkOffset;
-
-        Vector2 leftPosition = (Vector2)transform.position + new Vector2(-checkOffset.x + 0.375f, checkOffset.y);
-
-        Gizmos.DrawWireCube(rightPosition, checkSize);
-        Gizmos.DrawWireCube(leftPosition, checkSize);
+        Gizmos.DrawWireCube(GetCheckPosition(1), checkSize);
+        Gizmos.DrawWireCube(GetCheckPosition(-1), checkSize);
     }
 }
