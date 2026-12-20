@@ -19,9 +19,6 @@ public class AkariMovement : MonoBehaviour
 
     private bool isWallClinging;
 
-    private bool verticalWallJumpLocked;
-    private int verticalWallJumpDirection;
-
     private bool combatLocked;
     private bool movementFrozen;
 
@@ -53,7 +50,7 @@ public class AkariMovement : MonoBehaviour
     public int FacingDirection => facingDirection;
     public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
     public bool IsCombatLocked => combatLocked;
-    public bool IsHorizontalMovementLocked => wallJumpLockCounter > 0f || verticalWallJumpLocked;
+    public bool IsHorizontalMovementLocked => wallJumpLockCounter > 0f || jumpController.IsVerticalWallJumpLocked;
     public float MoveSpeed => moveSpeed;
     public float HorizontalInput => inputReader != null ? inputReader.MoveInput.x : 0f;
     public float WallSlideSpeed => wallSlideSpeed;
@@ -155,7 +152,7 @@ public class AkariMovement : MonoBehaviour
 
         HandleWallCling(ref velocity);
 
-        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !verticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
+        bool useWallClingPath = currentState == AkariMovementState.WallCling && isWallClinging && !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f && !jumpController.IsVerticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
 
         if (!useWallClingPath && akariController != null)
         {
@@ -177,11 +174,7 @@ public class AkariMovement : MonoBehaviour
 
         jumpController.ApplyJumpCut(ref velocity);
 
-        if (verticalWallJumpLocked && velocity.y <= 0f)
-        {
-            verticalWallJumpLocked = false;
-            jumpController.ReleaseWallJumpOrientationLock();
-        }
+        jumpController.UpdateVerticalWallJumpLock(velocity.y);
 
         UpdateMovementState(velocity);
 
@@ -216,11 +209,11 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        if (verticalWallJumpLocked)
+        if (jumpController.IsVerticalWallJumpLocked)
         {
-            facingDirection = -verticalWallJumpDirection;
+            facingDirection = -jumpController.VerticalWallJumpDirection;
 
-            visuals.localScale = new Vector3(initialVisualScale.x * verticalWallJumpDirection, initialVisualScale.y, initialVisualScale.z);
+            visuals.localScale = new Vector3(initialVisualScale.x * jumpController.VerticalWallJumpDirection, initialVisualScale.y, initialVisualScale.z);
 
             return;
         }
@@ -264,8 +257,7 @@ public class AkariMovement : MonoBehaviour
 
             if (verticalWallJump)
             {
-                verticalWallJumpDirection = wallCheck.WallDirection;
-                verticalWallJumpLocked = true;
+                jumpController.StartVerticalWallJump(wallCheck.WallDirection);
             }
 
             facingDirection = -wallCheck.WallDirection;
@@ -310,7 +302,7 @@ public class AkariMovement : MonoBehaviour
         // Retain this flag during the first integration step.
         isWallClinging = canCling;
 
-        bool useClingSpeed = canDescendAlongWall && isWallClinging && !verticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
+        bool useClingSpeed = canDescendAlongWall && isWallClinging && !jumpController.IsVerticalWallJumpLocked && !jumpController.IsWallJumpOrientationLocked;
 
         if (useClingSpeed)
         {
@@ -347,7 +339,7 @@ public class AkariMovement : MonoBehaviour
 
     private void UpdateMovementState(Vector2 velocity)
     {
-        currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, verticalWallJumpLocked, jumpController.IsWallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
+        currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, jumpController.IsVerticalWallJumpLocked, jumpController.IsWallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
     }
 
     private void UpdateCapsuleColliderOffset()

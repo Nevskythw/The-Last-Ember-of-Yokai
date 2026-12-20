@@ -24,12 +24,17 @@ public class AkariJumpController : MonoBehaviour
     private int wallJumpAnimatorEntryDeadlineFrame;
     private float wallJumpLockedScaleX;
 
+    private bool verticalWallJumpLocked;
+    private int verticalWallJumpDirection;
+
     private const int WallJumpAnimatorEntryGraceFrames = 2;
 
     public bool IsWallJumpOrientationLocked => wallJumpOrientationLocked;
     public float WallJumpLockedScaleX => wallJumpLockedScaleX;
     public bool HasBufferedJump => jumpBufferCounter > 0f;
     public bool CanUseCoyoteTime => coyoteCounter > 0f;
+    public bool IsVerticalWallJumpLocked => verticalWallJumpLocked;
+    public int VerticalWallJumpDirection => verticalWallJumpDirection;
 
     private void Awake()
     {
@@ -177,5 +182,19 @@ public class AkariJumpController : MonoBehaviour
     {
         wallJumpOrientationLocked = false;
         wallJumpAnimatorEntered = false;
+    }
+
+    public void StartVerticalWallJump(int wallDirection)
+    {
+        verticalWallJumpDirection = wallDirection;
+        verticalWallJumpLocked = true;
+    }
+
+    public void UpdateVerticalWallJumpLock(float verticalVelocity)
+    {
+        if (verticalWallJumpLocked && verticalVelocity <= 0f)
+        {
+            verticalWallJumpLocked = false;
+        }
     }
 }
