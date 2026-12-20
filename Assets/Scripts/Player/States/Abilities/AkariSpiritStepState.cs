@@ -4,9 +4,4 @@ public class AkariSpiritStepState : AkariState
     {
 
     }
-
-    public override void Update()
-    {
-        UpdateMovementTransition();
-    }
 }

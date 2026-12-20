@@ -91,11 +91,78 @@ public class AkariController : MonoBehaviour
         StateMachine.Initialize(IdleState);
     }
 
+    private void UpdateActiveState()
+    {
+        if (combatController != null && combatController.IsAttacking)
+        {
+            switch (combatController.CurrentAttack)
+            {
+                case AkariCombatAttackType.CrescentDance:
+                    StateMachine.ChangeState(CrescentDanceState);
+                    break;
+
+                case AkariCombatAttackType.FallingMoon:
+                    StateMachine.ChangeState(FallingMoonState);
+                    break;
+
+                case AkariCombatAttackType.Moonfall:
+                    StateMachine.ChangeState(MoonfallState);
+                    break;
+
+                case AkariCombatAttackType.PassingReaper:
+                    StateMachine.ChangeState(PassingReaperState);
+                    break;
+            }
+
+            return;
+        }
+
+        switch (movement.CurrentState)
+        {
+            case AkariMovementState.Idle:
+                StateMachine.ChangeState(IdleState);
+                break;
+
+            case AkariMovementState.Run:
+                StateMachine.ChangeState(RunState);
+                break;
+
+            case AkariMovementState.Jump:
+                StateMachine.ChangeState(JumpState);
+                break;
+
+            case AkariMovementState.Fall:
+                StateMachine.ChangeState(FallState);
+                break;
+
+            case AkariMovementState.WallSlide:
+                StateMachine.ChangeState(WallSlideState);
+                break;
+
+            case AkariMovementState.WallCling:
+                StateMachine.ChangeState(WallClingState);
+                break;
+
+            case AkariMovementState.WallJump:
+                StateMachine.ChangeState(WallJumpState);
+                break;
+
+            case AkariMovementState.VerticalWallJump:
+                StateMachine.ChangeState(VerticalWallJumpState);
+                break;
+
+            case AkariMovementState.SpiritStep:
+                StateMachine.ChangeState(SpiritStepState);
+                break;
+        }
+    }
+
     private void Update()
     {
         if (Time.timeScale == 0f)
             return;
 
+        UpdateActiveState();
         StateMachine.Update();
     }
 

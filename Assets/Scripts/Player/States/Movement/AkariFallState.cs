@@ -4,9 +4,4 @@ public class AkariFallState : AkariState
     {
 
     }
-
-    public override void Update()
-    {
-        UpdateMovementTransition();
-    }
 }
