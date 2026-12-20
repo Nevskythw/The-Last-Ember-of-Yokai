@@ -25,6 +25,7 @@ public class AkariSpiritStep : MonoBehaviour
     [SerializeField] private float ballSpeed = 18f;
     [SerializeField] private float maxHorizontalStepTime = 4f; // safety net if an event is missing
     [SerializeField] private Vector2 reformOffset = new Vector2(1, 0);
+    [SerializeField] private float ballSpawnForwardOffset = 1f;
 
     public int SpiritStepPhase { get; private set; } // 0 none, 1 dash, 2 ball (hidden), 3 reform
     public Transform ActiveBallTransform => activeBall != null ? activeBall.transform : null;
@@ -47,6 +48,7 @@ public class AkariSpiritStep : MonoBehaviour
     private bool passingReaperQueued;
     private bool passingReaperAttackFinished;
     private bool isPassingReaperExiting;
+    private bool ballHitWall;
 
     private Coroutine dashCoroutine;
 
@@ -204,6 +206,7 @@ public class AkariSpiritStep : MonoBehaviour
 
     private IEnumerator HorizontalSpiritStepRoutine(Vector2 direction)
     {
+        ballLaunched = ballArrived = dashClipFinished = ballHitWall = false;
         rb.gravityScale = 0f;
         rb.linearVelocity = Vector2.zero;
 
@@ -222,7 +225,7 @@ public class AkariSpiritStep : MonoBehaviour
         // Akari reappears where the ball ended.
         if (ballLaunched && activeBall != null)
         {
-            Vector2 offset = new Vector2(reformOffset.x * Mathf.Sign(stepDirection.x), reformOffset.y);
+            Vector2 offset = ballHitWall ? Vector2.zero : new Vector2(reformOffset.x * Mathf.Sign(stepDirection.x), reformOffset.y);
             Vector2 reformPosition = ballTarget + offset;
 
             transform.position = new Vector3(reformPosition.x, reformPosition.y, transform.position.z);
@@ -259,6 +262,7 @@ public class AkariSpiritStep : MonoBehaviour
             return;
 
         ballLaunched = true;
+        ballHitWall = false;
 
         float travel = ballDistance;
         var filter = new ContactFilter2D { useLayerMask = true, layerMask = obstacleMask, useTriggers = false };
@@ -271,12 +275,17 @@ public class AkariSpiritStep : MonoBehaviour
             if (Mathf.Abs(hits[i].normal.x) < 0.5f)
                 continue;
 
+            ballHitWall = true;
             travel = Mathf.Min(travel, Mathf.Max(0f, hits[i].distance - 0.02f));
         }
 
         ballTarget = rb.position + stepDirection * travel;
 
-        activeBall = Instantiate(ballPrefab, transform.position, Quaternion.identity);
+        // Spawn ahead of Akari, but never past the wall stop.
+        float spawnForward = Mathf.Min(ballSpawnForwardOffset, travel);
+        Vector3 spawnPosition = transform.position + (Vector3)(stepDirection * spawnForward);
+
+        activeBall = Instantiate(ballPrefab, spawnPosition, Quaternion.identity);
         activeBall.Launch(ballTarget, ballSpeed, stepDirection.x, () => ballArrived = true);
     }
 

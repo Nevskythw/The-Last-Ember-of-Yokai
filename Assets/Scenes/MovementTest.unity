@@ -5826,7 +5826,8 @@ MonoBehaviour:
   ballDistance: 14
   ballSpeed: 18
   maxHorizontalStepTime: 4
-  reformOffset: {x: 0, y: 0}
+  reformOffset: {x: 5, y: 0}
+  ballSpawnForwardOffset: 4
 --- !u!114 &1778593359
 MonoBehaviour:
   m_ObjectHideFlags: 0
