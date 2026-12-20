@@ -10,9 +10,6 @@ public class AkariMovementStateResolver
         if (verticalWallJumpLocked)
             return AkariMovementState.VerticalWallJump;
 
-        if (wallJumpOrientationLocked)
-            return AkariMovementState.WallJump;
-
         if (isGrounded)
         {
             bool hasHorizontalInput = Mathf.Abs(horizontalInput) > 0.01f;
@@ -21,10 +18,13 @@ public class AkariMovementStateResolver
             return !combatLocked && (hasHorizontalInput || hasHorizontalMomentum) ? AkariMovementState.Run : AkariMovementState.Idle;
         }
 
-        if (isTouchingWall && velocity.y <= 0f)
+        if (isTouchingWall && !isGrounded)
         {
             return isWallClinging ? AkariMovementState.WallCling : AkariMovementState.WallSlide;
         }
+
+        if (wallJumpOrientationLocked)
+            return AkariMovementState.WallJump;
 
         return velocity.y > 0f ? AkariMovementState.Jump : AkariMovementState.Fall;
     }

@@ -8,7 +8,7 @@ public class AkariWallSlideState : AkariMovementStateBase
     {
         base.ApplyVerticalMovement(ref velocity);
 
-        bool canInteractWithWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f;
+        bool canInteractWithWall = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall;
 
         if (!canInteractWithWall)
             return;
@@ -18,7 +18,7 @@ public class AkariWallSlideState : AkariMovementStateBase
 
     public bool TryApplyVerticalMovement(ref Vector2 velocity)
     {
-        bool canSlide = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall && velocity.y <= 0f;
+        bool canSlide = !akari.GroundCheck.IsGrounded && akari.WallCheck.IsTouchingWall;
 
         if (!canSlide)
             return false;
