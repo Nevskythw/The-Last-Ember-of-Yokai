@@ -19,6 +19,15 @@ public class AkariJumpController : MonoBehaviour
 
     private bool jumpReleased;
 
+    private bool wallJumpOrientationLocked;
+    private bool wallJumpAnimatorEntered;
+    private int wallJumpAnimatorEntryDeadlineFrame;
+    private float wallJumpLockedScaleX;
+
+    private const int WallJumpAnimatorEntryGraceFrames = 2;
+
+    public bool IsWallJumpOrientationLocked => wallJumpOrientationLocked;
+    public float WallJumpLockedScaleX => wallJumpLockedScaleX;
     public bool HasBufferedJump => jumpBufferCounter > 0f;
     public bool CanUseCoyoteTime => coyoteCounter > 0f;
 
@@ -115,5 +124,58 @@ public class AkariJumpController : MonoBehaviour
 
         ClearJumpBuffer();
         ClearCoyoteTime();
+    }
+
+    public void StartWallJumpOrientationLock(int wallDirection, float initialVisualScaleX)
+    {
+        wallJumpAnimatorEntered = false;
+        wallJumpAnimatorEntryDeadlineFrame = Time.frameCount + WallJumpAnimatorEntryGraceFrames;
+
+        wallJumpLockedScaleX = initialVisualScaleX * wallDirection;
+        wallJumpOrientationLocked = true;
+    }
+
+    public void UpdateWallJumpOrientationLock(Animator animator)
+    {
+        if (!wallJumpOrientationLocked)
+            return;
+
+        if (animator == null || !animator.isActiveAndEnabled || animator.runtimeAnimatorController == null)
+        {
+            ReleaseWallJumpOrientationLock();
+            return;
+        }
+
+        AnimatorStateInfo currentStateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+        bool currentStateIsWallJump = currentStateInfo.IsName("Base Layer.WallJump");
+        bool isTransitioning = animator.IsInTransition(0);
+        bool nextStateIsWallJump = isTransitioning &&
+            animator.GetNextAnimatorStateInfo(0).IsName("Base Layer.WallJump");
+
+        if (currentStateIsWallJump || nextStateIsWallJump)
+        {
+            wallJumpAnimatorEntered = true;
+            return;
+        }
+
+        if (wallJumpAnimatorEntered && !isTransitioning)
+        {
+            ReleaseWallJumpOrientationLock();
+            return;
+        }
+
+        if (!wallJumpAnimatorEntered &&
+            !isTransitioning &&
+            Time.frameCount > wallJumpAnimatorEntryDeadlineFrame)
+        {
+            ReleaseWallJumpOrientationLock();
+        }
+    }
+
+    public void ReleaseWallJumpOrientationLock()
+    {
+        wallJumpOrientationLocked = false;
+        wallJumpAnimatorEntered = false;
     }
 }
