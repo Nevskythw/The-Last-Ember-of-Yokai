@@ -27,6 +27,7 @@ public class AkariJumpController : MonoBehaviour
     private bool wallJumpAnimatorEntered;
     private int wallJumpAnimatorEntryDeadlineFrame;
     private float wallJumpLockedScaleX;
+    private bool wallJumpCutLocked;
 
     private bool verticalWallJumpLocked;
     private int verticalWallJumpDirection;
@@ -73,6 +74,8 @@ public class AkariJumpController : MonoBehaviour
         verticalWallJumpDirection = 0;
 
         wallJumpReentryBufferCounter = 0f;
+
+        wallJumpCutLocked = false;
     }
 
     private void UpdateWallJumpReentryBuffer(float deltaTime)
@@ -137,8 +140,6 @@ public class AkariJumpController : MonoBehaviour
 
         velocity.y = jumpForce;
 
-        wallJumpReentryBufferCounter = wallJumpReentryBufferTime;
-
         ClearJumpBuffer();
         ClearCoyoteTime();
 
@@ -147,6 +148,16 @@ public class AkariJumpController : MonoBehaviour
 
     public void ApplyJumpCut(ref Vector2 velocity)
     {
+        if (wallJumpCutLocked)
+        {
+            jumpReleased = false;
+
+            if (velocity.y <= 0f)
+                wallJumpCutLocked = false;
+
+            return;
+        }
+
         if (!ConsumeJumpReleased())
             return;
 
@@ -158,6 +169,10 @@ public class AkariJumpController : MonoBehaviour
 
     public void PerformWallJump(ref Vector2 velocity, int wallDirection, bool verticalWallJump, float initialVisualScaleX)
     {
+        wallJumpReentryBufferCounter = wallJumpReentryBufferTime;
+        wallJumpCutLocked = true;
+        jumpReleased = false;
+
         if (verticalWallJump)
         {
             velocity.x = 0f;

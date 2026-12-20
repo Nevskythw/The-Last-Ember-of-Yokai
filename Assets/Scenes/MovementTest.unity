@@ -5038,6 +5038,7 @@ Transform:
   m_Children:
   - {fileID: 449899916}
   - {fileID: 840077094}
+  - {fileID: 2124669147}
   m_Father: {fileID: 1778593364}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1252934390
@@ -5841,7 +5842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariWallCheck
   capsuleCollider: {fileID: 1778593362}
-  checkSize: {x: 0.15, y: 1.2}
+  checkSize: {x: 0.25, y: 1.2}
   checkOverlap: 0.02
   verticalOffset: 0
   wallLayer:
@@ -5963,7 +5964,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1252934389}
-  - {fileID: 2124669147}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1778593365
@@ -6075,7 +6075,7 @@ MonoBehaviour:
   wallJumpReentryBufferTime: 0.25
   jumpForce: 23
   jumpCutMultiplier: 0.5
-  wallJumpForce: {x: 16, y: 16}
+  wallJumpForce: {x: 14, y: 12}
   upwardWallJumpForce: 12
 --- !u!114 &1778593370
 MonoBehaviour:
@@ -6965,12 +6965,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2124669145}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.125, y: -2.0625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1778593364}
+  m_Father: {fileID: 1252934389}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
