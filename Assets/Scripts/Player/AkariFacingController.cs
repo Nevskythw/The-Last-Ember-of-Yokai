@@ -81,18 +81,21 @@ public class AkariFacingController : MonoBehaviour
             initialCapsuleColliderOffset = capsuleCollider.offset;
     }
 
-    public void UpdateColliderOffset()
+    public bool UpdateColliderOffset()
     {
         if (capsuleCollider == null)
-            return;
+            return false;
 
-        float visualDirection = Mathf.Sign(
-            akari.Visuals.localScale.x / initialVisualScale.x
-        );
+        float visualDirection = Mathf.Sign(akari.Visuals.localScale.x / initialVisualScale.x);
 
         Vector2 offset = initialCapsuleColliderOffset;
         offset.x *= visualDirection;
 
-        capsuleCollider.offset = offset;
+        bool offsetChanged = !Mathf.Approximately(capsuleCollider.offset.x, offset.x) || !Mathf.Approximately(capsuleCollider.offset.y, offset.y);
+
+        if (offsetChanged)
+            capsuleCollider.offset = offset;
+
+        return offsetChanged;
     }
 }

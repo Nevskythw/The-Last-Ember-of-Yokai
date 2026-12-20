@@ -6072,7 +6072,7 @@ MonoBehaviour:
   coyoteTime: 0.12
   jumpBufferTime: 0.12
   wallJumpMovementLockTime: 0.15
-  wallJumpReentryBufferTime: 0.25
+  wallJumpReentryBufferTime: 0.4
   jumpForce: 23
   jumpCutMultiplier: 0.5
   wallJumpForce: {x: 14, y: 12}

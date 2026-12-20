@@ -148,7 +148,9 @@ public class AkariMovement : MonoBehaviour
     private void UpdateFacing()
     {
         facingController.UpdateFacingDirection();
-        facingController.UpdateColliderOffset();
+
+        if (facingController.UpdateColliderOffset())
+            groundCheck.SkipNextGroundCheck();
 
         float direction = facingController.VisualDirection;
 

@@ -8,8 +8,22 @@ public class AkariGroundCheck : MonoBehaviour
 
     public bool IsGrounded { get; private set; }
 
+    private bool skipNextGroundCheck;
+
+    public void SkipNextGroundCheck()
+    {
+        skipNextGroundCheck = true;
+    }
+
     public void CheckGrounded()
     {
+        if (skipNextGroundCheck)
+        {
+            IsGrounded = false;
+            skipNextGroundCheck = false;
+            return;
+        }
+
         IsGrounded = Physics2D.OverlapBox(transform.position, checkSize, 0f, groundLayer);
     }
 
