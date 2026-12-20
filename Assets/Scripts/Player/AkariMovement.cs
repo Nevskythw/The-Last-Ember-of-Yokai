@@ -36,13 +36,7 @@ public class AkariMovement : MonoBehaviour
 
     private bool combatLocked;
     private bool movementFrozen;
-    private float gravityBeforeFreeze;
-
     private int verticalWallJumpDirection;
-
-    private float visualPositionVelocity;
-    private float currentWallOffset;
-    private float targetWallOffset;
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
@@ -364,21 +358,6 @@ public class AkariMovement : MonoBehaviour
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
         }
-    }
-
-    private void HandleWallSlide(ref Vector2 velocity)
-    {
-        bool canInteractWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
-
-        if (!canInteractWithWall)
-        {
-            rb.gravityScale = defaultGravityScale;
-            return;
-        }
-
-        rb.gravityScale = defaultGravityScale;
-
-        velocity.y = Mathf.Max(velocity.y, -wallSlideSpeed);
     }
 
     private void HandleWallCling(ref Vector2 velocity)
