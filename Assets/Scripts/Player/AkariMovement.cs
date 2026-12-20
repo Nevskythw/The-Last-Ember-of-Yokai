@@ -37,7 +37,6 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private CapsuleCollider2D capsuleCollider;
 
     private Vector3 initialVisualScale;
-    private Vector2 initialCapsuleColliderOffset;
 
     private float defaultGravityScale;
 
@@ -64,8 +63,10 @@ public class AkariMovement : MonoBehaviour
         if (capsuleCollider == null)
             capsuleCollider = GetComponent<CapsuleCollider2D>();
 
-        if (capsuleCollider != null)
-            initialCapsuleColliderOffset = capsuleCollider.offset;
+        if (facingController == null)
+            facingController = GetComponent<AkariFacingController>();
+
+        facingController.InitializeCollider(capsuleCollider);
 
         if (animator == null && visuals != null)
             animator = visuals.GetComponent<Animator>();
@@ -98,7 +99,7 @@ public class AkariMovement : MonoBehaviour
 
         jumpController.UpdateWallJumpOrientationLock(animator);
         facingController.UpdateFacingDirection();
-        UpdateCapsuleColliderOffset();
+        facingController.UpdateColliderOffset();
         UpdateAnimationParameters();
     }
 
@@ -219,18 +220,5 @@ public class AkariMovement : MonoBehaviour
     private void UpdateMovementState(Vector2 velocity)
     {
         currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, jumpController.IsVerticalWallJumpLocked, jumpController.IsWallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, akariController.WallClingState.IsClinging, combatLocked, inputReader.MoveInput.x, velocity);
-    }
-
-    private void UpdateCapsuleColliderOffset()
-    {
-        if (capsuleCollider == null || visuals == null)
-            return;
-
-        float visualDirection = Mathf.Sign(visuals.localScale.x / initialVisualScale.x);
-
-        Vector2 offset = initialCapsuleColliderOffset;
-        offset.x *= visualDirection;
-
-        capsuleCollider.offset = offset;
     }
 }

@@ -5,6 +5,8 @@ public class AkariFacingController : MonoBehaviour
     private AkariController akari;
     private int facingDirection = 1;
     private Vector3 initialVisualScale;
+    private CapsuleCollider2D capsuleCollider;
+    private Vector2 initialCapsuleColliderOffset;
 
     public int FacingDirection => facingDirection;
     public float InitialVisualScaleX => initialVisualScale.x;
@@ -97,5 +99,28 @@ public class AkariFacingController : MonoBehaviour
             initialVisualScale.y,
             initialVisualScale.z
         );
+    }
+
+    public void InitializeCollider(CapsuleCollider2D collider)
+    {
+        capsuleCollider = collider;
+
+        if (capsuleCollider != null)
+            initialCapsuleColliderOffset = capsuleCollider.offset;
+    }
+
+    public void UpdateColliderOffset()
+    {
+        if (capsuleCollider == null)
+            return;
+
+        float visualDirection = Mathf.Sign(
+            akari.Visuals.localScale.x / initialVisualScale.x
+        );
+
+        Vector2 offset = initialCapsuleColliderOffset;
+        offset.x *= visualDirection;
+
+        capsuleCollider.offset = offset;
     }
 }
