@@ -52,6 +52,10 @@ public abstract class AkariState
             case AkariMovementState.VerticalWallJump:
                 stateMachine.ChangeState(akari.VerticalWallJumpState);
                 break;
+
+            case AkariMovementState.SpiritStep:
+                stateMachine.ChangeState(akari.SpiritStepState);
+                break;
         }
     }
 }

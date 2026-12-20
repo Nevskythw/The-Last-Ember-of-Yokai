@@ -34,6 +34,7 @@ public class AkariController : MonoBehaviour
     public AkariWallClingState WallClingState { get; private set; }
     public AkariWallJumpState WallJumpState { get; private set; }
     public AkariVerticalWallJumpState VerticalWallJumpState { get; private set; }
+    public AkariSpiritStepState SpiritStepState { get; private set; }
 
     private void Awake()
     {
@@ -68,6 +69,7 @@ public class AkariController : MonoBehaviour
         WallClingState = new AkariWallClingState(this, StateMachine);
         WallJumpState = new AkariWallJumpState(this, StateMachine);
         VerticalWallJumpState = new AkariVerticalWallJumpState(this, StateMachine);
+        SpiritStepState = new AkariSpiritStepState(this, StateMachine);
 
         StateMachine.Initialize(IdleState);
     }
