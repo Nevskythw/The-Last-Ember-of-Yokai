@@ -67,6 +67,7 @@ public class AkariMovement : MonoBehaviour
     public float DefaultGravityScale => defaultGravityScale;
     public float FallGravityMultiplier => fallGravityMultiplier;
     public float MaxFallSpeed => maxFallSpeed;
+    public bool IsWallJumpOrientationLocked => wallJumpOrientationLocked;
 
     private void Awake()
     {
@@ -313,11 +314,9 @@ public class AkariMovement : MonoBehaviour
 
     private void HandleWallCling(ref Vector2 velocity)
     {
-        bool pressingIntoWall = inputReader.MoveInput.x * wallCheck.WallDirection > 0.1f;
-
         bool canDescendAlongWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && velocity.y <= 0f;
 
-        bool canCling = canDescendAlongWall && pressingIntoWall;
+        bool canCling = canDescendAlongWall && inputReader.WallClingHeld;
 
         // Retain this flag during the first integration step.
         isWallClinging = canCling;

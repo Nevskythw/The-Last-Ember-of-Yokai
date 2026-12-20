@@ -5831,15 +5831,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AkariMovement
   moveSpeed: 10
-  jumpForce: 23
-  jumpCutMultiplier: 0.5
-  coyoteTime: 0.12
-  jumpBufferTime: 0.12
   fallGravityMultiplier: 1.67
   maxFallSpeed: 25
   wallSlideSpeed: 4
-  wallJumpForce: {x: 16, y: 16}
-  upwardWallJumpForce: 18
   wallJumpLockTime: 0.15
   rb: {fileID: 1778593363}
   inputReader: {fileID: 1778593361}
@@ -6048,6 +6042,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AkariJumpController
   coyoteTime: 0.12
   jumpBufferTime: 0.12
+  jumpForce: 23
+  jumpCutMultiplier: 0.5
+  wallJumpForce: {x: 16, y: 16}
+  upwardWallJumpForce: 12
 --- !u!1 &1809805847
 GameObject:
   m_ObjectHideFlags: 0

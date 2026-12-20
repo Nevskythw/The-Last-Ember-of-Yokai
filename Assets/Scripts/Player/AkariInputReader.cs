@@ -20,6 +20,7 @@ public class AkariInputReader : MonoBehaviour
     private InputAction heavyAttackAction;
     private InputAction wispFlameAction;
     private InputAction soulRendAction;
+    private InputAction wallClingAction;
 
     private AkariSpiritStep spiritStep;
 
@@ -34,15 +35,13 @@ public class AkariInputReader : MonoBehaviour
     private bool suppressLightAttackUntilRelease;
 
     private bool IsGamePaused => Time.timeScale == 0f;
+    public bool WallClingHeld => !IsGamePaused && wallClingAction != null && wallClingAction.IsPressed();
 
     private void Awake()
     {
         if (inputActionsAsset == null)
         {
-            Debug.LogError(
-                "AkariInputReader requires an InputActionAsset reference.",
-                this
-            );
+            Debug.LogError("AkariInputReader requires an InputActionAsset reference.", this);
 
             enabled = false;
             return;
@@ -52,31 +51,17 @@ public class AkariInputReader : MonoBehaviour
 
         if (!KeybindSettings.LoadAndApplyOverrides(inputActionsAsset))
         {
-            Debug.LogWarning(
-                "Player overrides could not be fully loaded; check the KeybindSettings logs.",
-                this
-            );
+            Debug.LogWarning("Player overrides could not be fully loaded; check the KeybindSettings logs.", this);
         }
 
         moveAction = playerMap.FindAction("Move", throwIfNotFound: true);
         jumpAction = playerMap.FindAction("Jump", throwIfNotFound: true);
         dashAction = playerMap.FindAction("Dash", throwIfNotFound: true);
-        lightAttackAction = playerMap.FindAction(
-            "LightAttack",
-            throwIfNotFound: true
-        );
-        heavyAttackAction = playerMap.FindAction(
-            "HeavyAttack",
-            throwIfNotFound: true
-        );
-        wispFlameAction = playerMap.FindAction(
-            "WispFlame",
-            throwIfNotFound: true
-        );
-        soulRendAction = playerMap.FindAction(
-            "SoulRend",
-            throwIfNotFound: true
-        );
+        lightAttackAction = playerMap.FindAction("LightAttack", throwIfNotFound: true);
+        heavyAttackAction = playerMap.FindAction("HeavyAttack", throwIfNotFound: true);
+        wispFlameAction = playerMap.FindAction("WispFlame", throwIfNotFound: true);
+        soulRendAction = playerMap.FindAction("SoulRend", throwIfNotFound: true);
+        wallClingAction = playerMap.FindAction("WallCling", throwIfNotFound: true);
 
         spiritStep = GetComponent<AkariSpiritStep>();
 

@@ -19,6 +19,15 @@ public abstract class AkariMovementStateBase : AkariState
         if (movement.IsHorizontalMovementLocked)
             return;
 
-        velocity.x = movement.HorizontalInput * movement.MoveSpeed;
+        float horizontalInput = movement.HorizontalInput;
+
+        // Prevent reversing direction while the wall-jump animation locks facing.
+        if (movement.IsWallJumpOrientationLocked &&
+            horizontalInput * movement.FacingDirection < -0.01f)
+        {
+            return;
+        }
+
+        velocity.x = horizontalInput * movement.MoveSpeed;
     }
 }
