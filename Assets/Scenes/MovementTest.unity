@@ -5772,6 +5772,7 @@ GameObject:
   - component: {fileID: 1778593366}
   - component: {fileID: 1778593367}
   - component: {fileID: 1778593368}
+  - component: {fileID: 1778593369}
   m_Layer: 6
   m_Name: Akari
   m_TagString: Untagged
@@ -5847,6 +5848,7 @@ MonoBehaviour:
   visuals: {fileID: 1252934389}
   spiritStep: {fileID: 0}
   animator: {fileID: 0}
+  jumpController: {fileID: 0}
   capsuleCollider: {fileID: 0}
 --- !u!114 &1778593361
 MonoBehaviour:
@@ -6032,6 +6034,20 @@ MonoBehaviour:
   combatController: {fileID: 0}
   visuals: {fileID: 1252934389}
   animator: {fileID: 1252934391}
+--- !u!114 &1778593369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1778593357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfce8a0b0eb7fc24d932bbd5c73ee832, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AkariJumpController
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
 --- !u!1 &1809805847
 GameObject:
   m_ObjectHideFlags: 0

@@ -267,13 +267,6 @@ public class AkariMovement : MonoBehaviour
         if (!jumpController.HasBufferedJump)
             return;
 
-        // Prevent another jump immediately after a wall jump.
-        if (jumpController.CanUseCoyoteTime)
-        {
-            jumpController.ClearJumpBuffer();
-            return;
-        }
-
         Vector2 velocity = rb.linearVelocity;
 
         // Wall jump takes priority over coyote time.
