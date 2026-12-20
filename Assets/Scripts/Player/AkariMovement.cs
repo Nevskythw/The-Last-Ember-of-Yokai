@@ -59,6 +59,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private Animator animator;
 
     private AkariController akariController;
+    private AkariMovementStateResolver stateResolver;
 
     private float coyoteCounter;
     private float jumpBufferCounter;
@@ -83,6 +84,8 @@ public class AkariMovement : MonoBehaviour
 
     private void Awake()
     {
+        stateResolver = new AkariMovementStateResolver();
+
         if (rb == null)
             rb = GetComponent<Rigidbody2D>();
 
@@ -493,42 +496,7 @@ public class AkariMovement : MonoBehaviour
 
     private void UpdateMovementState(Vector2 velocity)
     {
-        if (spiritStep != null && spiritStep.IsDashing)
-        {
-            ChangeState(AkariMovementState.SpiritStep);
-            return;
-        }
-
-        if (verticalWallJumpLocked)
-        {
-            ChangeState(AkariMovementState.VerticalWallJump);
-            return;
-        }
-
-        if (wallJumpOrientationLocked)
-        {
-            ChangeState(AkariMovementState.WallJump);
-            return;
-        }
-
-        if (groundCheck.IsGrounded)
-        {
-            bool hasHorizontalInput = Mathf.Abs(inputReader.MoveInput.x) > 0.01f;
-
-            bool hasHorizontalMomentum = Mathf.Abs(velocity.x) > 0.1f;
-
-            ChangeState(!combatLocked && (hasHorizontalInput || hasHorizontalMomentum) ? AkariMovementState.Run : AkariMovementState.Idle);
-
-            return;
-        }
-
-        if (wallCheck.IsTouchingWall && velocity.y <= 0f)
-        {
-            ChangeState(isWallClinging ? AkariMovementState.WallCling : AkariMovementState.WallSlide);
-            return;
-        }
-
-        ChangeState(velocity.y > 0f ? AkariMovementState.Jump : AkariMovementState.Fall);
+        currentState = stateResolver.Resolve(spiritStep != null && spiritStep.IsDashing, verticalWallJumpLocked, wallJumpOrientationLocked, groundCheck.IsGrounded, wallCheck.IsTouchingWall, isWallClinging, combatLocked, inputReader.MoveInput.x, velocity);
     }
 
     private void ChangeState(AkariMovementState newState)
