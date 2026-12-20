@@ -96,6 +96,17 @@ public abstract class AkariState
 
     public virtual void ApplyHorizontalMovement(ref Vector2 velocity)
     {
-        akari.Movement.ApplyDefaultHorizontalMovement(ref velocity);
+        AkariMovement movement = akari.Movement;
+
+        if (movement.IsCombatLocked)
+        {
+            velocity.x = 0f;
+            return;
+        }
+
+        if (movement.IsHorizontalMovementLocked)
+            return;
+
+        velocity.x = movement.HorizontalInput * movement.MoveSpeed;
     }
 }

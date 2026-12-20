@@ -7,9 +7,7 @@ public class AkariMovement : MonoBehaviour
     public AkariMovementState CurrentState => currentState;
 
     [Header("Horizontal Movement")]
-    [SerializeField] private float moveSpeed = 7.5f;
-    [SerializeField] private float acceleration = 60f;
-    [SerializeField] private float deceleration = 80f;
+    [SerializeField] private float moveSpeed = 10f;
 
     [Header("Jump")]
     [SerializeField] private float jumpForce = 23f;
@@ -76,6 +74,12 @@ public class AkariMovement : MonoBehaviour
 
     public int FacingDirection => facingDirection;
     public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
+
+    public bool IsCombatLocked => combatLocked;
+    public bool IsHorizontalMovementLocked => wallJumpLockCounter > 0f || verticalWallJumpLocked;
+
+    public float MoveSpeed => moveSpeed;
+    public float HorizontalInput => inputReader != null ? inputReader.MoveInput.x : 0f;
 
     private void Awake()
     {
@@ -152,10 +156,6 @@ public class AkariMovement : MonoBehaviour
         if (akariController != null && akariController.StateMachine != null && akariController.StateMachine.CurrentState != null)
         {
             akariController.StateMachine.CurrentState.ApplyHorizontalMovement(ref velocity);
-        }
-        else
-        {
-            ApplyDefaultHorizontalMovement(ref velocity);
         }
 
         HandleWallCling(ref velocity);
@@ -350,39 +350,6 @@ public class AkariMovement : MonoBehaviour
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
         }
-    }
-
-    public void ApplyDefaultHorizontalMovement(ref Vector2 velocity)
-    {
-        if (combatLocked)
-        {
-            velocity.x = 0f;
-            return;
-        }
-
-        if (wallJumpLockCounter > 0f || verticalWallJumpLocked)
-            return;
-
-        float horizontalInput = inputReader.MoveInput.x;
-        float targetSpeed;
-
-        if (groundCheck.IsGrounded)
-        {
-            bool hasHorizontalInput = Mathf.Abs(horizontalInput) > 0.01f;
-            bool hasHorizontalMomentum = Mathf.Abs(velocity.x) > 0.1f;
-            bool shouldRun = hasHorizontalInput || hasHorizontalMomentum;
-
-            targetSpeed = shouldRun ? horizontalInput * moveSpeed : 0f;
-        }
-        else
-        {
-            // Preserve the existing input-based air control.
-            targetSpeed = horizontalInput * moveSpeed;
-        }
-
-        float speedChange = Mathf.Abs(targetSpeed) > 0.01f ? acceleration : deceleration;
-
-        velocity.x = Mathf.MoveTowards(velocity.x, targetSpeed, speedChange * Time.fixedDeltaTime);
     }
 
     private void HandleWallSlide(ref Vector2 velocity)
