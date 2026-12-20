@@ -10,21 +10,13 @@ public class AkariGroundCheck : MonoBehaviour
 
     public void CheckGrounded()
     {
-        IsGrounded = Physics2D.OverlapBox(
-            transform.position,
-            checkSize,
-            0f,
-            groundLayer
-        );
+        IsGrounded = Physics2D.OverlapBox(transform.position, checkSize, 0f, groundLayer);
     }
 
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.green;
 
-        Gizmos.DrawWireCube(
-            transform.position,
-            checkSize
-        );
+        Gizmos.DrawWireCube(transform.position, checkSize);
     }
 }

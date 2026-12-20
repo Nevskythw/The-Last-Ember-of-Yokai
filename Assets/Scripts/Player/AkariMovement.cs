@@ -50,6 +50,8 @@ public class AkariMovement : MonoBehaviour
 
     private float defaultGravityScale;
 
+    private Vector3 initialGroundCheckLocalPosition;
+
 
     // ==================================================
     // PUBLIC PROPERTIES
@@ -119,6 +121,8 @@ public class AkariMovement : MonoBehaviour
 
         if (animationController == null)
             animationController = GetComponent<AkariAnimationController>();
+
+        initialGroundCheckLocalPosition = groundCheck.transform.localPosition;
     }
 
 
@@ -145,6 +149,10 @@ public class AkariMovement : MonoBehaviour
     {
         facingController.UpdateFacingDirection();
         facingController.UpdateColliderOffset();
+
+        float direction = facingController.VisualDirection;
+
+        groundCheck.transform.localPosition = new Vector3(Mathf.Abs(initialGroundCheckLocalPosition.x) * direction, initialGroundCheckLocalPosition.y, initialGroundCheckLocalPosition.z);
     }
 
     private void UpdateAnimation()
