@@ -260,8 +260,8 @@ public class AkariMovement : MonoBehaviour
             return;
         }
 
-        // Normal jump is handled by AkariJumpController.
-        if (jumpController.TryPerformNormalJump(ref velocity, groundCheck.IsGrounded))
+        // Normal jump is handled by AkariJumpState.
+        if (akariController.JumpState.TryStartJump(ref velocity, groundCheck.IsGrounded))
         {
             rb.linearVelocity = velocity;
         }

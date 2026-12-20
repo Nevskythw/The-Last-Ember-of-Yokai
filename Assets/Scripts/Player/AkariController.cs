@@ -11,6 +11,7 @@ public class AkariController : MonoBehaviour
     [SerializeField] private AkariWallCheck wallCheck;
     [SerializeField] private AkariSpiritStep spiritStep;
     [SerializeField] private AkariCombatController combatController;
+    [SerializeField] private AkariJumpController jumpController;
 
     [Header("Visual Components")]
     [SerializeField] private Transform visuals;
@@ -25,6 +26,7 @@ public class AkariController : MonoBehaviour
     public Transform Visuals => visuals;
     public Animator Animator => animator;
     public AkariCombatController CombatController => combatController;
+    public AkariJumpController JumpController => jumpController;
 
     private AkariStateResolver stateResolver;
 
@@ -71,6 +73,9 @@ public class AkariController : MonoBehaviour
 
         if (combatController == null)
             combatController = GetComponent<AkariCombatController>();
+
+        if (jumpController == null)
+            jumpController = GetComponent<AkariJumpController>();
 
         StateMachine = new AkariStateMachine();
         stateResolver = new AkariStateResolver();
