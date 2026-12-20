@@ -11,7 +11,7 @@ public class AkariWallJumpState : AkariMovementStateBase
     {
         akari.JumpController.PerformWallJump(ref velocity, wallDirection, false, initialVisualScaleX);
 
-        akari.Movement.SetWallJumpFacing(wallDirection);
+        akari.FacingController.SetWallJumpFacing(wallDirection);
 
         if (akari.Animator != null)
             akari.Animator.SetTrigger("WallJump");

@@ -28,6 +28,7 @@ public class AkariMovement : MonoBehaviour
     [SerializeField] private AkariSpiritStep spiritStep;
     [SerializeField] private Animator animator;
     [SerializeField] private AkariJumpController jumpController;
+    [SerializeField] private AkariFacingController facingController;
 
     private AkariController akariController;
     private AkariMovementStateResolver stateResolver;
@@ -42,7 +43,7 @@ public class AkariMovement : MonoBehaviour
 
     private float defaultGravityScale;
 
-    public int FacingDirection => facingDirection;
+    public int FacingDirection => facingController.FacingDirection;
     public bool IsGrounded => groundCheck != null && groundCheck.IsGrounded;
     public bool IsCombatLocked => combatLocked;
     public bool IsHorizontalMovementLocked => jumpController.IsWallJumpMovementLocked || jumpController.IsVerticalWallJumpLocked;
@@ -87,6 +88,9 @@ public class AkariMovement : MonoBehaviour
 
         if (jumpController == null)
             jumpController = GetComponent<AkariJumpController>();
+
+        if (facingController == null)
+            facingController = GetComponent<AkariFacingController>();
     }
 
     private void Update()
@@ -95,7 +99,7 @@ public class AkariMovement : MonoBehaviour
             return;
 
         jumpController.UpdateWallJumpOrientationLock(animator);
-        HandleFacingDirection();
+        facingController.UpdateFacingDirection();
         UpdateCapsuleColliderOffset();
         UpdateAnimationParameters();
     }
@@ -104,7 +108,7 @@ public class AkariMovement : MonoBehaviour
     {
         groundCheck.CheckGrounded();
 
-        int visualDirection = visuals.localScale.x / initialVisualScale.x >= 0f ? 1 : -1;
+        int visualDirection = facingController.VisualDirection;
         wallCheck.CheckWall(visualDirection);
 
         if (movementFrozen)
@@ -176,49 +180,6 @@ public class AkariMovement : MonoBehaviour
             rb.linearVelocity.y <= 0f;
 
         animator.SetBool("IsWallSliding", isWallSliding);
-    }
-
-    private void HandleFacingDirection()
-    {
-        bool interactingWithWall = !groundCheck.IsGrounded && wallCheck.IsTouchingWall && rb.linearVelocity.y <= 0f;
-
-        if (jumpController.IsWallJumpOrientationLocked)
-        {
-            visuals.localScale = new Vector3(jumpController.WallJumpLockedScaleX, initialVisualScale.y, initialVisualScale.z);
-
-            return;
-        }
-
-        if (jumpController.IsVerticalWallJumpLocked)
-        {
-            facingDirection = -jumpController.VerticalWallJumpDirection;
-
-            visuals.localScale = new Vector3(initialVisualScale.x * jumpController.VerticalWallJumpDirection, initialVisualScale.y, initialVisualScale.z);
-
-            return;
-        }
-
-        if (combatLocked)
-            return;
-
-        if (interactingWithWall)
-        {
-            facingDirection = -wallCheck.WallDirection;
-
-            // Wall animations are authored facing left.
-            visuals.localScale = new Vector3(initialVisualScale.x * wallCheck.WallDirection, initialVisualScale.y, initialVisualScale.z);
-
-            return;
-        }
-
-        float horizontalInput = inputReader.MoveInput.x;
-
-        if (horizontalInput > 0.01f)
-            facingDirection = 1;
-        else if (horizontalInput < -0.01f)
-            facingDirection = -1;
-
-        visuals.localScale = new Vector3(initialVisualScale.x * facingDirection, initialVisualScale.y, initialVisualScale.z);
     }
 
     private void HandleJump()

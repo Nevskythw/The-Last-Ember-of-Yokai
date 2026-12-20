@@ -23,7 +23,7 @@ public class AkariJumpState : AkariMovementStateBase
             }
             else
             {
-                akari.WallJumpState.StartWallJump(ref velocity, akari.WallCheck.WallDirection, akari.Visuals.localScale.x);
+                akari.WallJumpState.StartWallJump(ref velocity, akari.WallCheck.WallDirection, akari.FacingController.InitialVisualScaleX);
             }
 
             return true;
