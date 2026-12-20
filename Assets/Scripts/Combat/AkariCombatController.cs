@@ -76,6 +76,19 @@ public class AkariCombatController : MonoBehaviour
             spiritStep = GetComponent<AkariSpiritStep>();
     }
 
+    private bool CanStartLightAttack()
+    {
+        return movement.CurrentState == AkariMovementState.Idle ||
+               movement.CurrentState == AkariMovementState.Run;
+    }
+
+    private bool CanStartHeavyAttack()
+    {
+        return movement.CurrentState == AkariMovementState.Idle ||
+               movement.CurrentState == AkariMovementState.Run ||
+               movement.CurrentState == AkariMovementState.Fall;
+    }
+
     private void Update()
     {
         if (Time.timeScale == 0f)
@@ -116,12 +129,17 @@ public class AkariCombatController : MonoBehaviour
 
         if (inputReader.ConsumeHeavyAttackPressed())
         {
-            StartCoroutine(PerformHeavyAttack());
+            if (CanStartHeavyAttack())
+                StartCoroutine(PerformHeavyAttack());
+
             return;
         }
 
         if (inputReader.ConsumeLightAttackPressed())
-            StartCoroutine(PerformLightCombo());
+        {
+            if (CanStartLightAttack())
+                StartCoroutine(PerformLightCombo());
+        }
     }
 
     private IEnumerator PerformPassingReaperAttack()
