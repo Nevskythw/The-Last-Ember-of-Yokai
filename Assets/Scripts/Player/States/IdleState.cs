@@ -4,8 +4,11 @@ public class IdleState : PlayerState
 {
     public IdleState(PlayerController player) : base(player) { }
 
-    public override void Enter()
+    public override void Tick()
     {
-        Debug.Log("Enter Idle");
+        player.Motor.MoveHorizontal(0f, player.Config.groundDeceleration);
+
+        if (Mathf.Abs(player.InputReader.Move.x) > player.Config.inputDeadzone)
+            player.StateMachine.ChangeState(player.Run);
     }
 }

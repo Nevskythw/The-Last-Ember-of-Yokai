@@ -1,16 +1,21 @@
 using UnityEngine;
 
-public class RunState : MonoBehaviour
+public class RunState : PlayerState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public RunState(PlayerController player) : base(player) { }
 
-    // Update is called once per frame
-    void Update()
+    public override void Tick()
     {
-        
+        float x = player.InputReader.Move.x;
+
+        if (Mathf.Abs(x) <= player.Config.inputDeadzone)
+        {
+            player.StateMachine.ChangeState(player.Idle);
+            return;
+        }
+
+        int dir = x > 0f ? 1 : -1;
+        player.Motor.FaceDirection(dir);
+        player.Motor.MoveHorizontal(dir * player.Config.runSpeed, player.Config.groundAcceleration);
     }
 }

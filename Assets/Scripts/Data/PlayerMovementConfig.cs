@@ -1,16 +1,13 @@
 using UnityEngine;
 
-public class PlayerMovementConfig : MonoBehaviour
+[CreateAssetMenu(fileName = "PlayerMovementConfig", menuName = "Player/Movement Config")]
+public class PlayerMovementConfig : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [Header("Input")]
+    public float inputDeadzone = .2f;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [Header("Ground Movement")]
+    public float runSpeed = 10f;
+    public float groundAcceleration = 90f;
+    public float groundDeceleration = 110f;
 }

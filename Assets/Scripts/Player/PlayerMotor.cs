@@ -1,16 +1,44 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMotor : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private Transform visual;
+    [SerializeField] private float visualOffsetX = -.3f;
+
+    private Rigidbody2D rb;
+    private float visualY;
+
+    public int Facing { get; private set; } = 1;
+    public Vector2 Velocity => rb.linearVelocity;
+
+    private void Awake()
     {
-        
+        rb = GetComponent<Rigidbody2D>();
+        visualY = visual.localPosition.y;
+        ApplyFacing();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetVelocityX(float x) => rb.linearVelocity = new Vector2(x, rb.linearVelocity.y);
+    public void SetVelocityY(float y) => rb.linearVelocity = new Vector2(rb.linearVelocity.x, y);
+
+    public void MoveHorizontal(float targetSpeed, float acceleration)
     {
-        
+        float x = Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, acceleration * Time.deltaTime);
+        SetVelocityX(x);
+    }
+
+    public void FaceDirection(int dir)
+    {
+        if (dir == 0 || dir == Facing) return;
+
+        Facing = dir;
+        ApplyFacing();
+    }
+
+    private void ApplyFacing()
+    {
+        visual.localScale = new Vector3(Facing, 1f, 1f);
+        visual.localPosition = new Vector3(visualOffsetX * Facing, visualY, 0f);
     }
 }
