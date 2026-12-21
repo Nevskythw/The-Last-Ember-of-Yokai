@@ -433,6 +433,7 @@ public static class KeybindSettings
             "HeavyAttack" => HeavyAttackKey,
             "WispFlame" => WispFlameKey,
             "SoulRend" => SoulRendKey,
+            "WallCling" => WallClingKey,
             _ => null
         };
 
@@ -457,6 +458,7 @@ public static class KeybindSettings
         PlayerPrefs.DeleteKey(HeavyAttackKey);
         PlayerPrefs.DeleteKey(WispFlameKey);
         PlayerPrefs.DeleteKey(SoulRendKey);
+        PlayerPrefs.DeleteKey(WallClingKey);
         PlayerPrefs.Save();
     }
 
