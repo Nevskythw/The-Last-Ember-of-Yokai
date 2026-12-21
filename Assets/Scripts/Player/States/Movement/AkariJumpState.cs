@@ -18,9 +18,7 @@ public class AkariJumpState : AkariMovementStateBase
             if (velocity.y > 0f || akari.JumpController.IsWallJumpReentryBlocked)
                 return false;
 
-            bool verticalWallJump = akari.WallClingState.IsClinging && akari.InputReader.MoveInput.y > 0.1f;
-
-            if (verticalWallJump)
+            if (akari.WallClingState.IsClinging)
             {
                 akari.VerticalWallJumpState.StartVerticalWallJump(ref velocity, akari.WallCheck.WallDirection);
             }
