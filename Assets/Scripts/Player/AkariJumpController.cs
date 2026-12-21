@@ -6,7 +6,8 @@ public class AkariJumpController : MonoBehaviour
     [SerializeField] private float coyoteTime = 0.12f;
     [SerializeField] private float jumpBufferTime = 0.12f;
     [SerializeField] private float wallJumpMovementLockTime = 0.15f;
-    [SerializeField] private float wallJumpReentryBufferTime = 0.25f;
+    [SerializeField] private float wallJumpReentryBufferTime = 0.4f;
+    [SerializeField] private float verticalWallJumpReentryBufferTime = 0.8f;
     private float wallJumpReentryBufferCounter;
     private float wallJumpMovementLockCounter;
 
@@ -169,7 +170,7 @@ public class AkariJumpController : MonoBehaviour
 
     public void PerformWallJump(ref Vector2 velocity, int wallDirection, bool verticalWallJump, float initialVisualScaleX)
     {
-        wallJumpReentryBufferCounter = wallJumpReentryBufferTime;
+        wallJumpReentryBufferCounter = verticalWallJump ? verticalWallJumpReentryBufferTime : wallJumpReentryBufferTime;
         wallJumpCutLocked = true;
         jumpReleased = false;
 
