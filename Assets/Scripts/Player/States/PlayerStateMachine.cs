@@ -1,16 +1,22 @@
-using UnityEngine;
-
-public class PlayerStateMachine : MonoBehaviour
+public class PlayerStateMachine
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public PlayerState Current { get; private set; }
+
+    public void Initialize(PlayerState startState)
     {
-        
+        Current = startState;
+        Current.Enter();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ChangeState(PlayerState next)
     {
-        
+        if (next == Current) return;
+
+        Current.Exit();
+        Current = next;
+        Current.Enter();
     }
+
+    public void Tick() => Current?.Tick();
+    public void FixedTick() => Current?.FixedTick();
 }

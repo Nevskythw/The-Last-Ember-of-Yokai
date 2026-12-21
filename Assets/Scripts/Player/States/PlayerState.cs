@@ -1,16 +1,14 @@
-using UnityEngine;
-
-public class PlayerState : MonoBehaviour
+public abstract class PlayerState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected readonly PlayerController player;
+
+    protected PlayerState(PlayerController player)
     {
-        
+        this.player = player;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public virtual void Enter() { }
+    public virtual void Tick() { }          // every frame: read input, decide transitions
+    public virtual void FixedTick() { }     // every physics step
+    public virtual void Exit() { }
 }

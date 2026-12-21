@@ -1,16 +1,11 @@
 using UnityEngine;
 
-public class IdleState : MonoBehaviour
+public class IdleState : PlayerState
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public IdleState(PlayerController player) : base(player) { }
 
-    // Update is called once per frame
-    void Update()
+    public override void Enter()
     {
-        
+        Debug.Log("Enter Idle");
     }
 }
