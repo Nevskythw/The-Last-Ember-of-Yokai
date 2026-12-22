@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(PlayerInputReader))]
@@ -32,11 +33,13 @@ public class PlayerController : MonoBehaviour
     public SprintStopState SprintStop { get; private set; }
     public HurtState Hurt { get; private set; }
     public DeadState Dead { get; private set; }
+    public SwimState Swim { get; private set; }
 
     public bool SprintMomentum { get; set; }
     public int LastWallDirection { get; set; }
     public bool DoubleJumpUsed { get; set; }
     public bool AirDashUsed { get; set; }
+    public float SwimBlockedUntil { get; set; }
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -44,6 +47,27 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private int hazardDamage = 1;
     private int hazardLayer;
     private Vector3 respawnPosition;
+
+    private readonly HashSet<Collider2D> waters = new HashSet<Collider2D>();
+    private int waterLayer;
+
+    public bool InWater => waters.Count > 0;
+
+    public float WaterTop
+    {
+        get
+        {
+            float top = float.MinValue;
+            foreach (var w in waters)
+            {
+                if (w != null)
+                    top = Mathf.Max(top, w.bounds.max.y);
+            }
+            return top;
+        }
+    }
+
+    public bool Submerged => InWater && transform.position.y + Config.swimBodyOffset < WaterTop;
 
     [SerializeField] private PlayerMovementConfig config;
     public PlayerMovementConfig Config => config;
@@ -72,6 +96,9 @@ public class PlayerController : MonoBehaviour
         SprintStop = new SprintStopState(this);
         Hurt = new HurtState(this);
         Dead = new DeadState(this);
+        Swim = new SwimState(this);
+
+        waterLayer = LayerMask.NameToLayer("Water");
 
         hazardLayer = LayerMask.NameToLayer("Hazard");
         Health = GetComponent<Health>();
@@ -94,6 +121,9 @@ public class PlayerController : MonoBehaviour
             DoubleJumpUsed = false;
             AirDashUsed = false;
         }
+
+        if (Abilities.CanSwim && Submerged && Time.time >= SwimBlockedUntil && StateMachine.Current is not (HurtState or DeadState or SwimState))
+            StateMachine.ChangeState(Swim);
 
         StateMachine.Tick();
     }
@@ -143,5 +173,17 @@ public class PlayerController : MonoBehaviour
             return;
 
         Health.TakeDamage(hazardDamage, point);
+    }
+
+    private void OnTriggerEnter2D(Collider2D c)
+    {
+        if (c.gameObject.layer == waterLayer)
+            waters.Add(c);
+    }
+
+    private void OnTriggerExit2D(Collider2D c)
+    {
+        if (c.gameObject.layer == waterLayer)
+            waters.Remove(c);
     }
 }

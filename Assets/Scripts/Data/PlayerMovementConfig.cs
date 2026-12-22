@@ -70,6 +70,13 @@ public class PlayerMovementConfig : ScriptableObject
     public float hurtDeceleration = 30f;
     public float respawnDelay = 2f;
 
+    [Header("Swimming")]
+    public float swimSpeed = 8f;
+    public float swimFastSpeed = 14f;
+    public float swimAcceleration = 50f;
+    public float swimSinkSpeed = 1.5f;
+    public float swimBodyOffset = 1.6725f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
     public float DoubleJumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * doubleJumpHeight);
 }
