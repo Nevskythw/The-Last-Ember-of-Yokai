@@ -20,6 +20,18 @@ public class MenuNavigator : MonoBehaviour
     private GameObject lastSelected;
     private bool busy;
 
+    private InputAction cancelAction;
+    private InputAction navigateAction;
+    private InputAction submitAction;
+
+    private void Awake()
+    {
+        var actions = InputSystem.actions;
+        cancelAction = actions.FindAction("UI/Cancel", true);
+        navigateAction = actions.FindAction("UI/Navigate", true);
+        submitAction = actions.FindAction("UI/Submit", true);
+    }
+
     private void Start()
     {
         OpenRoot();
@@ -126,21 +138,13 @@ public class MenuNavigator : MonoBehaviour
         fade.alpha = to;
     }
 
-    private static bool CancelPressed()
+    private bool CancelPressed()
     {
-        return (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-            || (Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame);
+        return cancelAction.WasPressedThisFrame();
     }
 
-    private static bool NavigationPressed()
+    private bool NavigationPressed()
     {
-        var kb = Keyboard.current;
-        if (kb != null && (kb.upArrowKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame
-                           || kb.wKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame
-                           || kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
-            return true;
-
-        var pad = Gamepad.current;
-        return pad != null && (pad.dpad.ReadValue().sqrMagnitude > 0.25f || pad.leftStick.ReadValue().sqrMagnitude > 0.25f);
+        return navigateAction.ReadValue<Vector2>().sqrMagnitude > .25f || submitAction.WasPressedThisFrame();
     }
 }
