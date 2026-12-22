@@ -54,6 +54,15 @@ public class PlayerMovementConfig : ScriptableObject
     public float airDashTime = .2f;
     public float airDashEndSpeed = 10f;
 
+    [Header("Turning and stopping")]
+    public float turnMinSpeed = 3f;
+    public float idleTurnTime = .08f;
+    public float runTurnTime = .12f;
+    public float sprintTurnTime = .2f;
+    public float pivotAcceleration = 150f;
+    public float sprintStopTime = .2f;
+    public float sprintStopDeceleration = 50f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
     public float DoubleJumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * doubleJumpHeight);
 }

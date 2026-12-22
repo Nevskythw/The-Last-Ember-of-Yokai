@@ -30,7 +30,7 @@ public class SprintState : PlayerState
 
         if (Mathf.Abs(x) <= cfg.inputDeadzone)
         {
-            player.StateMachine.ChangeState(player.Idle);
+            player.StateMachine.ChangeState(player.SprintStop);
             return;
         }
 
@@ -41,6 +41,13 @@ public class SprintState : PlayerState
         }
 
         int dir = x > 0f ? 1 : -1;
+        if (dir != player.Motor.Facing && Mathf.Abs(player.Motor.Velocity.x) > cfg.turnMinSpeed)
+        {
+            player.Turn.Setup(TurnKind.Sprint, dir);
+            player.StateMachine.ChangeState(player.Turn);
+            return;
+        }
+
         player.Motor.FaceDirection(dir);
         player.Motor.MoveHorizontal(dir * cfg.sprintSpeed, cfg.sprintAcceleration);
     }

@@ -25,7 +25,19 @@ public class IdleState : PlayerState
 
         player.Motor.MoveHorizontal(0f, player.Config.groundDeceleration);
 
-        if (Mathf.Abs(player.InputReader.Move.x) > player.Config.inputDeadzone)
-            player.StateMachine.ChangeState(player.Run);
+        float x = player.InputReader.Move.x;
+        if (Mathf.Abs(x) > player.Config.inputDeadzone)
+        {
+            int dir = x > 0f ? 1 : -1;
+            if (dir != player.Motor.Facing)
+            {
+                player.Turn.Setup(TurnKind.Idle, dir);
+                player.StateMachine.ChangeState(player.Turn);
+            }
+            else
+            {
+                player.StateMachine.ChangeState(player.Run);
+            }
+        }
     }
 }

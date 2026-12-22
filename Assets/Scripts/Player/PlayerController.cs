@@ -25,6 +25,8 @@ public class PlayerController : MonoBehaviour
     public DoubleJumpState DoubleJump { get; private set; }
     public GlideState Glide { get; private set; }
     public AirDashState AirDash { get; private set; }
+    public TurnState Turn { get; private set; }
+    public SprintStopState SprintStop { get; private set; }
 
     public bool SprintMomentum { get; set; }
     public int LastWallDirection { get; set; }
@@ -57,6 +59,8 @@ public class PlayerController : MonoBehaviour
         DoubleJump = new DoubleJumpState(this);
         Glide = new GlideState(this);
         AirDash = new AirDashState(this);
+        Turn = new TurnState(this);
+        SprintStop = new SprintStopState(this);
     }
 
     private void Start()

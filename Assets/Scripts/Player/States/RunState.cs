@@ -38,6 +38,13 @@ public class RunState : PlayerState
         }
 
         int dir = x > 0f ? 1 : -1;
+        if (dir != player.Motor.Facing && Mathf.Abs(player.Motor.Velocity.x) > player.Config.turnMinSpeed)
+        {
+            player.Turn.Setup(TurnKind.Run, dir);
+            player.StateMachine.ChangeState(player.Run);
+            return;
+        }
+
         player.Motor.FaceDirection(dir);
         player.Motor.MoveHorizontal(dir * player.Config.runSpeed, player.Config.groundAcceleration);
     }
