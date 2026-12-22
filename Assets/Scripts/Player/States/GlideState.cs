@@ -12,6 +12,8 @@ public class GlideState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
         if (TryStartAirDash())
             return;
 

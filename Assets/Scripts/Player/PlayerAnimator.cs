@@ -150,6 +150,10 @@ public class PlayerAnimator : MonoBehaviour
             case SwimState:
                 UpdateSwim();
                 break;
+
+            case AttackState atk:
+                PlayAttack(atk.Kind);
+                break;
         }
     }
 
@@ -200,5 +204,33 @@ public class PlayerAnimator : MonoBehaviour
             return true;
         }
         return false;
+    }
+
+    private void PlayAttack(AttackKind kind)
+    {
+        switch (kind)
+        {
+            case AttackKind.Slash1:
+                PlayAny(false, "Slash1");
+                break;
+            case AttackKind.Slash2:
+                PlayAny(false, "Slash2", "Slash1");
+                break;
+            case AttackKind.Slash3:
+                PlayAny(false, "Slash3", "Slash1");
+                break;
+            case AttackKind.Up:
+                PlayAny(false, "UpSlash", "Slash1");
+                break;
+            case AttackKind.AirSlash:
+                PlayAny(false, "AirSlash", "Slash1");
+                break;
+            case AttackKind.AirUp:
+                PlayAny(false, "AirUpSlash", "UpSlash", "AirSlash");
+                break;
+            case AttackKind.Down:
+                PlayAny(false, "DownSlash", "AirSlash");
+                break;
+        }
     }
 }

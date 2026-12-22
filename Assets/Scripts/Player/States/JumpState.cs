@@ -12,14 +12,18 @@ public class JumpState : PlayerState
         player.LastGroundedTime = -10f;
         player.Motor.SetGravityScale(cfg.gravityScale);
 
-        float v = cfg.JumpVelocity;
-        if (!input.JumpHeld)
-            v *= cfg.jumpCutFactor; // button already released: short
+        bool custom = player.JumpVelocityOverride.HasValue;
+        float v = custom ? player.JumpVelocityOverride.Value : cfg.JumpVelocity;
+        player.JumpVelocityOverride = null;
+        if (!custom && !input.JumpHeld)
+            v *= cfg.jumpCutFactor; // released early: short hop
         player.Motor.SetVelocityY(v);
     }
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
         if (TryStartAirDash())
             return;
         if (TryStartDoubleJump())

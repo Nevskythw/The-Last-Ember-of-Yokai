@@ -11,6 +11,9 @@ public class IdleState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
+
         if (player.InputReader.HasBufferedJump && player.Collisions.IsGrounded)
         {
             player.StateMachine.ChangeState(player.Jump);

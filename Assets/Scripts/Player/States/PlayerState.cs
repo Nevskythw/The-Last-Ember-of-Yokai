@@ -99,4 +99,14 @@ public abstract class PlayerState
         player.StateMachine.ChangeState(player.AirDash);
         return true;
     }
+
+    protected bool TryStartAttack()
+    {
+        if (!player.InputReader.HasBufferedAttack)
+            return false;
+
+        player.Attack.Setup(player.ChooseAttack());
+        player.StateMachine.ChangeState(player.Attack);
+        return true;
+    }
 }

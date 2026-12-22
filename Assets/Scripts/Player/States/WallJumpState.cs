@@ -24,6 +24,8 @@ public class WallJumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
         if (TryStartAirDash())
             return;
         if (TryStartDoubleJump())

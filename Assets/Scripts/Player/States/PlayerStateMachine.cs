@@ -14,9 +14,10 @@ public class PlayerStateMachine
         StateChanged?.Invoke(null, startState);
     }
 
-    public void ChangeState(PlayerState next)
+    public void ChangeState(PlayerState next, bool allowReenter = false)
     {
-        if (next == Current) return;
+        if (next == Current && !allowReenter)
+            return;
 
         PlayerState previous = Current;
         Current.Exit();

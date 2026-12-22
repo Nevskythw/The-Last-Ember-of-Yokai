@@ -11,6 +11,9 @@ public class SprintState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
+
         var cfg = player.Config;
         var input = player.InputReader;
 

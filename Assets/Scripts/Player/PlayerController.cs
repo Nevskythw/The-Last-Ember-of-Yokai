@@ -36,12 +36,20 @@ public class PlayerController : MonoBehaviour
     public HurtState Hurt { get; private set; }
     public DeadState Dead { get; private set; }
     public SwimState Swim { get; private set; }
+    public AttackState Attack { get; private set; }
 
     public bool SprintMomentum { get; set; }
     public int LastWallDirection { get; set; }
     public bool DoubleJumpUsed { get; set; }
     public bool AirDashUsed { get; set; }
     public float SwimBlockedUntil { get; set; }
+    public int ComboStep { get; set; }
+    public float LastAttackEndTime { get; set; }
+    public float? JumpVelocityOverride { get; set; }
+    public LayerMask AttackMask { get; private set; }
+
+    [SerializeField] private ScytheConfig scythe;
+    public ScytheConfig Scythe => scythe;
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -106,6 +114,9 @@ public class PlayerController : MonoBehaviour
         Health = GetComponent<Health>();
         Health.Damaged += OnDamaged;
         Health.Died += OnDied;
+
+        Attack = new AttackState(this);
+        AttackMask = LayerMask.GetMask("Enemy", "Hazard");
     }
 
     private void Start()
@@ -188,5 +199,30 @@ public class PlayerController : MonoBehaviour
     {
         if (c.gameObject.layer == waterLayer)
             waters.Remove(c);
+    }
+
+    public AttackKind ChooseAttack()
+    {
+        float y = InputReader.Move.y;
+        float dz = Config.inputDeadzone;
+        bool grounded = Collisions.IsGrounded;
+
+        if (y > dz)
+            return grounded ? AttackKind.Up : AttackKind.AirUp;
+        if (!grounded)
+            return y < -dz ? AttackKind.Down : AttackKind.AirSlash;
+
+        if (Time.time - LastAttackEndTime > Scythe.comboResetTime)
+            ComboStep = 0;
+        return (AttackKind)ComboStep;
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (Attack != null && Attack.HitboxActive)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireCube(Attack.HitboxCenter, Attack.HitboxSize);
+        }
     }
 }
