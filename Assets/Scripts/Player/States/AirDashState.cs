@@ -6,6 +6,8 @@ public class AirDashState : PlayerState
     private Vector2 dir;
     private int dirX;
 
+    public bool IsDown { get; private set; }
+
     public AirDashState(PlayerController player) : base(player) { }
 
     public override void Enter()
@@ -22,6 +24,7 @@ public class AirDashState : PlayerState
         player.Motor.FaceDirection(dirX);
 
         bool down = input.Move.y < -cfg.inputDeadzone;
+        IsDown = down;
         dir = down ? new Vector2(dirX, -1f).normalized : new Vector2(dirX, 0f);
 
         player.Motor.SetGravityScale(0f);

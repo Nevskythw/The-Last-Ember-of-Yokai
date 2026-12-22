@@ -2526,6 +2526,7 @@ GameObject:
   m_Component:
   - component: {fileID: 577644922}
   - component: {fileID: 577644923}
+  - component: {fileID: 577644924}
   m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
@@ -2608,6 +2609,28 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &577644924
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 577644921}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 61555f58191974f4591bfe83384775b4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &690016363
 GameObject:
   m_ObjectHideFlags: 0
@@ -2691,6 +2714,7 @@ GameObject:
   - component: {fileID: 847180384}
   - component: {fileID: 847180385}
   - component: {fileID: 847180386}
+  - component: {fileID: 847180387}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -2880,6 +2904,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 5
   invulnerabilityTime: 1
+--- !u!114 &847180387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847180377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c9d6e72d974bf04d88e6c9b71ad9fce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
+  animator: {fileID: 577644924}
+  idleFidgetDelay: 8
 --- !u!1 &1020783908
 GameObject:
   m_ObjectHideFlags: 0
