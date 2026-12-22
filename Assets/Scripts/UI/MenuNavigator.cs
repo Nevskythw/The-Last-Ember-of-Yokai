@@ -61,6 +61,7 @@ public class MenuNavigator : MonoBehaviour
 
     public void Open(MenuPanel panel)
     {
+        MenuSounds.PlayConfirm();
         stack.Push(panel);
         Refresh();
     }
@@ -72,6 +73,8 @@ public class MenuNavigator : MonoBehaviour
             onBackFromRoot?.Invoke();
             return;
         }
+
+        MenuSounds.PlayBack();
         stack.Pop();
         Refresh();
     }
@@ -79,7 +82,10 @@ public class MenuNavigator : MonoBehaviour
     public void LoadScene(string sceneName)
     {
         if (!busy)
+        {
+            MenuSounds.PlayConfirm();
             StartCoroutine(LoadRoutine(sceneName));
+        }
     }
 
     public void OnQuit()

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1790690857751670946}
   - component: {fileID: 432499486426863330}
   - component: {fileID: 1797683876173513385}
+  - component: {fileID: -1132811187701047762}
   m_Layer: 5
   m_Name: StartGameButton
   m_TagString: Untagged
@@ -99,11 +100,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.9137255, g: 0.8862745, b: 0.8156863, a: 1}
-    m_HighlightedColor: {r: 0.9490196, g: 0.6392157, b: 0.22745098, a: 1}
-    m_PressedColor: {r: 0.76862746, g: 0.47843137, b: 0.14117648, a: 1}
-    m_SelectedColor: {r: 0.9490196, g: 0.6392157, b: 0.22745098, a: 1}
-    m_DisabledColor: {r: 0.41960785, g: 0.39607844, b: 0.46666667, a: 0.5019608}
+    m_NormalColor: {r: 0.49411765, g: 0.47058824, b: 0.5647059, a: 1}
+    m_HighlightedColor: {r: 0.95686275, g: 0.92941177, b: 0.8784314, a: 1}
+    m_PressedColor: {r: 0.7882353, g: 0.7529412, b: 0.68235296, a: 1}
+    m_SelectedColor: {r: 0.95686275, g: 0.92941177, b: 0.8784314, a: 1}
+    m_DisabledColor: {r: 0.2901961, g: 0.27058825, b: 0.34509805, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.05
   m_SpriteState:
@@ -144,6 +145,18 @@ MonoBehaviour:
   m_LayoutPriority: 1
   m_MaxWidth: -1
   m_MaxHeight: -1
+--- !u!114 &-1132811187701047762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6642829912711643608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec3bdef7ef13c4840b3efe350c785239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuHoverSelect
 --- !u!1 &8905904612204776600
 GameObject:
   m_ObjectHideFlags: 0
