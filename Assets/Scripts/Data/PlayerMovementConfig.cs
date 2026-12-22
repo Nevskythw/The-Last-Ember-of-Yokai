@@ -63,6 +63,13 @@ public class PlayerMovementConfig : ScriptableObject
     public float sprintStopTime = .2f;
     public float sprintStopDeceleration = 50f;
 
+    [Header("Hurt and death")]
+    public float hurtTime = .35f;
+    public float knockbackX = 8f;
+    public float knockbackY = 10f;
+    public float hurtDeceleration = 30f;
+    public float respawnDelay = 2f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
     public float DoubleJumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * doubleJumpHeight);
 }

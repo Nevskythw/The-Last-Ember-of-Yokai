@@ -1,16 +1,49 @@
+using System;
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour, IDamageable
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private int maxHealth = 5;
+    [SerializeField] private float invulnerabilityTime = 1f;
+
+    private float invulnerableUntil;
+
+    public int Current { get; private set; }
+    public int Max => maxHealth;
+    public bool IsDead { get; private set; }
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
+
+    public event Action<Vector2> Damaged;
+    public event Action Died;
+
+    private void Awake()
     {
-        
+        Current = maxHealth;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void TakeDamage(int amount, Vector2 hitSource)
     {
-        
+        if (IsDead || IsInvulnerable)
+            return;
+
+        Current = Mathf.Max(0, Current - amount);
+        invulnerableUntil = Time.time + invulnerabilityTime;
+
+        if (Current == 0)
+        {
+            IsDead = true;
+            Died?.Invoke();
+        }
+        else
+        {
+            Damaged?.Invoke(hitSource);
+        }
+    }
+
+    public void ResetHealth()
+    {
+        Current = maxHealth;
+        IsDead = false;
+        invulnerableUntil = 0f;
     }
 }

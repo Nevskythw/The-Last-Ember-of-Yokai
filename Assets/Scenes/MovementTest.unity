@@ -212,7 +212,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &305839828
 Transform:
   m_ObjectHideFlags: 0
@@ -2255,6 +2255,7 @@ GameObject:
   - component: {fileID: 847180383}
   - component: {fileID: 847180384}
   - component: {fileID: 847180385}
+  - component: {fileID: 847180386}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -2287,7 +2288,7 @@ Transform:
   m_GameObject: {fileID: 847180377}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -17.88, y: -3.984, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2396,6 +2397,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a943de0dbbf85c4a9b5af8c978bfdb7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  hazardDamage: 1
   config: {fileID: 11400000, guid: cc5034f1e0b2c6944bceeeb1a5bc5161, type: 2}
 --- !u!114 &847180384
 MonoBehaviour:
@@ -2429,6 +2431,20 @@ MonoBehaviour:
   <CanAirDash>k__BackingField: 1
   <CanWallCling>k__BackingField: 1
   <CanSwim>k__BackingField: 1
+--- !u!114 &847180386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847180377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a212d6b49541b348b9aca8902c5de3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  maxHealth: 5
+  invulnerabilityTime: 1
 --- !u!1 &1020783908
 GameObject:
   m_ObjectHideFlags: 0
@@ -2709,18 +2725,32 @@ CompositeCollider2D:
   m_GeometryType: 0
   m_GenerationType: 0
   m_EdgeRadius: 0
-  m_ColliderPaths: []
+  m_ColliderPaths:
+  - m_Collider: {fileID: 1020783914}
+    m_ColliderPaths:
+    - - X: 129375000
+        Y: -35625000
+      - X: 126875000
+        Y: -33125000
+      - X: 74375000
+        Y: -33125000
+      - X: 72500000
+        Y: -34375000
+      - X: 70625000
+        Y: -36250000
+      - X: 70625000
+        Y: -40000000
+      - X: 129375000
+        Y: -40000000
   m_CompositePaths:
     m_Paths:
-    - - {x: 12.99997, y: -4}
-      - {x: 12.999992, y: -3.5624924}
-      - {x: 12.624989, y: -3.1875}
-      - {x: 9.124994, y: -3.1875029}
-      - {x: 9, y: -3.249947}
-      - {x: 8.99997, y: -3.1875}
-      - {x: 7.312493, y: -3.1875076}
-      - {x: 7, y: -3.5000107}
-      - {x: 7.0000296, y: -4}
+    - - {x: 12.93747, y: -4}
+      - {x: 12.937493, y: -3.5624924}
+      - {x: 12.6874895, y: -3.3125}
+      - {x: 7.437494, y: -3.3125045}
+      - {x: 7.2499986, y: -3.4375021}
+      - {x: 7.0625, y: -3.6250107}
+      - {x: 7.0625296, y: -4}
   m_VertexDistance: 0.0005
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
