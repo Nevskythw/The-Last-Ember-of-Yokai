@@ -8,6 +8,7 @@ public class JumpState : PlayerState
         var input = player.InputReader;
 
         input.ConsumeJump();
+        input.ConsumeDash();
         player.LastGroundedTime = -10f;
         player.Motor.SetGravityScale(cfg.gravityScale);
 
@@ -19,6 +20,8 @@ public class JumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAirDash())
+            return;
         if (TryStartDoubleJump())
             return;
 

@@ -28,6 +28,8 @@ public class FallState : PlayerState
             return;
         }
 
+        if (TryStartAirDash())
+            return;
         if (TryStartWallSlide())
             return;
         if (TryStartDoubleJump())

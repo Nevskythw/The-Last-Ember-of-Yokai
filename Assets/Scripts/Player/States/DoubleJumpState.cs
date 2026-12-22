@@ -21,6 +21,9 @@ public class DoubleJumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAirDash())
+            return;
+
         ApplyAirControl();
         var motor = player.Motor;
 

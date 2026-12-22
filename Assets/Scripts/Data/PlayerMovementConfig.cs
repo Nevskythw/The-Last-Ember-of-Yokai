@@ -49,6 +49,11 @@ public class PlayerMovementConfig : ScriptableObject
     public float glideBrake = 80f;
     public float glideSpeed = 9f;
 
+    [Header("Air dash")]
+    public float airDashSpeed = 30f;
+    public float airDashTime = .2f;
+    public float airDashEndSpeed = 10f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
     public float DoubleJumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * doubleJumpHeight);
 }

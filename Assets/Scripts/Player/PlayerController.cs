@@ -24,10 +24,12 @@ public class PlayerController : MonoBehaviour
     public WallJumpState WallJump { get; private set; }
     public DoubleJumpState DoubleJump { get; private set; }
     public GlideState Glide { get; private set; }
+    public AirDashState AirDash { get; private set; }
 
     public bool SprintMomentum { get; set; }
     public int LastWallDirection { get; set; }
     public bool DoubleJumpUsed { get; set; }
+    public bool AirDashUsed { get; set; }
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -54,6 +56,7 @@ public class PlayerController : MonoBehaviour
         WallJump = new WallJumpState(this);
         DoubleJump = new DoubleJumpState(this);
         Glide = new GlideState(this);
+        AirDash = new AirDashState(this);
     }
 
     private void Start()
@@ -68,6 +71,7 @@ public class PlayerController : MonoBehaviour
         {
             LastGroundedTime = Time.time;
             DoubleJumpUsed = false;
+            AirDashUsed = false;
         }
 
         StateMachine.Tick();

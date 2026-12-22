@@ -84,4 +84,19 @@ public abstract class PlayerState
         player.StateMachine.ChangeState(player.Glide);
         return true;
     }
+
+    protected bool TryStartAirDash()
+    {
+        if (!player.Abilities.CanAirDash)
+            return false;
+        if (player.AirDashUsed)
+            return false;
+        if (player.Collisions.IsGrounded)
+            return false;
+        if (!player.InputReader.HasBufferedDash)
+            return false;
+
+        player.StateMachine.ChangeState(player.AirDash);
+        return true;
+    }
 }

@@ -12,6 +12,9 @@ public class GlideState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAirDash())
+            return;
+
         if (!player.InputReader.JumpHeld || !player.Abilities.CanGlide)
         {
             player.StateMachine.ChangeState(player.Fall);

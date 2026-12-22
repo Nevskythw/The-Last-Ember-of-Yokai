@@ -11,6 +11,7 @@ public class WallClimbState : PlayerState
         player.Motor.SetGravityScale(0f);
         player.Motor.SetVelocityX(0f);
         player.DoubleJumpUsed = false;
+        player.AirDashUsed = false;
     }
 
     public override void Exit()

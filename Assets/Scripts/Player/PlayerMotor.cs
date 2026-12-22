@@ -21,6 +21,7 @@ public class PlayerMotor : MonoBehaviour
 
     public void SetVelocityX(float x) => rb.linearVelocity = new Vector2(x, rb.linearVelocity.y);
     public void SetVelocityY(float y) => rb.linearVelocity = new Vector2(rb.linearVelocity.x, y);
+    public void SetVelocity(Vector2 v) => rb.linearVelocity = v;
 
     public void SetGravityScale(float scale) => rb.gravityScale = scale;
 
