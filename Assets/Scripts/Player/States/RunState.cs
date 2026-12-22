@@ -6,6 +6,18 @@ public class RunState : PlayerState
 
     public override void Tick()
     {
+        if (player.InputReader.HasBufferedJump && player.Collisions.IsGrounded)
+        {
+            player.StateMachine.ChangeState(player.Jump);
+            return;
+        }
+
+        if (!player.Collisions.IsGrounded)
+        {
+            player.StateMachine.ChangeState(player.Fall);
+            return;
+        }
+
         float x = player.InputReader.Move.x;
 
         if (Mathf.Abs(x) <= player.Config.inputDeadzone)

@@ -10,4 +10,18 @@ public class PlayerMovementConfig : ScriptableObject
     public float runSpeed = 10f;
     public float groundAcceleration = 90f;
     public float groundDeceleration = 110f;
+
+    [Header("Air")]
+    public float gravityScale = 5f;
+    public float fallGravityMultiplier = 1.3f;
+    public float maxFallSpeed = 30f;
+    public float airAcceleration = 70f;
+    public float airDeceleration = 50f;
+
+    [Header("Jump")]
+    public float jumpHeight = 7f;
+    public float jumpCutFactor = .4f;
+    public float coyoteTime = .1f;
+
+    public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
 }

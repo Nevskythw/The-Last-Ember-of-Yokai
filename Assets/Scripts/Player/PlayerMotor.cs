@@ -22,6 +22,13 @@ public class PlayerMotor : MonoBehaviour
     public void SetVelocityX(float x) => rb.linearVelocity = new Vector2(x, rb.linearVelocity.y);
     public void SetVelocityY(float y) => rb.linearVelocity = new Vector2(rb.linearVelocity.x, y);
 
+    public void SetGravityScale(float scale) => rb.gravityScale = scale;
+
+    public void ClampFallSpeed(float maxSpeed)
+    {
+        if (rb.linearVelocity.y < -maxSpeed) SetVelocityY(-maxSpeed);
+    }
+
     public void MoveHorizontal(float targetSpeed, float acceleration)
     {
         float x = Mathf.MoveTowards(rb.linearVelocity.x, targetSpeed, acceleration * Time.deltaTime);

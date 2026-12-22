@@ -6,6 +6,18 @@ public class IdleState : PlayerState
 
     public override void Tick()
     {
+        if (player.InputReader.HasBufferedJump && player.Collisions.IsGrounded)
+        {
+            player.StateMachine.ChangeState(player.Jump);
+            return;
+        }
+
+        if (!player.Collisions.IsGrounded)
+        {
+            player.StateMachine.ChangeState(player.Fall);
+            return;
+        }
+
         player.Motor.MoveHorizontal(0f, player.Config.groundDeceleration);
 
         if (Mathf.Abs(player.InputReader.Move.x) > player.Config.inputDeadzone)

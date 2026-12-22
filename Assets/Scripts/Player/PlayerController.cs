@@ -11,7 +11,13 @@ public class PlayerController : MonoBehaviour
 
     public IdleState Idle { get; private set; }
     public RunState Run { get; private set; }
+    public JumpState Jump { get; private set; }
+    public FallState Fall { get; private set; }
+
     public PlayerMotor Motor { get; private set; }
+
+    public float LastGroundedTime { get; set; }
+    public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
 
     [SerializeField] private PlayerMovementConfig config;
     public PlayerMovementConfig Config => config;
@@ -25,13 +31,23 @@ public class PlayerController : MonoBehaviour
         StateMachine = new PlayerStateMachine();
         Idle = new IdleState(this);
         Run = new RunState(this);
+        Jump = new JumpState(this);
+        Fall = new FallState(this);
     }
 
     private void Start()
     {
+        Motor.SetGravityScale(Config.gravityScale);
         StateMachine.Initialize(Idle);
     }
 
-    private void Update() => StateMachine.Tick();
+    private void Update()
+    {
+        if (Collisions.IsGrounded && Motor.Velocity.y < .1f)
+            LastGroundedTime = Time.time;
+
+        StateMachine.Tick();
+    }
+
     private void FixedUpdate() => StateMachine.FixedTick();
 }
