@@ -23,7 +23,9 @@ public abstract class PlayerState
         {
             int dir = x > 0f ? 1 : -1;
             player.Motor.FaceDirection(dir);
-            player.Motor.MoveHorizontal(dir * cfg.runSpeed, cfg.airAcceleration);
+
+            float speed = player.SprintMomentum ? cfg.sprintSpeed : cfg.runSpeed;
+            player.Motor.MoveHorizontal(dir * speed, cfg.airAcceleration);
         }
         else
         {

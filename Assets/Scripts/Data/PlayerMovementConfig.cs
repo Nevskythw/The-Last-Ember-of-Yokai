@@ -23,5 +23,13 @@ public class PlayerMovementConfig : ScriptableObject
     public float jumpCutFactor = .4f;
     public float coyoteTime = .1f;
 
+    [Header("Sprint")]
+    public float sprintSpeed = 16f;
+    public float sprintAcceleration = 70f;
+
+    [Header("Landing")]
+    public float hardLandDistance = 12f;
+    public float hardLandTime = .3f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
 }

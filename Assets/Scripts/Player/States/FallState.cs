@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class FallState : PlayerState
 {
+    private float startY;
+
     public FallState(PlayerController player) : base(player) { }
 
     public override void Enter()
     {
         var cfg = player.Config;
         player.Motor.SetGravityScale(cfg.gravityScale * cfg.fallGravityMultiplier);
+        startY = player.transform.position.y;
     }
 
     public override void Exit()
@@ -27,6 +30,13 @@ public class FallState : PlayerState
 
         if (player.Collisions.IsGrounded && player.Motor.Velocity.y <= .1f)
         {
+            float fallen = startY - player.transform.position.y;
+            if (fallen >= player.Config.hardLandDistance)
+            {
+                player.StateMachine.ChangeState(player.HardLand);
+                return;
+            }
+
             bool moving = Mathf.Abs(player.InputReader.Move.x) > player.Config.inputDeadzone;
             if (moving)
                 player.StateMachine.ChangeState(player.Run);

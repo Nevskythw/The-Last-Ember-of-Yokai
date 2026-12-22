@@ -3,18 +3,23 @@ using UnityEngine;
 [RequireComponent(typeof(PlayerInputReader))]
 [RequireComponent(typeof(PlayerCollisionChecker))]
 [RequireComponent(typeof(PlayerMotor))]
+[RequireComponent(typeof(PlayerAbilities))]
 public class PlayerController : MonoBehaviour
 {
     public PlayerInputReader InputReader { get; private set; }
     public PlayerCollisionChecker Collisions { get; private set; }
     public PlayerStateMachine StateMachine { get; private set; }
 
+    public PlayerMotor Motor { get; private set; }
     public IdleState Idle { get; private set; }
     public RunState Run { get; private set; }
     public JumpState Jump { get; private set; }
     public FallState Fall { get; private set; }
+    public SprintState Sprint { get; private set; }
+    public HardLandState HardLand { get; private set; }
+    public PlayerAbilities Abilities { get; private set; }
 
-    public PlayerMotor Motor { get; private set; }
+    public bool SprintMomentum { get; set; }
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -27,12 +32,15 @@ public class PlayerController : MonoBehaviour
         InputReader = GetComponent<PlayerInputReader>();
         Collisions = GetComponent<PlayerCollisionChecker>();
         Motor = GetComponent<PlayerMotor>();
+        Abilities = GetComponent<PlayerAbilities>();
 
         StateMachine = new PlayerStateMachine();
         Idle = new IdleState(this);
         Run = new RunState(this);
         Jump = new JumpState(this);
         Fall = new FallState(this);
+        Sprint = new SprintState(this);
+        HardLand = new HardLandState(this);
     }
 
     private void Start()

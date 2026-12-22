@@ -2254,6 +2254,7 @@ GameObject:
   - component: {fileID: 847180380}
   - component: {fileID: 847180383}
   - component: {fileID: 847180384}
+  - component: {fileID: 847180385}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -2410,6 +2411,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   visual: {fileID: 577644922}
   visualOffsetX: -0.3
+--- !u!114 &847180385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 847180377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 959c566ac4a32904f939397c970054d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAbilities
+  <CanSprint>k__BackingField: 1
+  <CanDoubleJump>k__BackingField: 1
+  <CanGlide>k__BackingField: 1
+  <CanAirDash>k__BackingField: 1
+  <CanWallCling>k__BackingField: 1
+  <CanSwim>k__BackingField: 1
 --- !u!1 &1020783908
 GameObject:
   m_ObjectHideFlags: 0

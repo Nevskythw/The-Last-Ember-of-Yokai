@@ -4,6 +4,11 @@ public class IdleState : PlayerState
 {
     public IdleState(PlayerController player) : base(player) { }
 
+    public override void Enter()
+    {
+        player.SprintMomentum = false;
+    }
+
     public override void Tick()
     {
         if (player.InputReader.HasBufferedJump && player.Collisions.IsGrounded)

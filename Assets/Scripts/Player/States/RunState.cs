@@ -4,6 +4,11 @@ public class RunState : PlayerState
 {
     public RunState(PlayerController player) : base(player) { }
 
+    public override void Enter()
+    {
+        player.SprintMomentum = false;
+    }
+
     public override void Tick()
     {
         if (player.InputReader.HasBufferedJump && player.Collisions.IsGrounded)
@@ -23,6 +28,12 @@ public class RunState : PlayerState
         if (Mathf.Abs(x) <= player.Config.inputDeadzone)
         {
             player.StateMachine.ChangeState(player.Idle);
+            return;
+        }
+
+        if (player.Abilities.CanSprint && player.InputReader.SprintHeld)
+        {
+            player.StateMachine.ChangeState(player.Sprint);
             return;
         }
 

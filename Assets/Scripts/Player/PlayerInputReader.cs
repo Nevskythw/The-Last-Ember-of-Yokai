@@ -19,6 +19,7 @@ public class PlayerInputReader : MonoBehaviour
 
     public Vector2 Move { get; private set; }
     public bool JumpHeld => jumpAction.IsPressed();
+    public bool SprintHeld => dashAction.IsPressed();
     public bool JumpReleased { get; private set; }
 
     public bool HasBufferedJump => Time.time - jumpPressedAt <= jumpBufferTime;
