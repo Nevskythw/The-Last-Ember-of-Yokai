@@ -30,6 +30,10 @@ public class FallState : PlayerState
 
         if (TryStartWallSlide())
             return;
+        if (TryStartDoubleJump())
+            return;
+        if (TryStartGlide())
+            return;
 
         if (player.Collisions.IsGrounded && player.Motor.Velocity.y <= .1f)
         {

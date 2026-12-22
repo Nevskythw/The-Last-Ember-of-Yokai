@@ -11,6 +11,7 @@ public class WallSlideState : PlayerState
         player.SprintMomentum = false;
         player.Motor.FaceDirection(wallDir);
         player.Motor.SetVelocityX(0f);
+        player.DoubleJumpUsed = false;
     }
 
     public override void Tick()

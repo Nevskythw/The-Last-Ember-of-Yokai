@@ -41,5 +41,14 @@ public class PlayerMovementConfig : ScriptableObject
     public float ledgeHopSpeedX = 9f;
     public float ledgeHopSpeedY = 8f;
 
+    [Header("Double jump")]
+    public float doubleJumpHeight = 5f;
+
+    [Header("Glide")]
+    public float glideFallSpeed = 4f;
+    public float glideBrake = 80f;
+    public float glideSpeed = 9f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
+    public float DoubleJumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * doubleJumpHeight);
 }

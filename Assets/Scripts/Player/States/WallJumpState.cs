@@ -24,6 +24,9 @@ public class WallJumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartDoubleJump())
+            return;
+
         var motor = player.Motor;
 
         if (lockTimer > 0f)

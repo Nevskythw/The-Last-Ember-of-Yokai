@@ -10,6 +10,7 @@ public class WallClimbState : PlayerState
         player.LastWallDirection = wallDir;
         player.Motor.SetGravityScale(0f);
         player.Motor.SetVelocityX(0f);
+        player.DoubleJumpUsed = false;
     }
 
     public override void Exit()

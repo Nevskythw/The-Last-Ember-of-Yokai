@@ -19,6 +19,9 @@ public class JumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartDoubleJump())
+            return;
+
         ApplyAirControl();
         var motor = player.Motor;
 

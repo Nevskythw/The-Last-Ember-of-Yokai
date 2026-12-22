@@ -11,6 +11,8 @@ public class PlayerController : MonoBehaviour
     public PlayerStateMachine StateMachine { get; private set; }
 
     public PlayerMotor Motor { get; private set; }
+    public PlayerAbilities Abilities { get; private set; }
+
     public IdleState Idle { get; private set; }
     public RunState Run { get; private set; }
     public JumpState Jump { get; private set; }
@@ -20,10 +22,12 @@ public class PlayerController : MonoBehaviour
     public WallSlideState WallSlide { get; private set; }
     public WallClimbState WallClimb { get; private set; }
     public WallJumpState WallJump { get; private set; }
-    public PlayerAbilities Abilities { get; private set; }
+    public DoubleJumpState DoubleJump { get; private set; }
+    public GlideState Glide { get; private set; }
 
     public bool SprintMomentum { get; set; }
     public int LastWallDirection { get; set; }
+    public bool DoubleJumpUsed { get; set; }
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -48,6 +52,8 @@ public class PlayerController : MonoBehaviour
         WallSlide = new WallSlideState(this);
         WallClimb = new WallClimbState(this);
         WallJump = new WallJumpState(this);
+        DoubleJump = new DoubleJumpState(this);
+        Glide = new GlideState(this);
     }
 
     private void Start()
@@ -58,8 +64,11 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (Collisions.IsGrounded && Motor.Velocity.y < .1f)
+        if (Collisions.IsGrounded && Motor.Velocity.y <= .1f)
+        {
             LastGroundedTime = Time.time;
+            DoubleJumpUsed = false;
+        }
 
         StateMachine.Tick();
     }
