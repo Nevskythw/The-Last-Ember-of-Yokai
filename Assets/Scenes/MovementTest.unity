@@ -185,7 +185,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 1, y: 18}
+  m_Offset: {x: 10, y: 18}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -195,7 +195,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 68, y: 48}
+  m_Size: {x: 86, y: 48}
   m_EdgeRadius: 0
 --- !u!1 &305839827
 GameObject:
@@ -2367,6 +2367,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420034}
+  - component: {fileID: 519420035}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2516,6 +2517,34 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
+--- !u!114 &519420035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db3f1984c3d17fe4b8dea6d6b80ba7fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  player: {fileID: 847180383}
+  levelBounds: {fileID: 9870130}
+  pixelsPerUnit: 16
+  xSmoothTime: 0.15
+  lookAheadDistance: 3
+  lookAheadSmoothTime: 0.35
+  yOffset: 1.5
+  groundedSmoothTime: 0.25
+  airSmoothTime: 0.12
+  airDeadzone: 3
+  fallLookThreshold: 12
+  fallLookMax: 4
+  fallLookSmoothTime: 0.3
+  lookDistance: 5
+  lookHoldTime: 0.6
+  lookSmoothTime: 0.25
 --- !u!1 &577644921
 GameObject:
   m_ObjectHideFlags: 0
@@ -2771,6 +2800,7 @@ MonoBehaviour:
     m_Bits: 128
   checkDistance: 0.05
   skin: 0.05
+  groundSideSkin: 0.02
 --- !u!61 &847180381
 BoxCollider2D:
   m_ObjectHideFlags: 0

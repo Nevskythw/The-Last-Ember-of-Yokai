@@ -6,6 +6,7 @@ public class PlayerCollisionChecker : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float checkDistance = .05f;
     [SerializeField] private float skin = .05f;
+    [SerializeField] private float groundSideSkin = .02f;
 
     private BoxCollider2D box;
 
@@ -26,20 +27,25 @@ public class PlayerCollisionChecker : MonoBehaviour
     private void FixedUpdate()
     {
         Bounds b = box.bounds;
-        IsGrounded = Cast(b, Vector2.down);
-        HitCeiling = Cast(b, Vector2.up);
-        TouchingLeftWall = Cast(b, Vector2.left);
-        TouchingRightWall = Cast(b, Vector2.right);
+        IsGrounded = Cast(b, Vector2.down, groundSideSkin, skin);
+        HitCeiling = Cast(b, Vector2.up, skin, skin);
+        TouchingLeftWall = Cast(b, Vector2.left, skin, skin);
+        TouchingRightWall = Cast(b, Vector2.right, skin, skin);
     }
 
-    private Vector2 CheckSize(Bounds b)
+    private Vector2 CheckSize(Bounds b, float skinX, float skinY)
     {
-        return new Vector2(b.size.x - skin * 2f, b.size.y - skin * 2f);
+        return new Vector2(b.size.x - skinX * 2f, b.size.y - skinY * 2f);
     }
 
-    private bool Cast(Bounds b, Vector2 dir)
+    private float Travel(Vector2 dir, float skinX, float skinY)
     {
-        return Physics2D.BoxCast(b.center, CheckSize(b), 0f, dir, checkDistance + skin, groundLayer);
+        return checkDistance + (dir.y != 0f ? skinY : skinX);
+    }
+
+    private bool Cast(Bounds b, Vector2 dir, float skinX, float skinY)
+    {
+        return Physics2D.BoxCast(b.center, CheckSize(b, skinX, skinY), 0f, dir, Travel(dir, skinX, skinY), groundLayer);
     }
 
     private void OnDrawGizmosSelected()
@@ -47,15 +53,15 @@ public class PlayerCollisionChecker : MonoBehaviour
         if (box == null)
             box = GetComponent<BoxCollider2D>();
         Bounds b = box.bounds;
-        DrawCheck(b, Vector2.down, IsGrounded);
-        DrawCheck(b, Vector2.up, HitCeiling);
-        DrawCheck(b, Vector2.left, TouchingLeftWall);
-        DrawCheck(b, Vector2.right, TouchingRightWall);
+        DrawCheck(b, Vector2.down, IsGrounded, groundSideSkin, skin);
+        DrawCheck(b, Vector2.up, HitCeiling, skin, skin);
+        DrawCheck(b, Vector2.left, TouchingLeftWall, skin, skin);
+        DrawCheck(b, Vector2.right, TouchingRightWall, skin, skin);
     }
 
-    private void DrawCheck(Bounds b, Vector2 dir, bool hit)
+    private void DrawCheck(Bounds b, Vector2 dir, bool hit, float skinX, float skinY)
     {
         Gizmos.color = hit ? Color.green : Color.red;
-        Gizmos.DrawWireCube((Vector2)b.center + dir * (checkDistance + skin), CheckSize(b));
+        Gizmos.DrawWireCube((Vector2)b.center + dir * Travel(dir, skinX, skinY), CheckSize(b, skinX, skinY));
     }
 }

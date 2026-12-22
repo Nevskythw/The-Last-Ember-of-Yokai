@@ -17,6 +17,8 @@ public class PlayerController : MonoBehaviour
     public Health Health { get; private set; }
     public Vector2 LastHitSource { get; private set; }
 
+    public event System.Action Respawned;
+
     public IdleState Idle { get; private set; }
     public RunState Run { get; private set; }
     public JumpState Jump { get; private set; }
@@ -155,6 +157,7 @@ public class PlayerController : MonoBehaviour
         DoubleJumpUsed = false;
         AirDashUsed = false;
         StateMachine.ChangeState(Idle);
+        Respawned?.Invoke();
     }
 
     private void OnCollisionEnter2D(Collision2D c)
