@@ -31,5 +31,15 @@ public class PlayerMovementConfig : ScriptableObject
     public float hardLandDistance = 12f;
     public float hardLandTime = .3f;
 
+    [Header("Wall")]
+    public float wallSlideSpeed = 5f;
+    public float wallSlideFastSpeed = 14f;
+    public float wallClimbSpeed = 7f;
+    public float wallJumpSpeedX = 12f;
+    public float wallJumpSpeedY = 22f;
+    public float wallJumpLocktime = .15f;
+    public float ledgeHopSpeedX = 9f;
+    public float ledgeHopSpeedY = 8f;
+
     public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(Physics2D.gravity.y) * gravityScale * jumpHeight);
 }

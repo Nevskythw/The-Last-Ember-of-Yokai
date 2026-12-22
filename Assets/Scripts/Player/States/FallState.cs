@@ -28,6 +28,9 @@ public class FallState : PlayerState
             return;
         }
 
+        if (TryStartWallSlide())
+            return;
+
         if (player.Collisions.IsGrounded && player.Motor.Velocity.y <= .1f)
         {
             float fallen = startY - player.transform.position.y;

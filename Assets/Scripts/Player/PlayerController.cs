@@ -17,9 +17,13 @@ public class PlayerController : MonoBehaviour
     public FallState Fall { get; private set; }
     public SprintState Sprint { get; private set; }
     public HardLandState HardLand { get; private set; }
+    public WallSlideState WallSlide { get; private set; }
+    public WallClimbState WallClimb { get; private set; }
+    public WallJumpState WallJump { get; private set; }
     public PlayerAbilities Abilities { get; private set; }
 
     public bool SprintMomentum { get; set; }
+    public int LastWallDirection { get; set; }
 
     public float LastGroundedTime { get; set; }
     public bool CanCoyoteJump => Time.time - LastGroundedTime <= Config.coyoteTime;
@@ -41,6 +45,9 @@ public class PlayerController : MonoBehaviour
         Fall = new FallState(this);
         Sprint = new SprintState(this);
         HardLand = new HardLandState(this);
+        WallSlide = new WallSlideState(this);
+        WallClimb = new WallClimbState(this);
+        WallJump = new WallJumpState(this);
     }
 
     private void Start()
