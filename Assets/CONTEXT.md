@@ -34,8 +34,18 @@ while attacking, can move in the air. Down slash on the air = pogo.
 
 ## Status
 - [x] Clean slate, stubs created, input remapped
-- [ ] PlayerInputReader
-- [ ] Collision checker, motor, state machine
-- [ ] Idle/Run, Jump/Fall, Wall slide/jump, Dash, Double jump, Glide
-- [ ] Scythe combat
-- [ ] Camera
+- [x] Input reader, collision checker, motor, state machine
+- [x] Idle, Run, Sprint, Turns, Sprint stop
+- [x] Jump, Fall, coyote time, jump buffer, hard landing
+- [x] Wall slide, climb, wall jump
+- [x] Double jump, glide, air dash (+ down)
+- [x] Swimming (water zones on the Water layer)
+- [x] Health, Hurt, Dead, hazards, respawn
+- [x] PlayerAnimator: plays Animator states by name, with fallbacks (missing clips are skipped)
+- [x] CameraFollow: look-ahead, vertical deadzone, look up/down, bounds, shake
+- [x] Scythe combat: 3-hit combo, up, air, down (pogo), training dummy
+- [ ] Enemy base class
+- [ ] Health HUD, pause menu
+- [ ] Hit feel (hit-stop, effects)
+- [ ] Checkpoints, camera room zones
+- [ ] Animations from the animator (clip names listed in the animation table)
