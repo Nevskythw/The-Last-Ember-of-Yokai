@@ -43,7 +43,7 @@ public class SprintStopState : PlayerState
         player.Motor.MoveHorizontal(0f, cfg.sprintStopDeceleration);
         timer -= Time.deltaTime;
 
-        if (timer <= 0f || Mathf.Abs(player.Motor.Velocity.y) < .5f)
+        if (timer <= 0f || Mathf.Abs(player.Motor.Velocity.x) < .5f)
             player.StateMachine.ChangeState(player.Idle);
     }
 }

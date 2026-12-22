@@ -20,6 +20,9 @@ public class FallState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
+
         ApplyAirControl();
 
         if (player.InputReader.HasBufferedJump && player.CanCoyoteJump)

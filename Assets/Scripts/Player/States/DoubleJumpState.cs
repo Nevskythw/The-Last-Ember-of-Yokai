@@ -21,6 +21,8 @@ public class DoubleJumpState : PlayerState
 
     public override void Tick()
     {
+        if (TryStartAttack())
+            return;
         if (TryStartAirDash())
             return;
 

@@ -44,7 +44,7 @@ public class RunState : PlayerState
         if (dir != player.Motor.Facing && Mathf.Abs(player.Motor.Velocity.x) > player.Config.turnMinSpeed)
         {
             player.Turn.Setup(TurnKind.Run, dir);
-            player.StateMachine.ChangeState(player.Run);
+            player.StateMachine.ChangeState(player.Turn);
             return;
         }
 
