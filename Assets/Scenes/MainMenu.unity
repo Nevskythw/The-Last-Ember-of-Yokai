@@ -4647,7 +4647,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4638717301072175078, guid: 0a6c46d61160c834b91f9e179ae4be8b, type: 3}
       propertyPath: m_text
-      value: Audio
+      value: Menu Style
       objectReference: {fileID: 0}
     - target: {fileID: 6642829912711643608, guid: 0a6c46d61160c834b91f9e179ae4be8b, type: 3}
       propertyPath: m_Name
@@ -5441,7 +5441,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4638717301072175078, guid: 0a6c46d61160c834b91f9e179ae4be8b, type: 3}
       propertyPath: m_text
-      value: Game
+      value: Credits
       objectReference: {fileID: 0}
     - target: {fileID: 6642829912711643608, guid: 0a6c46d61160c834b91f9e179ae4be8b, type: 3}
       propertyPath: m_Name
