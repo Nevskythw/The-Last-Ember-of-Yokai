@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 
 public static class GameSettings
 {
@@ -41,6 +42,10 @@ public static class GameSettings
         VSync = PlayerPrefs.GetInt(VSyncKey, QualitySettings.vSyncCount > 0 ? 1 : 0) == 1;
         FrameCap = PlayerPrefs.GetInt(FrameCapKey, -1);
         ApplyVideo();
+
+        string bindings = PlayerPrefs.GetString("Bindings", "");
+        if (!string.IsNullOrEmpty(bindings) && InputSystem.actions != null)
+            InputSystem.actions.LoadBindingOverridesFromJson(bindings);
     }
 
     public static void SetMasterVolume(float value)

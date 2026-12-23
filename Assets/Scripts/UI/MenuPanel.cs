@@ -10,6 +10,8 @@ public class MenuPanel : MonoBehaviour
 
     private CanvasGroup group;
 
+    public void SetFirstSelected(GameObject go) => firstSelected = go;
+
     private void OnEnable()
     {
         if (group == null && !TryGetComponent(out group))

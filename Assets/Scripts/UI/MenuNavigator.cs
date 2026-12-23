@@ -51,7 +51,7 @@ public class MenuNavigator : MonoBehaviour
 
     private void Update()
     {
-        if (busy)
+        if (busy || RebindRow.IsRebinding)
             return;
 
         if (CancelPressed())
