@@ -8,7 +8,6 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
-    [SerializeField] private Toggle fullscreenToggle;
 
     private float lastTickTime;
 
@@ -17,9 +16,6 @@ public class SettingsMenu : MonoBehaviour
         masterSlider.onValueChanged.AddListener(GameSettings.SetMasterVolume);
         musicSlider.onValueChanged.AddListener(GameSettings.SetMusicVolume);
         sfxSlider.onValueChanged.AddListener(OnSfxChanged);
-
-        if (fullscreenToggle != null)
-            fullscreenToggle.onValueChanged.AddListener(GameSettings.SetFullscreen);
     }
 
     private void OnEnable()
@@ -27,9 +23,6 @@ public class SettingsMenu : MonoBehaviour
         masterSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
         musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
         sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
-
-        if (fullscreenToggle != null)
-            fullscreenToggle.SetIsOnWithoutNotify(GameSettings.Fullscreen);
     }
 
     private void OnDisable()

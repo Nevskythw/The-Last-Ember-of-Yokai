@@ -3,17 +3,28 @@ using UnityEngine.Audio;
 
 public static class GameSettings
 {
+    // Audio
     private const string MasterKey = "MasterVolume";
     private const string MusicKey = "MusicVolume";
     private const string SfxKey = "SFXVolume";
-    private const string FullscreenKey = "Fullscreen";
 
     private static AudioMixer mixer;
 
     public static float MasterVolume { get; private set; } = 1f;
     public static float MusicVolume { get; private set; } = 1f;
     public static float SfxVolume { get; private set; } = 1f;
-    public static bool Fullscreen { get; private set; } = true;
+
+    // Video
+    private const string DisplayKey = "DisplayMode";
+    private const string ResXKey = "ResX";
+    private const string ResYKey = "ResY";
+    private const string VSyncKey = "VSync";
+    private const string FrameCapKey = "FrameCap";
+
+    public static FullScreenMode DisplayMode { get; private set; } = FullScreenMode.FullScreenWindow;
+    public static Vector2Int Resolution { get; private set; }
+    public static bool VSync { get; private set; }
+    public static int FrameCap { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
@@ -23,10 +34,13 @@ public static class GameSettings
         MasterVolume = PlayerPrefs.GetFloat(MasterKey, 1f);
         MusicVolume = PlayerPrefs.GetFloat(MusicKey, 1f);
         SfxVolume = PlayerPrefs.GetFloat(SfxKey, 1f);
-        Fullscreen = PlayerPrefs.GetInt(FullscreenKey, Screen.fullScreen ? 1 : 0) == 1;
-
         ApplyAudio();
-        Screen.fullScreen = Fullscreen;
+
+        DisplayMode = (FullScreenMode)PlayerPrefs.GetInt(DisplayKey, (int)Screen.fullScreenMode);
+        Resolution = new Vector2Int(PlayerPrefs.GetInt(ResXKey, Screen.width), PlayerPrefs.GetInt(ResYKey, Screen.height));
+        VSync = PlayerPrefs.GetInt(VSyncKey, QualitySettings.vSyncCount > 0 ? 1 : 0) == 1;
+        FrameCap = PlayerPrefs.GetInt(FrameCapKey, -1);
+        ApplyVideo();
     }
 
     public static void SetMasterVolume(float value)
@@ -50,11 +64,33 @@ public static class GameSettings
         ApplyAudio();
     }
 
-    public static void SetFullscreen(bool value)
+    public static void SetDisplayMode(FullScreenMode mode)
     {
-        Fullscreen = value;
-        PlayerPrefs.SetInt(FullscreenKey, value ? 1 : 0);
-        Screen.fullScreen = value;
+        DisplayMode = mode;
+        PlayerPrefs.SetInt(DisplayKey, (int)mode);
+        ApplyVideo();
+    }
+
+    public static void SetResolution(int width, int height)
+    {
+        Resolution = new Vector2Int(width, height);
+        PlayerPrefs.SetInt(ResXKey, width);
+        PlayerPrefs.SetInt(ResYKey, height);
+        ApplyVideo();
+    }
+
+    public static void SetVSync(bool on)
+    {
+        VSync = on;
+        PlayerPrefs.SetInt(VSyncKey, on ? 1 : 0);
+        ApplyVideo();
+    }
+
+    public static void SetFrameCap(int cap)
+    {
+        FrameCap = cap;
+        PlayerPrefs.SetInt(FrameCapKey, cap);
+        ApplyVideo();
     }
 
     private static void ApplyAudio()
@@ -65,6 +101,13 @@ public static class GameSettings
         mixer.SetFloat("MasterVolume", ToDecibels(MasterVolume));
         mixer.SetFloat("MusicVolume", ToDecibels(MusicVolume));
         mixer.SetFloat("SFXVolume", ToDecibels(SfxVolume));
+    }
+
+    private static void ApplyVideo()
+    {
+        Screen.SetResolution(Resolution.x, Resolution.y, DisplayMode);
+        QualitySettings.vSyncCount = VSync ? 1 : 0;
+        Application.targetFrameRate = FrameCap;
     }
 
     private static float ToDecibels(float value)
