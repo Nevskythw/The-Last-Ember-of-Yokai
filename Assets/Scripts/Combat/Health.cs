@@ -21,6 +21,12 @@ public class Health : MonoBehaviour, IDamageable
         Current = maxHealth;
     }
 
+    public void SetHealth(int current, int max)
+    {
+        maxHealth = max;
+        Current = Mathf.Clamp(current, 1, max);
+    }
+
     public void TakeDamage(int amount, Vector2 hitSource)
     {
         if (IsDead || IsInvulnerable)

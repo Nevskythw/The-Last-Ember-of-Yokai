@@ -17,6 +17,9 @@ public class PlayerController : MonoBehaviour
     public Health Health { get; private set; }
     public Vector2 LastHitSource { get; private set; }
 
+    public Vector3 RespawnPoint => respawnPosition;
+    public void SetRespawnPoint(Vector3 point) => respawnPosition = point;
+
     public event System.Action Respawned;
 
     public IdleState Idle { get; private set; }
