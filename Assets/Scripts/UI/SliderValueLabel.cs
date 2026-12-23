@@ -9,6 +9,8 @@ public class SliderValueLabel : MonoBehaviour
 
     private void Update()
     {
+        if (slider == null || label == null)
+            return;
         label.text = Mathf.RoundToInt(slider.value * 100f) + "%";
     }
 }
