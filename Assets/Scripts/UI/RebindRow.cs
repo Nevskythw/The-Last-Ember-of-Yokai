@@ -32,7 +32,7 @@ public class RebindRow : MonoBehaviour
     {
         { "Button South", "A" },{ "Button East", "B" },{ "Button West", "X" },{ "Button North", "Y" },
         { "Left Shoulder", "LB" },{ "Right Shoulder", "RB" },
-        { "Left Trigger", "LT" },{ "Right Trigger", "LT" },
+        { "Left Trigger", "LT" },{ "Right Trigger", "RT" },
         { "Left Stick Press", "L3" },{ "Right Stick Press", "R3" },
         { "Select", "Back" },{ "Back", "Back" }
     };
@@ -207,7 +207,7 @@ public class RebindRow : MonoBehaviour
 
     public static bool HasGroup(string groups, string group)
     {
-        foreach (string g in group.Split(';'))
+        foreach (string g in groups.Split(';'))
         {
             if (g == group)
                 return true;
