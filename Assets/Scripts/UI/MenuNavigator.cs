@@ -9,8 +9,8 @@ using UnityEngine.SceneManagement;
 public class MenuNavigator : MonoBehaviour
 {
     [SerializeField] private MenuPanel rootPanel;
-    [SerializeField] private MenuPanel[] allPanels;
     [SerializeField] private UnityEvent onBackFromRoot;
+    private MenuPanel[] allPanels;
 
     [Header("Fade")]
     [SerializeField] private CanvasGroup fade;
@@ -24,8 +24,13 @@ public class MenuNavigator : MonoBehaviour
     private InputAction navigateAction;
     private InputAction submitAction;
 
+    [SerializeField] private bool fadeInOnStart = true;
+    public bool AtRoot => stack.Count <= 1;
+
     private void Awake()
     {
+        allPanels = FindObjectsByType<MenuPanel>(FindObjectsInactive.Include);
+
         var actions = InputSystem.actions;
         cancelAction = actions.FindAction("UI/Cancel", true);
         navigateAction = actions.FindAction("UI/Navigate", true);
@@ -36,7 +41,12 @@ public class MenuNavigator : MonoBehaviour
     {
         OpenRoot();
         if (fade != null)
-            StartCoroutine(Fade(1f, 0f));
+        {
+            if (fadeInOnStart)
+                StartCoroutine(Fade(1f, 0f));
+            else
+                fade.alpha = 0f;
+        }
     }
 
     private void Update()
