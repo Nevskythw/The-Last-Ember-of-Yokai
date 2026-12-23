@@ -40,6 +40,9 @@ public class GameSession : MonoBehaviour
         if (data == null)
             return;
 
+        // TEMPORARY: acts like a checkpoint until real ones exist
+        player.SetRespawnPoint(player.transform.position);
+
         data.sceneName = SceneManager.GetActiveScene().name;
         data.health = player.Health.Current;
         data.maxHealth = player.Health.Max;

@@ -47,10 +47,10 @@ public class SelectProfileMenu : MonoBehaviour
             SaveData data = exists ? SaveManager.Load(i) : null;
 
             ui.title.text = exists ? "Profile " + (i + 1) : "New Game";
-            ui.info.text = !exists ? "Empty SLot" : data == null ? "Save could not be read" : Describe(data);
+            ui.info.text = !exists ? "Empty Slot" : data == null ? "Save could not be read" : Describe(data);
 
             ui.revert.gameObject.SetActive(exists && SaveManager.HasBackup(i));
-            ui.revert.gameObject.SetActive(exists);
+            ui.delete.gameObject.SetActive(exists);
         }
     }
 
@@ -77,7 +77,7 @@ public class SelectProfileMenu : MonoBehaviour
 
     private void OnRevert(int slot)
     {
-        confirm.Show("Revert Profile " + (slot + 1) + "to its previous save?", () => SaveManager.Revert(slot));
+        confirm.Show("Revert Profile " + (slot + 1) + " to its previous save?", () => SaveManager.Revert(slot));
         navigator.Open(confirmPanel);
     }
 
