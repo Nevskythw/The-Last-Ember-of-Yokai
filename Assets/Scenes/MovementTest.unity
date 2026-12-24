@@ -3787,7 +3787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a212d6b49541b348b9aca8902c5de3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 5
   invulnerabilityTime: 1
 --- !u!114 &847180387
 MonoBehaviour:
