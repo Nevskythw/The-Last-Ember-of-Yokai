@@ -160,6 +160,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnDied()
     {
+        if (SaveManager.Current != null)
+            SaveManager.Current.deaths++;
         StateMachine.ChangeState(Dead);
     }
 

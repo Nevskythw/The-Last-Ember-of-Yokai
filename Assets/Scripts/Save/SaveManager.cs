@@ -14,6 +14,7 @@ public class SaveData
     public float respawnY;
     public int health = 5;
     public int maxHealth = 5;
+    public int deaths;
 }
 
 public static class SaveManager

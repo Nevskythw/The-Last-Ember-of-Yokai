@@ -32,6 +32,23 @@ public class GameSession : MonoBehaviour
         // TEMPORARY test key until checkpoints exist
         if (Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame)
             SaveNow();
+
+        // TEMPORARY: F6 unlocks the next locked achievement, F7 resets them all
+        if (Keyboard.current != null && AchievementManager.Database != null)
+        {
+            if (Keyboard.current.f6Key.wasPressedThisFrame)
+            {
+                foreach (var a in AchievementManager.Database.achievements)
+                {
+                    if (AchievementManager.IsUnlocked(a.id))
+                        continue;
+                    AchievementManager.Unlock(a.id);
+                    break;
+                }
+            }
+            if (Keyboard.current.f7Key.wasPressedThisFrame)
+                AchievementManager.ResetAll();
+        }
     }
 
     public void SaveNow()

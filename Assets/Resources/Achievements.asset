@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 615f5c8a6c05e1040835487d4eb9b0d6, type: 3}
+  m_Name: Achievements
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementDatabase
+  achievements:
+  - id: first_steps
+    title: First Steps Into the Dark
+    description: Leave the starting area and enter the world below.
+    icon: {fileID: -901120361846346319, guid: aa934018f157b4741b4b3f2511ae4055, type: 3}
+    hidden: 0
+  - id: twice_as_high
+    title: Twice as High
+    description: Obtain the double jump.
+    icon: {fileID: 7820936248257295945, guid: e168dada1bf881544b92f7564b3814f9, type: 3}
+    hidden: 0
+  - id: blink_and_gone
+    title: Blink and Gone
+    description: Acquire the air dash.
+    icon: {fileID: 5463372984090501124, guid: 3a0bf00ce99e31a42a73df39eb00f664, type: 3}
+    hidden: 0
+  - id: every_nook
+    title: Every Nook and Cranny
+    description: Reveal the entire map.
+    icon: {fileID: -4850083590519221021, guid: 005f55e2e9cc3da4290e0490fbb29dc6, type: 3}
+    hidden: 0
+  - id: behind_the_curtain
+    title: Behind the Curtain
+    description: Discover a secret room hidden behind a false wall.
+    icon: {fileID: 4082809853584436949, guid: 5a9994303723b6c41b45bbaa9a682312, type: 3}
+    hidden: 1
+  - id: gatekeeper_falls
+    title: The Gatekeeper Falls
+    description: Defeat your first major boss.
+    icon: {fileID: -22417592259214250, guid: d9937f43d63815847b2bba2942cd294d, type: 3}
+    hidden: 0
+  - id: untouchable
+    title: Untouchable
+    description: Defeat any boss without taking damage.
+    icon: {fileID: -8717671462791477821, guid: 9af611d6bcfa66f4490ce0956d4891d2, type: 3}
+    hidden: 0
+  - id: by_a_thread
+    title: By a Thread
+    description: Win a boss fight with only one point of health left.
+    icon: {fileID: -8565712348634001933, guid: 80c9d6d6d8b91984d8a84f3f493cefd8, type: 3}
+    hidden: 0
+  - id: field_researcher
+    title: Field Researcher
+    description: Record every creature in your journal.
+    icon: {fileID: 1284322466448431775, guid: 9fa7ac7aa774f34419222ed8b88ba004, type: 3}
+    hidden: 0
+  - id: swift_descent
+    title: Swift Descent
+    description: Finish the game in under five hours.
+    icon: {fileID: -8622843615602203290, guid: 6e79f2b591063b44fa04a0140ba0bad2, type: 3}
+    hidden: 0
+  - id: no_second_chances
+    title: No Second Chances
+    description: Complete the game without dying once.
+    icon: {fileID: 6009604856206291504, guid: 9e167c285b29fd443997b748311fd80a, type: 3}
+    hidden: 0

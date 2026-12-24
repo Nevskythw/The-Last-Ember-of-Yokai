@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 83c4b6f22fb96874eaa56dc1dc54213a
+guid: 5a9994303723b6c41b45bbaa9a682312
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4451565490428153869
-    second: button_2_red_0
+      213: 4082809853584436949
+    second: Achievement5_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: button_2_red_0
+      name: Achievement5_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 102
-        height: 28
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3ff64a895ccd832c0800000000000000
-      internalID: -4451565490428153869
+      spriteID: 5de6d502eed09a830800000000000000
+      internalID: 4082809853584436949
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      button_2_red_0: -4451565490428153869
+      Achievement5_0: 4082809853584436949
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
