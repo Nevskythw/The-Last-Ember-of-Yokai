@@ -45,6 +45,7 @@ public class VideoMenu : MonoBehaviour
 
     private void OnEnable()
     {
+        Localization.Changed += RefreshAll;
         displayRow.slider.SetValueWithoutNotify(System.Array.IndexOf(DisplayModes, GameSettings.DisplayMode));
         resolutionRow.slider.SetValueWithoutNotify(ClosestResolutionIndex());
         vsyncRow.slider.SetValueWithoutNotify(GameSettings.VSync ? 0 : 1);
@@ -54,6 +55,7 @@ public class VideoMenu : MonoBehaviour
 
     private void OnDisable()
     {
+        Localization.Changed -= RefreshAll;
         PlayerPrefs.Save();
     }
 
@@ -72,15 +74,15 @@ public class VideoMenu : MonoBehaviour
 
     private void RefreshAll()
     {
-        SetText(displayRow, DisplayNames[Index(displayRow)]);
+        SetText(displayRow, Localization.T(DisplayNames[Index(displayRow)]));
 
         Vector2Int res = resolutions[Index(resolutionRow)];
         SetText(resolutionRow, res.x + " x " + res.y);
 
-        SetText(vsyncRow, OnOff[Index(vsyncRow)]);
+        SetText(vsyncRow, Localization.T(OnOff[Index(vsyncRow)]));
 
         int cap = FrameCaps[Index(frameRow)];
-        SetText(frameRow, cap < 0 ? "Unlimited" : cap + " FPS");
+        SetText(frameRow, cap < 0 ? Localization.T("Unlimited") : string.Format(Localization.T("{0} FPS"), cap));
 
         // the frame cap only matters when VSync is off
         bool capUsable = !GameSettings.VSync;

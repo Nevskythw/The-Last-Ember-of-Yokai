@@ -28,8 +28,8 @@ public class AchievementRow : MonoBehaviour
         bool unlocked = AchievementManager.IsUnlocked(data.id);
         bool secret = data.hidden && !unlocked;
 
-        title.text = secret ? "???" : data.title;
-        description.text = secret ? "Hidden achievement" : data.description;
+        title.text = secret ? "???" : Localization.T(data.title);
+        description.text = secret ? Localization.T("Hidden achievement") : Localization.T(data.description);
         description.color = unlocked ? UnlockedColor : LockedColor;
 
         icon.sprite = data.icon;

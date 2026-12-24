@@ -34,6 +34,9 @@ public class AchievementToast : MonoBehaviour
 
     private void Enqueue(AchievementData data)
     {
+        if (!GameSettings.ShowAchievementPopups)
+            return;
+
         queue.Enqueue(data);
         if (!showing)
             StartCoroutine(Run());
@@ -47,7 +50,7 @@ public class AchievementToast : MonoBehaviour
             var data = queue.Dequeue();
             icon.sprite = data.icon;
             icon.enabled = data.icon != null;
-            titleText.text = data.title;
+            titleText.text = Localization.T(data.title);
 
             if (audioSource != null && unlockSound != null)
                 audioSource.PlayOneShot(unlockSound);

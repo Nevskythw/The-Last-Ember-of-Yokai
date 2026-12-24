@@ -129,7 +129,7 @@ public class RebindRow : MonoBehaviour
         IsRebinding = true;
         if (EventSystem.current != null)
             EventSystem.current.sendNavigationEvents = false;
-        valueText.text = gamepad ? "Press a button..." : "Press a key...";
+        valueText.text = gamepad ? Localization.T("Press a button...") : Localization.T("Press a key...");
 
         string oldPath = action.bindings[bindingIndex].effectivePath;
 

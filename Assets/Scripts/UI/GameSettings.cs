@@ -29,6 +29,20 @@ public static class GameSettings
     public static bool VSync { get; private set; }
     public static int FrameCap { get; private set; }
 
+    // Game
+    private const string LanguageKey = "Language";
+    private const string ShakeKey = "CameraShake";
+    private const string HudKey = "HudSize";
+    private const string PopupKey = "ShowAchievements";
+
+    public static int Language { get; private set; }
+    public static bool CameraShake { get; private set; } = true;
+    public static int HudSize { get; private set; } = 1; // 0 small, 1 normal, 2 large
+    public static bool ShowAchievementPopups { get; private set; } = true;
+    public static float HudScale => HudSize == 0 ? .8f : (HudSize == 2 ? 1.25f : 1f);
+
+    public static event System.Action Changed;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
     {
@@ -49,6 +63,13 @@ public static class GameSettings
         string bindings = PlayerPrefs.GetString("Bindings", "");
         if (!string.IsNullOrEmpty(bindings) && InputSystem.actions != null)
             InputSystem.actions.LoadBindingOverridesFromJson(bindings);
+
+        Language = PlayerPrefs.GetInt(LanguageKey, 0);
+        CameraShake = PlayerPrefs.GetInt(ShakeKey, 0) == 1;
+        HudSize = PlayerPrefs.GetInt(HudKey, 1);
+        ShowAchievementPopups = PlayerPrefs.GetInt(PopupKey, 1) == 1;
+        Localization.SetLanguage(Language);
+        Changed?.Invoke();
     }
 
     public static void SetMasterVolume(float value)
@@ -106,6 +127,34 @@ public static class GameSettings
         FrameCap = cap;
         PlayerPrefs.SetInt(FrameCapKey, cap);
         ApplyVideo();
+    }
+
+    public static void SetLanguage(int index)
+    {
+        Language = index;
+        PlayerPrefs.SetInt(LanguageKey, index);
+        Localization.SetLanguage(index);
+    }
+
+    public static void SetCameraShake(bool on)
+    {
+        CameraShake = on;
+        PlayerPrefs.SetInt(ShakeKey, on ? 1 : 0);
+        Changed?.Invoke();
+    }
+
+    public static void SetHudSize(int size)
+    {
+        HudSize = size;
+        PlayerPrefs.SetInt(HudKey, size);
+        Changed?.Invoke();
+    }
+
+    public static void SetShowAchievementPopups(bool on)
+    {
+        ShowAchievementPopups = on;
+        PlayerPrefs.SetInt(PopupKey, on ? 1 : 0);
+        Changed?.Invoke();
     }
 
     private static void ApplyAudio()

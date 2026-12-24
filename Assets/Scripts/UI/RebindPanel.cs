@@ -34,7 +34,7 @@ public class RebindPanel : MonoBehaviour
         foreach (var e in entries)
         {
             var row = Instantiate(rowPrefab, content);
-            row.Init(e.label, e.action, e.part, gamepad);
+            row.Init(Localization.T(e.label), e.action, e.part, gamepad);
 
             if (first == null && row.gameObject.activeSelf)
                 first = row.Button.gameObject;

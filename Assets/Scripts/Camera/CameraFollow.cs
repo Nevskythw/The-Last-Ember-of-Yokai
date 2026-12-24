@@ -69,6 +69,9 @@ public class CameraFollow : MonoBehaviour
 
     public void Shake(float magnitude, float duration)
     {
+        if (!GameSettings.CameraShake)
+            return;
+
         shakeMagnitude = magnitude;
         shakeDuration = duration;
         shakeTimeLeft = duration;

@@ -22,6 +22,8 @@ public class SelectProfileMenu : MonoBehaviour
     [SerializeField] private MenuPanel confirmPanel;
     [SerializeField] private string newGameScene = "MovementTest";
 
+    private bool refreshPending;
+
     private void Awake()
     {
         for (int i = 0; i < slots.Length; i++)
@@ -35,6 +37,14 @@ public class SelectProfileMenu : MonoBehaviour
 
     private void OnEnable()
     {
+        refreshPending = true;
+    }
+
+    private void LateUpdate()
+    {
+        if (!refreshPending)
+            return;
+        refreshPending = false;
         Refresh();
     }
 
@@ -46,8 +56,8 @@ public class SelectProfileMenu : MonoBehaviour
             bool exists = SaveManager.Exists(i);
             SaveData data = exists ? SaveManager.Load(i) : null;
 
-            ui.title.text = exists ? "Profile " + (i + 1) : "New Game";
-            ui.info.text = !exists ? "Empty Slot" : data == null ? "Save could not be read" : Describe(data);
+            ui.title.text = exists ? string.Format(Localization.T("Profile {0}"), i + 1) : Localization.T("New Game");
+            ui.info.text = !exists ? Localization.T("Empty slot") : data == null ? Localization.T("Save could not be read") : Describe(data);
 
             ui.revert.gameObject.SetActive(exists && SaveManager.HasBackup(i));
             ui.delete.gameObject.SetActive(exists);
@@ -71,13 +81,13 @@ public class SelectProfileMenu : MonoBehaviour
 
     private void OnDelete(int slot)
     {
-        confirm.Show("Delete Profile " + (slot + 1) + "?\nThis cannot be undone.", () => SaveManager.Delete(slot));
+        confirm.Show(string.Format(Localization.T("Delete Profile {0}?\nThis cannot be undone."), slot + 1), () => SaveManager.Delete(slot));
         navigator.Open(confirmPanel);
     }
 
     private void OnRevert(int slot)
     {
-        confirm.Show("Revert Profile " + (slot + 1) + " to its previous save?", () => SaveManager.Revert(slot));
+        confirm.Show(string.Format(Localization.T("Revert Profile {0} to its previous save?"), slot + 1), () => SaveManager.Revert(slot));
         navigator.Open(confirmPanel);
     }
 
@@ -89,6 +99,6 @@ public class SelectProfileMenu : MonoBehaviour
         string date = "";
         if (DateTime.TryParse(d.savedAtUtc, null, DateTimeStyles.RoundtripKind, out var saved)) date = saved.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
 
-        return "Play time " + time + "     Health " + d.health + "/" + d.maxHealth + "     " + date;
+        return Localization.T("Play time") + " " + time + "     " + Localization.T("Health") + " " + d.health + "/" + d.maxHealth + "     " + date;
     }
 }

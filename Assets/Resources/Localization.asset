@@ -1,0 +1,415 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f522412f6123ed4c9adc81d77e17ab6, type: 3}
+  m_Name: Localization
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationTable
+  csv: {fileID: 4900000, guid: cd35ee53320306c4baa3d305818217a4, type: 3}
+  languages:
+  - English
+  - "Portugu\xEAs"
+  rows:
+  - key: The Last Ember of Yokai
+    texts:
+    - The Last Ember of Yokai
+    - 
+  - key: Start Game
+    texts:
+    - Start Game
+    - 
+  - key: Options
+    texts:
+    - Options
+    - 
+  - key: Achievements
+    texts:
+    - Achievements
+    - 
+  - key: Extras
+    texts:
+    - Extras
+    - 
+  - key: Quit Game
+    texts:
+    - Quit Game
+    - 
+  - key: Game
+    texts:
+    - Game
+    - 
+  - key: Audio
+    texts:
+    - Audio
+    - 
+  - key: Video
+    texts:
+    - Video
+    - 
+  - key: Controller
+    texts:
+    - Controller
+    - 
+  - key: Keyboard
+    texts:
+    - Keyboard
+    - 
+  - key: Back
+    texts:
+    - Back
+    - 
+  - key: Credits
+    texts:
+    - Credits
+    - 
+  - key: Menu Style
+    texts:
+    - Menu Style
+    - 
+  - key: Coming soon
+    texts:
+    - Coming soon
+    - 
+  - key: Select Profile
+    texts:
+    - Select Profile
+    - 
+  - key: New Game
+    texts:
+    - New Game
+    - 
+  - key: Empty slot
+    texts:
+    - Empty slot
+    - 
+  - key: Save could not be read
+    texts:
+    - Save could not be read
+    - 
+  - key: Profile {0}
+    texts:
+    - Profile {0}
+    - 
+  - key: Play time
+    texts:
+    - Play time
+    - 
+  - key: Health
+    texts:
+    - Health
+    - 
+  - key: Revert
+    texts:
+    - Revert
+    - 
+  - key: Delete
+    texts:
+    - Delete
+    - 
+  - key: Yes
+    texts:
+    - Yes
+    - 
+  - key: No
+    texts:
+    - No
+    - 
+  - key: 'Delete Profile {0}?
+
+      This cannot be undone.'
+    texts:
+    - 'Delete Profile {0}?
+
+      This cannot be undone.'
+    - 
+  - key: Revert Profile {0} to its previous save?
+    texts:
+    - Revert Profile {0} to its previous save?
+    - 
+  - key: Continue
+    texts:
+    - Continue
+    - 
+  - key: Quit To Menu
+    texts:
+    - Quit To Menu
+    - 
+  - key: Master Volume
+    texts:
+    - Master Volume
+    - 
+  - key: Music Volume
+    texts:
+    - Music Volume
+    - 
+  - key: SFX Volume
+    texts:
+    - SFX Volume
+    - 
+  - key: UI Volume
+    texts:
+    - UI Volume
+    - 
+  - key: Display Mode
+    texts:
+    - Display Mode
+    - 
+  - key: Resolution
+    texts:
+    - Resolution
+    - 
+  - key: VSync
+    texts:
+    - VSync
+    - 
+  - key: Frame Rate
+    texts:
+    - Frame Rate
+    - 
+  - key: Fullscreen
+    texts:
+    - Fullscreen
+    - 
+  - key: Borderless
+    texts:
+    - Borderless
+    - 
+  - key: Windowed
+    texts:
+    - Windowed
+    - 
+  - key: On
+    texts:
+    - On
+    - 
+  - key: Off
+    texts:
+    - Off
+    - 
+  - key: Unlimited
+    texts:
+    - Unlimited
+    - 
+  - key: '{0} FPS'
+    texts:
+    - '{0} FPS'
+    - 
+  - key: Language
+    texts:
+    - Language
+    - 
+  - key: Camera Shake
+    texts:
+    - Camera Shake
+    - 
+  - key: HUD Appearance
+    texts:
+    - HUD Appearance
+    - 
+  - key: Show Achievements
+    texts:
+    - Show Achievements
+    - 
+  - key: Small
+    texts:
+    - Small
+    - 
+  - key: Normal
+    texts:
+    - Normal
+    - 
+  - key: Large
+    texts:
+    - Large
+    - 
+  - key: Reset to Default
+    texts:
+    - Reset to Default
+    - 
+  - key: Press a key...
+    texts:
+    - Press a key...
+    - 
+  - key: Press a button...
+    texts:
+    - Press a button...
+    - 
+  - key: Move Up
+    texts:
+    - Move Up
+    - 
+  - key: Move Down
+    texts:
+    - Move Down
+    - 
+  - key: Move Left
+    texts:
+    - Move Left
+    - 
+  - key: Move Right
+    texts:
+    - Move Right
+    - 
+  - key: Jump
+    texts:
+    - Jump
+    - 
+  - key: Attack
+    texts:
+    - Attack
+    - 
+  - key: Sprint / Dash
+    texts:
+    - Sprint / Dash
+    - 
+  - key: Bind
+    texts:
+    - Bind
+    - 
+  - key: Needolin
+    texts:
+    - Needolin
+    - 
+  - key: Skill
+    texts:
+    - Skill
+    - 
+  - key: Harpoon
+    texts:
+    - Harpoon
+    - 
+  - key: Quick Map
+    texts:
+    - Quick Map
+    - 
+  - key: Map
+    texts:
+    - Map
+    - 
+  - key: Inventory
+    texts:
+    - Inventory
+    - 
+  - key: Crest
+    texts:
+    - Crest
+    - 
+  - key: Journal
+    texts:
+    - Journal
+    - 
+  - key: Task
+    texts:
+    - Task
+    - 
+  - key: Challenge
+    texts:
+    - Challenge
+    - 
+  - key: Pause
+    texts:
+    - Pause
+    - 
+  - key: Achievement Unlocked
+    texts:
+    - Achievement Unlocked
+    - 
+  - key: Hidden achievement
+    texts:
+    - Hidden achievement
+    - 
+  - key: First Steps Into the Dark
+    texts:
+    - First Steps Into the Dark
+    - 
+  - key: Leave the starting area and enter the world below.
+    texts:
+    - Leave the starting area and enter the world below.
+    - 
+  - key: Twice as High
+    texts:
+    - Twice as High
+    - 
+  - key: Obtain the double jump.
+    texts:
+    - Obtain the double jump.
+    - 
+  - key: Blink and Gone
+    texts:
+    - Blink and Gone
+    - 
+  - key: Acquire the air dash.
+    texts:
+    - Acquire the air dash.
+    - 
+  - key: Every Nook and Cranny
+    texts:
+    - Every Nook and Cranny
+    - 
+  - key: Reveal the entire map.
+    texts:
+    - Reveal the entire map.
+    - 
+  - key: Behind the Curtain
+    texts:
+    - Behind the Curtain
+    - 
+  - key: Discover a secret room hidden behind a false wall.
+    texts:
+    - Discover a secret room hidden behind a false wall.
+    - 
+  - key: The Gatekeeper Falls
+    texts:
+    - The Gatekeeper Falls
+    - 
+  - key: Defeat your first major boss.
+    texts:
+    - Defeat your first major boss.
+    - 
+  - key: Untouchable
+    texts:
+    - Untouchable
+    - 
+  - key: Defeat any boss without taking damage.
+    texts:
+    - Defeat any boss without taking damage.
+    - 
+  - key: By a Thread
+    texts:
+    - By a Thread
+    - 
+  - key: Win a boss fight with only one point of health left.
+    texts:
+    - Win a boss fight with only one point of health left.
+    - 
+  - key: Field Researcher
+    texts:
+    - Field Researcher
+    - 
+  - key: Record every creature in your journal.
+    texts:
+    - Record every creature in your journal.
+    - 
+  - key: Swift Descent
+    texts:
+    - Swift Descent
+    - 
+  - key: Finish the game in under five hours.
+    texts:
+    - Finish the game in under five hours.
+    - 
+  - key: No Second Chances
+    texts:
+    - No Second Chances
+    - 
+  - key: Complete the game without dying once.
+    texts:
+    - Complete the game without dying once.
+    - 
