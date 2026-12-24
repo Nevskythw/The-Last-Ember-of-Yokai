@@ -62,7 +62,7 @@ public class GameOptionsMenu : MonoBehaviour
     {
         SetText(languageRow, Localization.Languages[Mathf.Clamp(Index(languageRow), 0, Localization.Languages.Length - 1)]);
         SetText(shakeRow, Localization.T(OnOff[Index(shakeRow)]));
-        SetText(hudRow, Localization.T(OnOff[Index(hudRow)]));
+        SetText(hudRow, Localization.T(HudNames[Index(hudRow)]));
         SetText(achievementsRow, Localization.T(OnOff[Index(achievementsRow)]));
     }
 
