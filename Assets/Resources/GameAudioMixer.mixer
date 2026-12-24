@@ -47,6 +47,20 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!244 &-268296464129993286
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 910047642d0b88b498b839bbf32c1822
+  m_EffectName: Attenuation
+  m_MixLevel: 96f2eb1eeb132e64cab1c5cb6067237c
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!241 &24100000
 AudioMixerController:
   m_ObjectHideFlags: 0
@@ -69,11 +83,14 @@ AudioMixerController:
     name: MusicVolume
   - guid: 3416926c91cce6b489b7051a7c1faed4
     name: SFXVolume
+  - guid: 40d658586831800469dfa4d7fbb848e6
+    name: UIVolume
   m_AudioMixerGroupViews:
   - guids:
     - ae4191e2e004fd440b38d103b189b75e
     - 3de4ca0a5e6b7f341b309b4ac3fc173c
     - 479e760aa3e96cb448b94b8141d81664
+    - e743997ab24016349b732f206a55447c
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -89,6 +106,7 @@ AudioMixerGroupController:
   m_Children:
   - {fileID: 5658811272480502058}
   - {fileID: -5086969492144067789}
+  - {fileID: 4356396702217497029}
   m_Volume: 9c3b05d90bfaeb641a2a2c3a48318069
   m_Pitch: a4b67dce09b1e7248a8798335223bc76
   m_Send: 00000000000000000000000000000000
@@ -125,6 +143,25 @@ AudioMixerSnapshotController:
     9c3b05d90bfaeb641a2a2c3a48318069: 0
     bd42428de0e88db4f888a8552f26af59: 0
   m_TransitionOverrides: {}
+--- !u!243 &4356396702217497029
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: e743997ab24016349b732f206a55447c
+  m_Children: []
+  m_Volume: 40d658586831800469dfa4d7fbb848e6
+  m_Pitch: af6b915d8719c22468ba532e61c5977e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: -268296464129993286}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
 --- !u!243 &5658811272480502058
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

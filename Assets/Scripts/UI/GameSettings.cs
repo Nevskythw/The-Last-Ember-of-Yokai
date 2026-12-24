@@ -8,12 +8,14 @@ public static class GameSettings
     private const string MasterKey = "MasterVolume";
     private const string MusicKey = "MusicVolume";
     private const string SfxKey = "SFXVolume";
+    private const string UiKey = "UIVolume";
 
     private static AudioMixer mixer;
 
     public static float MasterVolume { get; private set; } = 1f;
     public static float MusicVolume { get; private set; } = 1f;
     public static float SfxVolume { get; private set; } = 1f;
+    public static float UiVolume { get; private set; } = 1f;
 
     // Video
     private const string DisplayKey = "DisplayMode";
@@ -35,6 +37,7 @@ public static class GameSettings
         MasterVolume = PlayerPrefs.GetFloat(MasterKey, 1f);
         MusicVolume = PlayerPrefs.GetFloat(MusicKey, 1f);
         SfxVolume = PlayerPrefs.GetFloat(SfxKey, 1f);
+        UiVolume = PlayerPrefs.GetFloat(UiKey, 1f);
         ApplyAudio();
 
         DisplayMode = (FullScreenMode)PlayerPrefs.GetInt(DisplayKey, (int)Screen.fullScreenMode);
@@ -57,15 +60,22 @@ public static class GameSettings
 
     public static void SetMusicVolume(float value)
     {
-        MasterVolume = Mathf.Clamp01(value);
+        MusicVolume = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(MusicKey, MusicVolume);
         ApplyAudio();
     }
 
     public static void SetSfxVolume(float value)
     {
-        MasterVolume = Mathf.Clamp01(value);
+        SfxVolume = Mathf.Clamp01(value);
         PlayerPrefs.SetFloat(SfxKey, SfxVolume);
+        ApplyAudio();
+    }
+
+    public static void SetUiVolume(float value)
+    {
+        UiVolume = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat(UiKey, UiVolume);
         ApplyAudio();
     }
 
@@ -106,6 +116,7 @@ public static class GameSettings
         mixer.SetFloat("MasterVolume", ToDecibels(MasterVolume));
         mixer.SetFloat("MusicVolume", ToDecibels(MusicVolume));
         mixer.SetFloat("SFXVolume", ToDecibels(SfxVolume));
+        mixer.SetFloat("UIVolume", ToDecibels(UiVolume));
     }
 
     private static void ApplyVideo()

@@ -8,14 +8,16 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider masterSlider;
     [SerializeField] private Slider musicSlider;
     [SerializeField] private Slider sfxSlider;
+    [SerializeField] private Slider uiSlider;
 
     private float lastTickTime;
 
     private void Awake()
     {
-        masterSlider.onValueChanged.AddListener(GameSettings.SetMasterVolume);
+        masterSlider.onValueChanged.AddListener(v => { GameSettings.SetMasterVolume(v); Tick(); });
         musicSlider.onValueChanged.AddListener(GameSettings.SetMusicVolume);
-        sfxSlider.onValueChanged.AddListener(OnSfxChanged);
+        sfxSlider.onValueChanged.AddListener(GameSettings.SetSfxVolume);
+        uiSlider.onValueChanged.AddListener(v => { GameSettings.SetUiVolume(v); Tick(); });
     }
 
     private void OnEnable()
@@ -23,6 +25,7 @@ public class SettingsMenu : MonoBehaviour
         masterSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
         musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
         sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
+        uiSlider.SetValueWithoutNotify(GameSettings.UiVolume);
     }
 
     private void OnDisable()
@@ -30,14 +33,11 @@ public class SettingsMenu : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    private void OnSfxChanged(float value)
+    private void Tick()
     {
-        GameSettings.SetSfxVolume(value);
-
-        if (Time.unscaledTime - lastTickTime > .08f)
-        {
-            lastTickTime = Time.unscaledTime;
-            MenuSounds.PlayMove();
-        }
+        if (Time.unscaledTime - lastTickTime < .08f)
+            return;
+        lastTickTime = Time.unscaledTime;
+        MenuSounds.PlayMove();
     }
 }

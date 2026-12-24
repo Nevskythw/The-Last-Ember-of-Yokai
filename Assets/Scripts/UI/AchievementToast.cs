@@ -11,6 +11,8 @@ public class AchievementToast : MonoBehaviour
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private float showTime = 3.5f;
     [SerializeField] private float fadeTime = .3f;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip unlockSound;
 
     private readonly Queue<AchievementData> queue = new Queue<AchievementData>();
     private bool showing;
@@ -46,6 +48,9 @@ public class AchievementToast : MonoBehaviour
             icon.sprite = data.icon;
             icon.enabled = data.icon != null;
             titleText.text = data.title;
+
+            if (audioSource != null && unlockSound != null)
+                audioSource.PlayOneShot(unlockSound);
 
             yield return Fade(0f, 1f);
             yield return new WaitForSecondsRealtime(showTime);

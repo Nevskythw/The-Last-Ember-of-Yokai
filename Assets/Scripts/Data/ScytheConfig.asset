@@ -15,7 +15,7 @@ MonoBehaviour:
   comboResetTime: 0.35
   pogoSpeed: 24
   slash1:
-    damage: 1
+    damage: 10
     windup: 0.06
     active: 0.08
     recovery: 0.14
@@ -23,7 +23,7 @@ MonoBehaviour:
     hitboxOffset: {x: 2.2, y: 1.5}
     lunge: 2
   slash2:
-    damage: 1
+    damage: 10
     windup: 0.05
     active: 0.08
     recovery: 0.14
@@ -31,7 +31,7 @@ MonoBehaviour:
     hitboxOffset: {x: 2.2, y: 1.5}
     lunge: 2
   slash3:
-    damage: 2
+    damage: 15
     windup: 0.14
     active: 0.1
     recovery: 0.3
@@ -39,7 +39,7 @@ MonoBehaviour:
     hitboxOffset: {x: 2.6, y: 1.6}
     lunge: 5
   upSlash:
-    damage: 1
+    damage: 10
     windup: 0.06
     active: 0.08
     recovery: 0.14
@@ -47,7 +47,7 @@ MonoBehaviour:
     hitboxOffset: {x: 0.3, y: 3.2}
     lunge: 0
   airSlash:
-    damage: 1
+    damage: 10
     windup: 0.06
     active: 0.08
     recovery: 0.14
@@ -55,7 +55,7 @@ MonoBehaviour:
     hitboxOffset: {x: 2.2, y: 1.5}
     lunge: 0
   airUpSlash:
-    damage: 1
+    damage: 10
     windup: 0.06
     active: 0.08
     recovery: 0.14
@@ -63,7 +63,7 @@ MonoBehaviour:
     hitboxOffset: {x: 0.3, y: 3.2}
     lunge: 0
   downSlash:
-    damage: 1
+    damage: 10
     windup: 0.05
     active: 0.08
     recovery: 0.14

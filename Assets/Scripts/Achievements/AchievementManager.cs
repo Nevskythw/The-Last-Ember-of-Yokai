@@ -93,7 +93,7 @@ public static class AchievementManager
             Unlock("gatekeeper_falls");
         if (damageTaken == 0)
             Unlock("untouchable");
-        if (healthLeft == 1)
+        if (healthLeft <= 10)
             Unlock("by_a_thread");
     }
 
