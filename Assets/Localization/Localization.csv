@@ -1,99 +1,99 @@
-﻿English,Português
-The Last Ember of Yokai,
-Start Game,
-Options,
-Achievements,
-Extras,
-Quit Game,
-Game,
-Audio,
-Video,
-Controller,
-Keyboard,
-Back,
-Credits,
-Menu Style,
-Coming soon,
-Select Profile,
-New Game,
-Empty slot,
-Save could not be read,
-Profile {0},
-Play time,
-Health,
-Revert,
-Delete,
-Yes,
-No,
-Delete Profile {0}?\nThis cannot be undone.,
-Revert Profile {0} to its previous save?,
-Continue,
-Quit To Menu,
-Master Volume,
-Music Volume,
-SFX Volume,
-UI Volume,
-Display Mode,
-Resolution,
-VSync,
-Frame Rate,
-Fullscreen,
-Borderless,
-Windowed,
-On,
-Off,
-Unlimited,
-{0} FPS,
-Language,
-Camera Shake,
-HUD Appearance,
-Show Achievements,
-Small,
-Normal,
-Large,
-Reset to Default,
-Press a key...,
-Press a button...,
-Move Up,
-Move Down,
-Move Left,
-Move Right,
-Jump,
-Attack,
-Sprint / Dash,
-Bind,
-Needolin,
-Skill,
-Harpoon,
-Quick Map,
-Map,
-Inventory,
-Crest,
-Journal,
-Task,
-Challenge,
-Pause,
-Achievement Unlocked,
-Hidden achievement,
-First Steps Into the Dark,
-Leave the starting area and enter the world below.,
-Twice as High,
-Obtain the double jump.,
-Blink and Gone,
-Acquire the air dash.,
-Every Nook and Cranny,
-Reveal the entire map.,
-Behind the Curtain,
-Discover a secret room hidden behind a false wall.,
-The Gatekeeper Falls,
-Defeat your first major boss.,
-Untouchable,
-Defeat any boss without taking damage.,
-By a Thread,
-Win a boss fight with only one point of health left.,
-Field Researcher,
-Record every creature in your journal.,
-Swift Descent,
-Finish the game in under five hours.,
-No Second Chances,
-Complete the game without dying once.,
+﻿English,Português,Español,Deutsch,日本語,한국어,Français,简体中文,繁體中文
+The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai,The Last Ember of Yokai
+Start Game,Iniciar jogo,Comenzar partida,Spiel starten,ゲームスタート,게임 시작,Commencer,开始游戏,開始遊戲
+Options,Opções,Opciones,Optionen,オプション,설정,Options,选项,選項
+Achievements,Proezas,Logros,Erfolge,実績,업적,Succès,成就,成就
+Extras,Extras,Extras,Extras,エクストラ,추가 콘텐츠,Bonus,额外内容,額外內容
+Quit Game,Sair do jogo,Salir del juego,Spiel beenden,ゲーム終了,게임 종료,Quitter le jeu,退出游戏,結束遊戲
+Game,Jogo,Juego,Spiel,ゲーム,게임,Jeu,游戏,遊戲
+Audio,Áudio,Audio,Audio,オーディオ,오디오,Audio,音频,音訊
+Video,Vídeo,Vídeo,Video,ビデオ,비디오,Vidéo,视频,視訊
+Controller,Comando,Mando,Controller,コントローラー,컨트롤러,Manette,手柄,手把
+Keyboard,Teclado,Teclado,Tastatur,キーボード,키보드,Clavier,键盘,鍵盤
+Back,Voltar,Atrás,Zurück,戻る,뒤로,Retour,返回,返回
+Credits,Créditos,Créditos,Mitwirkende,クレジット,제작진,Crédits,制作人员,製作人員
+Menu Style,Estilo do menu,Estilo del menú,Menüstil,メニュースタイル,메뉴 스타일,Style du menu,菜单风格,選單風格
+Coming soon,Brevemente,Próximamente,Demnächst verfügbar,近日公開,출시 예정,Bientôt disponible,敬请期待,敬請期待
+Select Profile,Selecionar perfil,Seleccionar perfil,Profil wählen,プロフィール選択,프로필 선택,Choisir un profil,选择存档,選擇存檔
+New Game,Novo jogo,Nueva partida,Neues Spiel,ニューゲーム,새 게임,Nouvelle partie,新游戏,新遊戲
+Empty slot,Espaço vazio,Ranura vacía,Leerer Speicherplatz,空きスロット,빈 슬롯,Emplacement vide,空存档位,空白欄位
+Save could not be read,Não foi possível ler os dados guardados,No se pudo leer la partida guardada,Spielstand konnte nicht gelesen werden,セーブデータを読み込めませんでした,저장 데이터를 읽을 수 없습니다,Impossible de lire la sauvegarde,无法读取存档,無法讀取存檔
+Profile {0},Perfil {0},Perfil {0},Profil {0},プロフィール{0},프로필 {0},Profil {0},存档 {0},存檔 {0}
+Play time,Tempo de jogo,Tiempo de juego,Spielzeit,プレイ時間,플레이 시간,Temps de jeu,游戏时间,遊戲時間
+Health,Vida,Salud,Gesundheit,体力,체력,Santé,生命值,生命值
+Revert,Reverter,Revertir,Wiederherstellen,復元,되돌리기,Restaurer,还原,還原
+Delete,Eliminar,Borrar,Löschen,削除,삭제,Supprimer,删除,刪除
+Yes,Sim,Sí,Ja,はい,예,Oui,是,是
+No,Não,No,Nein,いいえ,아니요,Non,否,否
+Delete Profile {0}?\nThis cannot be undone.,Eliminar o perfil {0}?\nEsta ação não pode ser anulada.,¿Borrar el perfil {0}?\nEsta acción no se puede deshacer.,Profil {0} löschen?\nDies kann nicht rückgängig gemacht werden.,プロフィール{0}を削除しますか？\nこの操作は取り消せません。,프로필 {0}을(를) 삭제하시겠습니까?\n이 작업은 취소할 수 없습니다.,Supprimer le profil {0} ?\nCette action est irréversible.,删除存档 {0}？\n此操作无法撤销。,刪除存檔 {0}？\n此操作無法復原。
+Revert Profile {0} to its previous save?,Reverter o perfil {0} para a gravação anterior?,¿Revertir el perfil {0} al guardado anterior?,Profil {0} auf den vorherigen Spielstand zurücksetzen?,プロフィール{0}を前回のセーブに戻しますか？,프로필 {0}을(를) 이전 저장 상태로 되돌리시겠습니까?,Restaurer la sauvegarde précédente du profil {0} ?,将存档 {0} 还原到上一次保存？,要將存檔 {0} 還原至上一次儲存嗎？
+Continue,Continuar,Continuar,Fortsetzen,つづける,계속하기,Continuer,继续,繼續
+Quit To Menu,Sair para o menu,Salir al menú,Zurück zum Menü,メニューに戻る,메뉴로 나가기,Retour au menu,返回主菜单,返回主選單
+Master Volume,Volume geral,Volumen general,Gesamtlautstärke,全体音量,전체 음량,Volume général,主音量,主音量
+Music Volume,Volume da música,Volumen de la música,Musiklautstärke,BGM音量,음악 음량,Volume de la musique,音乐音量,音樂音量
+SFX Volume,Volume dos efeitos,Volumen de efectos,Effektlautstärke,効果音量,효과음 음량,Volume des effets,音效音量,音效音量
+UI Volume,Volume da interface,Volumen de la interfaz,Oberflächenlautstärke,UI音量,UI 음량,Volume de l'interface,界面音量,介面音量
+Display Mode,Modo de ecrã,Modo de pantalla,Anzeigemodus,表示モード,화면 모드,Mode d'affichage,显示模式,顯示模式
+Resolution,Resolução,Resolución,Auflösung,解像度,해상도,Résolution,分辨率,解析度
+VSync,VSync,VSync,VSync,垂直同期,수직 동기화,Synchro verticale,垂直同步,垂直同步
+Frame Rate,Frame Rate,Frame Rate,Frame Rate,Frame Rate,Frame Rate,Frame Rate,Frame Rate,Frame Rate
+Fullscreen,Ecrã inteiro,Pantalla completa,Vollbild,フルスクリーン,전체 화면,Plein écran,全屏,全螢幕
+Borderless,Sem margens,Sin bordes,Randlos,ボーダーレス,테두리 없음,Sans bordure,无边框,無邊框
+Windowed,Janela,En ventana,Fenstermodus,ウィンドウ,창 모드,Fenêtré,窗口化,視窗化
+On,Ligado,Activado,Ein,オン,켜기,Activé,开,開
+Off,Desligado,Desactivado,Aus,オフ,끄기,Désactivé,关,關
+Unlimited,Sem limite,Sin límite,Unbegrenzt,無制限,제한 없음,Illimité,无限制,無限制
+{0} FPS,{0} FPS,{0} FPS,{0} FPS,{0} FPS,{0} FPS,{0} FPS,{0} FPS,{0} FPS
+Language,Idioma,Idioma,Sprache,言語,언어,Langue,语言,語言
+Camera Shake,Tremor da câmara,Vibración de cámara,Kamerawackeln,カメラの揺れ,화면 흔들림,Tremblement de caméra,镜头震动,鏡頭震動
+HUD Appearance,Aspeto do HUD,Apariencia del HUD,HUD-Darstellung,HUDの外観,HUD 모양,Apparence de l'interface,HUD 外观,HUD 外觀
+Show Achievements,Mostrar proezas,Mostrar logros,Erfolge anzeigen,実績を表示,업적 표시,Afficher les succès,显示成就,顯示成就
+Small,Pequeno,Pequeño,Klein,小,작게,Petit,小,小
+Normal,Normal,Normal,Normal,標準,보통,Normal,标准,標準
+Large,Grande,Grande,Groß,大,크게,Grand,大,大
+Reset to Default,Repor predefinições,Restablecer valores,Auf Standard zurücksetzen,初期設定に戻す,기본값으로 초기화,Réinitialiser,恢复默认设置,恢復預設值
+Press a key...,Prima uma tecla...,Pulsa una tecla...,Taste drücken...,キーを押してください...,키를 누르세요...,Appuyez sur une touche...,请按下按键...,請按下按鍵...
+Press a button...,Prima um botão...,Pulsa un botón...,Knopf drücken...,ボタンを押してください...,버튼을 누르세요...,Appuyez sur un bouton...,请按下按钮...,請按下按鈕...
+Move Up,Mover para cima,Mover arriba,Nach oben,上に移動,위로 이동,Haut,向上移动,向上移動
+Move Down,Mover para baixo,Mover abajo,Nach unten,下に移動,아래로 이동,Bas,向下移动,向下移動
+Move Left,Mover para a esquerda,Mover a la izquierda,Nach links,左に移動,왼쪽 이동,Gauche,向左移动,向左移動
+Move Right,Mover para a direita,Mover a la derecha,Nach rechts,右に移動,오른쪽 이동,Droite,向右移动,向右移動
+Jump,Saltar,Saltar,Springen,ジャンプ,점프,Sauter,跳跃,跳躍
+Attack,Atacar,Atacar,Angreifen,攻撃,공격,Attaquer,攻击,攻擊
+Sprint / Dash,Correr / Impulso,Esprintar / Impulso,Sprinten / Sprintsprung,ダッシュ,질주 / 대시,Sprint / Ruée,疾跑 / 冲刺,疾跑 / 衝刺
+Bind,Atar,Vincular,Binden,結束,결속,Lier,缚丝,縛絲
+Needolin,Needolin,Needolin,Needolin,ニードリン,니들린,Needolin,针琴,針琴
+Skill,Habilidade,Habilidad,Fähigkeit,スキル,스킬,Compétence,技能,技能
+Harpoon,Arpão,Arpón,Harpune,ハープーン,작살,Harpon,飞梭鱼叉,飛索魚叉
+Quick Map,Mapa rápido,Mapa rápido,Schnellkarte,クイックマップ,빠른 지도,Carte rapide,快速地图,快速地圖
+Map,Mapa,Mapa,Karte,マップ,지도,Carte,地图,地圖
+Inventory,Inventário,Inventario,Inventar,持ち物,소지품,Inventaire,物品栏,物品欄
+Crest,Brasão,Emblema,Wappen,紋章,문장,Blason,纹章,紋章
+Journal,Diário,Diario,Tagebuch,ジャーナル,일지,Journal,日志,日誌
+Task,Tarefa,Tarea,Aufgabe,依頼,임무,Tâche,任务,任務
+Challenge,Desafio,Desafío,Herausforderung,チャレンジ,도전,Défi,挑战,挑戰
+Pause,Pausa,Pausa,Pause,ポーズ,일시 정지,Pause,暂停,暫停
+Achievement Unlocked,Proeza desbloqueada,Logro desbloqueado,Erfolg freigeschaltet,実績解除,업적 달성,Succès déverrouillé,成就已解锁,成就已解鎖
+Hidden achievement,Proeza oculta,Logro oculto,Versteckter Erfolg,隠し実績,숨겨진 업적,Succès caché,隐藏成就,隱藏成就
+First Steps Into the Dark,Primeiros passos na escuridão,Primeros pasos en la oscuridad,Erste Schritte ins Dunkel,闇への第一歩,어둠 속 첫걸음,Premiers pas dans les ténèbres,踏入黑暗,踏入黑暗
+Leave the starting area and enter the world below.,Sai da área inicial e entra no mundo lá em baixo.,Abandona la zona inicial y adéntrate en el mundo de abajo.,Verlasse das Startgebiet und betritt die Welt darunter.,開始地点を離れ、下の世界へ足を踏み入れる。,시작 지역을 떠나 아래 세계로 들어가세요.,Quittez la zone de départ et pénétrez dans le monde d'en bas.,离开起始区域，进入下方世界。,離開起始區域，進入下方世界。
+Twice as High,Duas vezes mais alto,El doble de alto,Doppelt so hoch,二倍の高み,두 배 더 높이,Deux fois plus haut,高上加高,高上加高
+Obtain the double jump.,Obtém o salto duplo.,Consigue el doble salto.,Erhalte den Doppelsprung.,二段ジャンプを習得する。,2단 점프를 획득하세요.,Obtenez le double saut.,获得二段跳。,獲得二段跳。
+Blink and Gone,"Agora vês, agora não",Visto y no visto,Im Nu verschwunden,瞬く間に,눈 깜짝할 사이,En un clin d'œil,转瞬即逝,轉瞬即逝
+Acquire the air dash.,Adquire o impulso aéreo.,Consigue el impulso aéreo.,Erlerne den Luftsprint.,空中ダッシュを習得する。,공중 대시를 획득하세요.,Obtenez la ruée aérienne.,获得空中冲刺。,獲得空中衝刺。
+Every Nook and Cranny,Todos os cantos e recantos,Hasta el último rincón,Jeder Winkel,隅から隅まで,구석구석,Dans les moindres recoins,无处遗漏,無處遺漏
+Reveal the entire map.,Revela o mapa completo.,Descubre el mapa completo.,Decke die gesamte Karte auf.,マップをすべて明らかにする。,지도 전체를 밝히세요.,Révélez l'intégralité de la carte.,揭开整张地图。,揭開整張地圖。
+Behind the Curtain,Atrás da cortina,Tras el telón,Hinter dem Vorhang,帳の裏側,장막 뒤에서,Derrière le rideau,幕后之秘,幕後之秘
+Discover a secret room hidden behind a false wall.,Descobre uma sala secreta escondida atrás de uma parede falsa.,Descubre una sala secreta oculta tras una pared falsa.,Entdecke einen geheimen Raum hinter einer falschen Wand.,偽の壁の裏に隠された秘密の部屋を発見する。,가짜 벽 뒤에 숨겨진 비밀의 방을 발견하세요.,Découvrez une salle secrète cachée derrière un faux mur.,发现藏在假墙后的密室。,發現藏在假牆後的密室。
+The Gatekeeper Falls,A queda do guardião,La caída del guardián,Der Torwächter fällt,門番、倒れる,문지기의 몰락,La chute du gardien,守门者陨落,守門者殞落
+Defeat your first major boss.,Derrota o teu primeiro chefe principal.,Derrota a tu primer jefe principal.,Besiege deinen ersten großen Boss.,最初の大ボスを倒す。,첫 번째 주요 보스를 처치하세요.,Vainquez votre premier boss majeur.,击败第一个主要首领。,擊敗第一個主要首領。
+Untouchable,Intocável,Intocable,Unantastbar,無傷の勝者,털끝 하나 안 다치고,Intouchable,毫发无伤,毫髮無傷
+Defeat any boss without taking damage.,Derrota qualquer chefe sem sofrer dano.,Derrota a cualquier jefe sin recibir daño.,"Besiege einen beliebigen Boss, ohne Schaden zu nehmen.",ダメージを受けずにいずれかのボスを倒す。,피해를 입지 않고 아무 보스나 처치하세요.,Vainquez un boss sans subir de dégâts.,不受任何伤害击败任意首领。,不受任何傷害擊敗任意首領。
+By a Thread,Por um fio,Por un hilo,Am seidenen Faden,首の皮一枚,간신히,Sur le fil,命悬一线,命懸一線
+Win a boss fight with only one point of health left.,Vence uma luta contra um chefe com apenas um ponto de vida.,Gana un combate contra un jefe con un solo punto de salud.,Gewinne einen Bosskampf mit nur noch einem Gesundheitspunkt.,体力が残り1の状態でボス戦に勝利する。,체력이 1만 남은 상태로 보스전에서 승리하세요.,Remportez un combat de boss avec un seul point de santé restant.,仅剩一点生命值时赢得首领战。,僅剩一點生命值時贏得首領戰。
+Field Researcher,Investigador de campo,Investigador de campo,Feldforscher,フィールドワーカー,현장 연구가,Chercheur de terrain,实地研究者,實地研究者
+Record every creature in your journal.,Regista todas as criaturas no teu diário.,Registra todas las criaturas en tu diario.,Erfasse jede Kreatur in deinem Tagebuch.,すべての生き物をジャーナルに記録する。,모든 생물을 일지에 기록하세요.,Consignez toutes les créatures dans votre journal.,将所有生物记录到日志中。,將所有生物記錄到日誌中。
+Swift Descent,Descida veloz,Descenso veloz,Rasanter Abstieg,迅速なる降下,신속한 하강,Descente éclair,疾速下行,疾速下行
+Finish the game in under five hours.,Termina o jogo em menos de cinco horas.,Termina el juego en menos de cinco horas.,Beende das Spiel in unter fünf Stunden.,5時間未満でゲームをクリアする。,5시간 안에 게임을 완료하세요.,Terminez le jeu en moins de cinq heures.,在五小时内通关。,在五小時內通關。
+No Second Chances,Sem segundas oportunidades,Sin segundas oportunidades,Keine zweite Chance,二度目はない,두 번의 기회는 없다,Pas de seconde chance,没有第二次机会,沒有第二次機會
+Complete the game without dying once.,Completa o jogo sem morrer uma única vez.,Completa el juego sin morir ni una vez.,"Schließe das Spiel ab, ohne ein einziges Mal zu sterben.",一度も死なずにゲームをクリアする。,한 번도 죽지 않고 게임을 완료하세요.,Terminez le jeu sans mourir une seule fois.,一次都不死亡完成游戏。,一次都不死亡完成遊戲。

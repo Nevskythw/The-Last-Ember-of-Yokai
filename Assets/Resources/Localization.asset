@@ -16,111 +16,300 @@ MonoBehaviour:
   languages:
   - English
   - "Portugu\xEAs"
+  - "Espa\xF1ol"
+  - Deutsch
+  - "\u65E5\u672C\u8A9E"
+  - "\uD55C\uAD6D\uC5B4"
+  - "Fran\xE7ais"
+  - "\u7B80\u4F53\u4E2D\u6587"
+  - "\u7E41\u9AD4\u4E2D\u6587"
   rows:
   - key: The Last Ember of Yokai
     texts:
     - The Last Ember of Yokai
-    - 
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
+    - The Last Ember of Yokai
   - key: Start Game
     texts:
     - Start Game
-    - 
+    - Iniciar jogo
+    - Comenzar partida
+    - Spiel starten
+    - "\u30B2\u30FC\u30E0\u30B9\u30BF\u30FC\u30C8"
+    - "\uAC8C\uC784 \uC2DC\uC791"
+    - Commencer
+    - "\u5F00\u59CB\u6E38\u620F"
+    - "\u958B\u59CB\u904A\u6232"
   - key: Options
     texts:
     - Options
-    - 
+    - "Op\xE7\xF5es"
+    - Opciones
+    - Optionen
+    - "\u30AA\u30D7\u30B7\u30E7\u30F3"
+    - "\uC124\uC815"
+    - Options
+    - "\u9009\u9879"
+    - "\u9078\u9805"
   - key: Achievements
     texts:
     - Achievements
-    - 
+    - Proezas
+    - Logros
+    - Erfolge
+    - "\u5B9F\u7E3E"
+    - "\uC5C5\uC801"
+    - "Succ\xE8s"
+    - "\u6210\u5C31"
+    - "\u6210\u5C31"
   - key: Extras
     texts:
     - Extras
-    - 
+    - Extras
+    - Extras
+    - Extras
+    - "\u30A8\u30AF\u30B9\u30C8\u30E9"
+    - "\uCD94\uAC00 \uCF58\uD150\uCE20"
+    - Bonus
+    - "\u989D\u5916\u5185\u5BB9"
+    - "\u984D\u5916\u5167\u5BB9"
   - key: Quit Game
     texts:
     - Quit Game
-    - 
+    - Sair do jogo
+    - Salir del juego
+    - Spiel beenden
+    - "\u30B2\u30FC\u30E0\u7D42\u4E86"
+    - "\uAC8C\uC784 \uC885\uB8CC"
+    - Quitter le jeu
+    - "\u9000\u51FA\u6E38\u620F"
+    - "\u7D50\u675F\u904A\u6232"
   - key: Game
     texts:
     - Game
-    - 
+    - Jogo
+    - Juego
+    - Spiel
+    - "\u30B2\u30FC\u30E0"
+    - "\uAC8C\uC784"
+    - Jeu
+    - "\u6E38\u620F"
+    - "\u904A\u6232"
   - key: Audio
     texts:
     - Audio
-    - 
+    - "\xC1udio"
+    - Audio
+    - Audio
+    - "\u30AA\u30FC\u30C7\u30A3\u30AA"
+    - "\uC624\uB514\uC624"
+    - Audio
+    - "\u97F3\u9891"
+    - "\u97F3\u8A0A"
   - key: Video
     texts:
     - Video
-    - 
+    - "V\xEDdeo"
+    - "V\xEDdeo"
+    - Video
+    - "\u30D3\u30C7\u30AA"
+    - "\uBE44\uB514\uC624"
+    - "Vid\xE9o"
+    - "\u89C6\u9891"
+    - "\u8996\u8A0A"
   - key: Controller
     texts:
     - Controller
-    - 
+    - Comando
+    - Mando
+    - Controller
+    - "\u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC"
+    - "\uCEE8\uD2B8\uB864\uB7EC"
+    - Manette
+    - "\u624B\u67C4"
+    - "\u624B\u628A"
   - key: Keyboard
     texts:
     - Keyboard
-    - 
+    - Teclado
+    - Teclado
+    - Tastatur
+    - "\u30AD\u30FC\u30DC\u30FC\u30C9"
+    - "\uD0A4\uBCF4\uB4DC"
+    - Clavier
+    - "\u952E\u76D8"
+    - "\u9375\u76E4"
   - key: Back
     texts:
     - Back
-    - 
+    - Voltar
+    - "Atr\xE1s"
+    - "Zur\xFCck"
+    - "\u623B\u308B"
+    - "\uB4A4\uB85C"
+    - Retour
+    - "\u8FD4\u56DE"
+    - "\u8FD4\u56DE"
   - key: Credits
     texts:
     - Credits
-    - 
+    - "Cr\xE9ditos"
+    - "Cr\xE9ditos"
+    - Mitwirkende
+    - "\u30AF\u30EC\u30B8\u30C3\u30C8"
+    - "\uC81C\uC791\uC9C4"
+    - "Cr\xE9dits"
+    - "\u5236\u4F5C\u4EBA\u5458"
+    - "\u88FD\u4F5C\u4EBA\u54E1"
   - key: Menu Style
     texts:
     - Menu Style
-    - 
+    - Estilo do menu
+    - "Estilo del men\xFA"
+    - "Men\xFCstil"
+    - "\u30E1\u30CB\u30E5\u30FC\u30B9\u30BF\u30A4\u30EB"
+    - "\uBA54\uB274 \uC2A4\uD0C0\uC77C"
+    - Style du menu
+    - "\u83DC\u5355\u98CE\u683C"
+    - "\u9078\u55AE\u98A8\u683C"
   - key: Coming soon
     texts:
     - Coming soon
-    - 
+    - Brevemente
+    - "Pr\xF3ximamente"
+    - "Demn\xE4chst verf\xFCgbar"
+    - "\u8FD1\u65E5\u516C\u958B"
+    - "\uCD9C\uC2DC \uC608\uC815"
+    - "Bient\xF4t disponible"
+    - "\u656C\u8BF7\u671F\u5F85"
+    - "\u656C\u8ACB\u671F\u5F85"
   - key: Select Profile
     texts:
     - Select Profile
-    - 
+    - Selecionar perfil
+    - Seleccionar perfil
+    - "Profil w\xE4hlen"
+    - "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB\u9078\u629E"
+    - "\uD504\uB85C\uD544 \uC120\uD0DD"
+    - Choisir un profil
+    - "\u9009\u62E9\u5B58\u6863"
+    - "\u9078\u64C7\u5B58\u6A94"
   - key: New Game
     texts:
     - New Game
-    - 
+    - Novo jogo
+    - Nueva partida
+    - Neues Spiel
+    - "\u30CB\u30E5\u30FC\u30B2\u30FC\u30E0"
+    - "\uC0C8 \uAC8C\uC784"
+    - Nouvelle partie
+    - "\u65B0\u6E38\u620F"
+    - "\u65B0\u904A\u6232"
   - key: Empty slot
     texts:
     - Empty slot
-    - 
+    - "Espa\xE7o vazio"
+    - "Ranura vac\xEDa"
+    - Leerer Speicherplatz
+    - "\u7A7A\u304D\u30B9\u30ED\u30C3\u30C8"
+    - "\uBE48 \uC2AC\uB86F"
+    - Emplacement vide
+    - "\u7A7A\u5B58\u6863\u4F4D"
+    - "\u7A7A\u767D\u6B04\u4F4D"
   - key: Save could not be read
     texts:
     - Save could not be read
-    - 
+    - "N\xE3o foi poss\xEDvel ler os dados guardados"
+    - No se pudo leer la partida guardada
+    - Spielstand konnte nicht gelesen werden
+    - "\u30BB\u30FC\u30D6\u30C7\u30FC\u30BF\u3092\u8AAD\u307F\u8FBC\u3081\u307E\u305B\u3093\u3067\u3057\u305F"
+    - "\uC800\uC7A5 \uB370\uC774\uD130\uB97C \uC77D\uC744 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4"
+    - Impossible de lire la sauvegarde
+    - "\u65E0\u6CD5\u8BFB\u53D6\u5B58\u6863"
+    - "\u7121\u6CD5\u8B80\u53D6\u5B58\u6A94"
   - key: Profile {0}
     texts:
     - Profile {0}
-    - 
+    - Perfil {0}
+    - Perfil {0}
+    - Profil {0}
+    - "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB{0}"
+    - "\uD504\uB85C\uD544 {0}"
+    - Profil {0}
+    - "\u5B58\u6863 {0}"
+    - "\u5B58\u6A94 {0}"
   - key: Play time
     texts:
     - Play time
-    - 
+    - Tempo de jogo
+    - Tiempo de juego
+    - Spielzeit
+    - "\u30D7\u30EC\u30A4\u6642\u9593"
+    - "\uD50C\uB808\uC774 \uC2DC\uAC04"
+    - Temps de jeu
+    - "\u6E38\u620F\u65F6\u95F4"
+    - "\u904A\u6232\u6642\u9593"
   - key: Health
     texts:
     - Health
-    - 
+    - Vida
+    - Salud
+    - Gesundheit
+    - "\u4F53\u529B"
+    - "\uCCB4\uB825"
+    - "Sant\xE9"
+    - "\u751F\u547D\u503C"
+    - "\u751F\u547D\u503C"
   - key: Revert
     texts:
     - Revert
-    - 
+    - Reverter
+    - Revertir
+    - Wiederherstellen
+    - "\u5FA9\u5143"
+    - "\uB418\uB3CC\uB9AC\uAE30"
+    - Restaurer
+    - "\u8FD8\u539F"
+    - "\u9084\u539F"
   - key: Delete
     texts:
     - Delete
-    - 
+    - Eliminar
+    - Borrar
+    - "L\xF6schen"
+    - "\u524A\u9664"
+    - "\uC0AD\uC81C"
+    - Supprimer
+    - "\u5220\u9664"
+    - "\u522A\u9664"
   - key: Yes
     texts:
     - Yes
-    - 
+    - Sim
+    - "S\xED"
+    - Ja
+    - "\u306F\u3044"
+    - "\uC608"
+    - Oui
+    - "\u662F"
+    - "\u662F"
   - key: No
     texts:
     - No
-    - 
+    - "N\xE3o"
+    - No
+    - Nein
+    - "\u3044\u3044\u3048"
+    - "\uC544\uB2C8\uC694"
+    - Non
+    - "\u5426"
+    - "\u5426"
   - key: 'Delete Profile {0}?
 
       This cannot be undone.'
@@ -128,288 +317,792 @@ MonoBehaviour:
     - 'Delete Profile {0}?
 
       This cannot be undone.'
-    - 
+    - "Eliminar o perfil {0}?\nEsta a\xE7\xE3o n\xE3o pode ser anulada."
+    - "\xBFBorrar el perfil {0}?\nEsta acci\xF3n no se puede deshacer."
+    - "Profil {0} l\xF6schen?\nDies kann nicht r\xFCckg\xE4ngig gemacht werden."
+    - "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB{0}\u3092\u524A\u9664\u3057\u307E\u3059\u304B\uFF1F\n\u3053\u306E\u64CD\u4F5C\u306F\u53D6\u308A\u6D88\u305B\u307E\u305B\u3093\u3002"
+    - "\uD504\uB85C\uD544 {0}\uC744(\uB97C) \uC0AD\uC81C\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?\n\uC774 \uC791\uC5C5\uC740 \uCDE8\uC18C\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    - "Supprimer le profil {0} ?\nCette action est irr\xE9versible."
+    - "\u5220\u9664\u5B58\u6863 {0}\uFF1F\n\u6B64\u64CD\u4F5C\u65E0\u6CD5\u64A4\u9500\u3002"
+    - "\u522A\u9664\u5B58\u6A94 {0}\uFF1F\n\u6B64\u64CD\u4F5C\u7121\u6CD5\u5FA9\u539F\u3002"
   - key: Revert Profile {0} to its previous save?
     texts:
     - Revert Profile {0} to its previous save?
-    - 
+    - "Reverter o perfil {0} para a grava\xE7\xE3o anterior?"
+    - "\xBFRevertir el perfil {0} al guardado anterior?"
+    - "Profil {0} auf den vorherigen Spielstand zur\xFCcksetzen?"
+    - "\u30D7\u30ED\u30D5\u30A3\u30FC\u30EB{0}\u3092\u524D\u56DE\u306E\u30BB\u30FC\u30D6\u306B\u623B\u3057\u307E\u3059\u304B\uFF1F"
+    - "\uD504\uB85C\uD544 {0}\uC744(\uB97C) \uC774\uC804 \uC800\uC7A5 \uC0C1\uD0DC\uB85C \uB418\uB3CC\uB9AC\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?"
+    - "Restaurer la sauvegarde pr\xE9c\xE9dente du profil {0} ?"
+    - "\u5C06\u5B58\u6863 {0} \u8FD8\u539F\u5230\u4E0A\u4E00\u6B21\u4FDD\u5B58\uFF1F"
+    - "\u8981\u5C07\u5B58\u6A94 {0} \u9084\u539F\u81F3\u4E0A\u4E00\u6B21\u5132\u5B58\u55CE\uFF1F"
   - key: Continue
     texts:
     - Continue
-    - 
+    - Continuar
+    - Continuar
+    - Fortsetzen
+    - "\u3064\u3065\u3051\u308B"
+    - "\uACC4\uC18D\uD558\uAE30"
+    - Continuer
+    - "\u7EE7\u7EED"
+    - "\u7E7C\u7E8C"
   - key: Quit To Menu
     texts:
     - Quit To Menu
-    - 
+    - Sair para o menu
+    - "Salir al men\xFA"
+    - "Zur\xFCck zum Men\xFC"
+    - "\u30E1\u30CB\u30E5\u30FC\u306B\u623B\u308B"
+    - "\uBA54\uB274\uB85C \uB098\uAC00\uAE30"
+    - Retour au menu
+    - "\u8FD4\u56DE\u4E3B\u83DC\u5355"
+    - "\u8FD4\u56DE\u4E3B\u9078\u55AE"
   - key: Master Volume
     texts:
     - Master Volume
-    - 
+    - Volume geral
+    - Volumen general
+    - "Gesamtlautst\xE4rke"
+    - "\u5168\u4F53\u97F3\u91CF"
+    - "\uC804\uCCB4 \uC74C\uB7C9"
+    - "Volume g\xE9n\xE9ral"
+    - "\u4E3B\u97F3\u91CF"
+    - "\u4E3B\u97F3\u91CF"
   - key: Music Volume
     texts:
     - Music Volume
-    - 
+    - "Volume da m\xFAsica"
+    - "Volumen de la m\xFAsica"
+    - "Musiklautst\xE4rke"
+    - "BGM\u97F3\u91CF"
+    - "\uC74C\uC545 \uC74C\uB7C9"
+    - Volume de la musique
+    - "\u97F3\u4E50\u97F3\u91CF"
+    - "\u97F3\u6A02\u97F3\u91CF"
   - key: SFX Volume
     texts:
     - SFX Volume
-    - 
+    - Volume dos efeitos
+    - Volumen de efectos
+    - "Effektlautst\xE4rke"
+    - "\u52B9\u679C\u97F3\u91CF"
+    - "\uD6A8\uACFC\uC74C \uC74C\uB7C9"
+    - Volume des effets
+    - "\u97F3\u6548\u97F3\u91CF"
+    - "\u97F3\u6548\u97F3\u91CF"
   - key: UI Volume
     texts:
     - UI Volume
-    - 
+    - Volume da interface
+    - Volumen de la interfaz
+    - "Oberfl\xE4chenlautst\xE4rke"
+    - "UI\u97F3\u91CF"
+    - "UI \uC74C\uB7C9"
+    - Volume de l'interface
+    - "\u754C\u9762\u97F3\u91CF"
+    - "\u4ECB\u9762\u97F3\u91CF"
   - key: Display Mode
     texts:
     - Display Mode
-    - 
+    - "Modo de ecr\xE3"
+    - Modo de pantalla
+    - Anzeigemodus
+    - "\u8868\u793A\u30E2\u30FC\u30C9"
+    - "\uD654\uBA74 \uBAA8\uB4DC"
+    - Mode d'affichage
+    - "\u663E\u793A\u6A21\u5F0F"
+    - "\u986F\u793A\u6A21\u5F0F"
   - key: Resolution
     texts:
     - Resolution
-    - 
+    - "Resolu\xE7\xE3o"
+    - "Resoluci\xF3n"
+    - "Aufl\xF6sung"
+    - "\u89E3\u50CF\u5EA6"
+    - "\uD574\uC0C1\uB3C4"
+    - "R\xE9solution"
+    - "\u5206\u8FA8\u7387"
+    - "\u89E3\u6790\u5EA6"
   - key: VSync
     texts:
     - VSync
-    - 
+    - VSync
+    - VSync
+    - VSync
+    - "\u5782\u76F4\u540C\u671F"
+    - "\uC218\uC9C1 \uB3D9\uAE30\uD654"
+    - Synchro verticale
+    - "\u5782\u76F4\u540C\u6B65"
+    - "\u5782\u76F4\u540C\u6B65"
   - key: Frame Rate
     texts:
     - Frame Rate
-    - 
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
+    - Frame Rate
   - key: Fullscreen
     texts:
     - Fullscreen
-    - 
+    - "Ecr\xE3 inteiro"
+    - Pantalla completa
+    - Vollbild
+    - "\u30D5\u30EB\u30B9\u30AF\u30EA\u30FC\u30F3"
+    - "\uC804\uCCB4 \uD654\uBA74"
+    - "Plein \xE9cran"
+    - "\u5168\u5C4F"
+    - "\u5168\u87A2\u5E55"
   - key: Borderless
     texts:
     - Borderless
-    - 
+    - Sem margens
+    - Sin bordes
+    - Randlos
+    - "\u30DC\u30FC\u30C0\u30FC\u30EC\u30B9"
+    - "\uD14C\uB450\uB9AC \uC5C6\uC74C"
+    - Sans bordure
+    - "\u65E0\u8FB9\u6846"
+    - "\u7121\u908A\u6846"
   - key: Windowed
     texts:
     - Windowed
-    - 
+    - Janela
+    - En ventana
+    - Fenstermodus
+    - "\u30A6\u30A3\u30F3\u30C9\u30A6"
+    - "\uCC3D \uBAA8\uB4DC"
+    - "Fen\xEAtr\xE9"
+    - "\u7A97\u53E3\u5316"
+    - "\u8996\u7A97\u5316"
   - key: On
     texts:
     - On
-    - 
+    - Ligado
+    - Activado
+    - Ein
+    - "\u30AA\u30F3"
+    - "\uCF1C\uAE30"
+    - "Activ\xE9"
+    - "\u5F00"
+    - "\u958B"
   - key: Off
     texts:
     - Off
-    - 
+    - Desligado
+    - Desactivado
+    - Aus
+    - "\u30AA\u30D5"
+    - "\uB044\uAE30"
+    - "D\xE9sactiv\xE9"
+    - "\u5173"
+    - "\u95DC"
   - key: Unlimited
     texts:
     - Unlimited
-    - 
+    - Sem limite
+    - "Sin l\xEDmite"
+    - Unbegrenzt
+    - "\u7121\u5236\u9650"
+    - "\uC81C\uD55C \uC5C6\uC74C"
+    - "Illimit\xE9"
+    - "\u65E0\u9650\u5236"
+    - "\u7121\u9650\u5236"
   - key: '{0} FPS'
     texts:
     - '{0} FPS'
-    - 
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
+    - '{0} FPS'
   - key: Language
     texts:
     - Language
-    - 
+    - Idioma
+    - Idioma
+    - Sprache
+    - "\u8A00\u8A9E"
+    - "\uC5B8\uC5B4"
+    - Langue
+    - "\u8BED\u8A00"
+    - "\u8A9E\u8A00"
   - key: Camera Shake
     texts:
     - Camera Shake
-    - 
+    - "Tremor da c\xE2mara"
+    - "Vibraci\xF3n de c\xE1mara"
+    - Kamerawackeln
+    - "\u30AB\u30E1\u30E9\u306E\u63FA\u308C"
+    - "\uD654\uBA74 \uD754\uB4E4\uB9BC"
+    - "Tremblement de cam\xE9ra"
+    - "\u955C\u5934\u9707\u52A8"
+    - "\u93E1\u982D\u9707\u52D5"
   - key: HUD Appearance
     texts:
     - HUD Appearance
-    - 
+    - Aspeto do HUD
+    - Apariencia del HUD
+    - HUD-Darstellung
+    - "HUD\u306E\u5916\u89B3"
+    - "HUD \uBAA8\uC591"
+    - Apparence de l'interface
+    - "HUD \u5916\u89C2"
+    - "HUD \u5916\u89C0"
   - key: Show Achievements
     texts:
     - Show Achievements
-    - 
+    - Mostrar proezas
+    - Mostrar logros
+    - Erfolge anzeigen
+    - "\u5B9F\u7E3E\u3092\u8868\u793A"
+    - "\uC5C5\uC801 \uD45C\uC2DC"
+    - "Afficher les succ\xE8s"
+    - "\u663E\u793A\u6210\u5C31"
+    - "\u986F\u793A\u6210\u5C31"
   - key: Small
     texts:
     - Small
-    - 
+    - Pequeno
+    - "Peque\xF1o"
+    - Klein
+    - "\u5C0F"
+    - "\uC791\uAC8C"
+    - Petit
+    - "\u5C0F"
+    - "\u5C0F"
   - key: Normal
     texts:
     - Normal
-    - 
+    - Normal
+    - Normal
+    - Normal
+    - "\u6A19\u6E96"
+    - "\uBCF4\uD1B5"
+    - Normal
+    - "\u6807\u51C6"
+    - "\u6A19\u6E96"
   - key: Large
     texts:
     - Large
-    - 
+    - Grande
+    - Grande
+    - "Gro\xDF"
+    - "\u5927"
+    - "\uD06C\uAC8C"
+    - Grand
+    - "\u5927"
+    - "\u5927"
   - key: Reset to Default
     texts:
     - Reset to Default
-    - 
+    - "Repor predefini\xE7\xF5es"
+    - Restablecer valores
+    - "Auf Standard zur\xFCcksetzen"
+    - "\u521D\u671F\u8A2D\u5B9A\u306B\u623B\u3059"
+    - "\uAE30\uBCF8\uAC12\uC73C\uB85C \uCD08\uAE30\uD654"
+    - "R\xE9initialiser"
+    - "\u6062\u590D\u9ED8\u8BA4\u8BBE\u7F6E"
+    - "\u6062\u5FA9\u9810\u8A2D\u503C"
   - key: Press a key...
     texts:
     - Press a key...
-    - 
+    - Prima uma tecla...
+    - Pulsa una tecla...
+    - "Taste dr\xFCcken..."
+    - "\u30AD\u30FC\u3092\u62BC\u3057\u3066\u304F\u3060\u3055\u3044..."
+    - "\uD0A4\uB97C \uB204\uB974\uC138\uC694..."
+    - Appuyez sur une touche...
+    - "\u8BF7\u6309\u4E0B\u6309\u952E..."
+    - "\u8ACB\u6309\u4E0B\u6309\u9375..."
   - key: Press a button...
     texts:
     - Press a button...
-    - 
+    - "Prima um bot\xE3o..."
+    - "Pulsa un bot\xF3n..."
+    - "Knopf dr\xFCcken..."
+    - "\u30DC\u30BF\u30F3\u3092\u62BC\u3057\u3066\u304F\u3060\u3055\u3044..."
+    - "\uBC84\uD2BC\uC744 \uB204\uB974\uC138\uC694..."
+    - Appuyez sur un bouton...
+    - "\u8BF7\u6309\u4E0B\u6309\u94AE..."
+    - "\u8ACB\u6309\u4E0B\u6309\u9215..."
   - key: Move Up
     texts:
     - Move Up
-    - 
+    - Mover para cima
+    - Mover arriba
+    - Nach oben
+    - "\u4E0A\u306B\u79FB\u52D5"
+    - "\uC704\uB85C \uC774\uB3D9"
+    - Haut
+    - "\u5411\u4E0A\u79FB\u52A8"
+    - "\u5411\u4E0A\u79FB\u52D5"
   - key: Move Down
     texts:
     - Move Down
-    - 
+    - Mover para baixo
+    - Mover abajo
+    - Nach unten
+    - "\u4E0B\u306B\u79FB\u52D5"
+    - "\uC544\uB798\uB85C \uC774\uB3D9"
+    - Bas
+    - "\u5411\u4E0B\u79FB\u52A8"
+    - "\u5411\u4E0B\u79FB\u52D5"
   - key: Move Left
     texts:
     - Move Left
-    - 
+    - Mover para a esquerda
+    - Mover a la izquierda
+    - Nach links
+    - "\u5DE6\u306B\u79FB\u52D5"
+    - "\uC67C\uCABD \uC774\uB3D9"
+    - Gauche
+    - "\u5411\u5DE6\u79FB\u52A8"
+    - "\u5411\u5DE6\u79FB\u52D5"
   - key: Move Right
     texts:
     - Move Right
-    - 
+    - Mover para a direita
+    - Mover a la derecha
+    - Nach rechts
+    - "\u53F3\u306B\u79FB\u52D5"
+    - "\uC624\uB978\uCABD \uC774\uB3D9"
+    - Droite
+    - "\u5411\u53F3\u79FB\u52A8"
+    - "\u5411\u53F3\u79FB\u52D5"
   - key: Jump
     texts:
     - Jump
-    - 
+    - Saltar
+    - Saltar
+    - Springen
+    - "\u30B8\u30E3\u30F3\u30D7"
+    - "\uC810\uD504"
+    - Sauter
+    - "\u8DF3\u8DC3"
+    - "\u8DF3\u8E8D"
   - key: Attack
     texts:
     - Attack
-    - 
+    - Atacar
+    - Atacar
+    - Angreifen
+    - "\u653B\u6483"
+    - "\uACF5\uACA9"
+    - Attaquer
+    - "\u653B\u51FB"
+    - "\u653B\u64CA"
   - key: Sprint / Dash
     texts:
     - Sprint / Dash
-    - 
+    - Correr / Impulso
+    - Esprintar / Impulso
+    - Sprinten / Sprintsprung
+    - "\u30C0\u30C3\u30B7\u30E5"
+    - "\uC9C8\uC8FC / \uB300\uC2DC"
+    - "Sprint / Ru\xE9e"
+    - "\u75BE\u8DD1 / \u51B2\u523A"
+    - "\u75BE\u8DD1 / \u885D\u523A"
   - key: Bind
     texts:
     - Bind
-    - 
+    - Atar
+    - Vincular
+    - Binden
+    - "\u7D50\u675F"
+    - "\uACB0\uC18D"
+    - Lier
+    - "\u7F1A\u4E1D"
+    - "\u7E1B\u7D72"
   - key: Needolin
     texts:
     - Needolin
-    - 
+    - Needolin
+    - Needolin
+    - Needolin
+    - "\u30CB\u30FC\u30C9\u30EA\u30F3"
+    - "\uB2C8\uB4E4\uB9B0"
+    - Needolin
+    - "\u9488\u7434"
+    - "\u91DD\u7434"
   - key: Skill
     texts:
     - Skill
-    - 
+    - Habilidade
+    - Habilidad
+    - "F\xE4higkeit"
+    - "\u30B9\u30AD\u30EB"
+    - "\uC2A4\uD0AC"
+    - "Comp\xE9tence"
+    - "\u6280\u80FD"
+    - "\u6280\u80FD"
   - key: Harpoon
     texts:
     - Harpoon
-    - 
+    - "Arp\xE3o"
+    - "Arp\xF3n"
+    - Harpune
+    - "\u30CF\u30FC\u30D7\u30FC\u30F3"
+    - "\uC791\uC0B4"
+    - Harpon
+    - "\u98DE\u68AD\u9C7C\u53C9"
+    - "\u98DB\u7D22\u9B5A\u53C9"
   - key: Quick Map
     texts:
     - Quick Map
-    - 
+    - "Mapa r\xE1pido"
+    - "Mapa r\xE1pido"
+    - Schnellkarte
+    - "\u30AF\u30A4\u30C3\u30AF\u30DE\u30C3\u30D7"
+    - "\uBE60\uB978 \uC9C0\uB3C4"
+    - Carte rapide
+    - "\u5FEB\u901F\u5730\u56FE"
+    - "\u5FEB\u901F\u5730\u5716"
   - key: Map
     texts:
     - Map
-    - 
+    - Mapa
+    - Mapa
+    - Karte
+    - "\u30DE\u30C3\u30D7"
+    - "\uC9C0\uB3C4"
+    - Carte
+    - "\u5730\u56FE"
+    - "\u5730\u5716"
   - key: Inventory
     texts:
     - Inventory
-    - 
+    - "Invent\xE1rio"
+    - Inventario
+    - Inventar
+    - "\u6301\u3061\u7269"
+    - "\uC18C\uC9C0\uD488"
+    - Inventaire
+    - "\u7269\u54C1\u680F"
+    - "\u7269\u54C1\u6B04"
   - key: Crest
     texts:
     - Crest
-    - 
+    - "Bras\xE3o"
+    - Emblema
+    - Wappen
+    - "\u7D0B\u7AE0"
+    - "\uBB38\uC7A5"
+    - Blason
+    - "\u7EB9\u7AE0"
+    - "\u7D0B\u7AE0"
   - key: Journal
     texts:
     - Journal
-    - 
+    - "Di\xE1rio"
+    - Diario
+    - Tagebuch
+    - "\u30B8\u30E3\u30FC\u30CA\u30EB"
+    - "\uC77C\uC9C0"
+    - Journal
+    - "\u65E5\u5FD7"
+    - "\u65E5\u8A8C"
   - key: Task
     texts:
     - Task
-    - 
+    - Tarefa
+    - Tarea
+    - Aufgabe
+    - "\u4F9D\u983C"
+    - "\uC784\uBB34"
+    - "T\xE2che"
+    - "\u4EFB\u52A1"
+    - "\u4EFB\u52D9"
   - key: Challenge
     texts:
     - Challenge
-    - 
+    - Desafio
+    - "Desaf\xEDo"
+    - Herausforderung
+    - "\u30C1\u30E3\u30EC\u30F3\u30B8"
+    - "\uB3C4\uC804"
+    - "D\xE9fi"
+    - "\u6311\u6218"
+    - "\u6311\u6230"
   - key: Pause
     texts:
     - Pause
-    - 
+    - Pausa
+    - Pausa
+    - Pause
+    - "\u30DD\u30FC\u30BA"
+    - "\uC77C\uC2DC \uC815\uC9C0"
+    - Pause
+    - "\u6682\u505C"
+    - "\u66AB\u505C"
   - key: Achievement Unlocked
     texts:
     - Achievement Unlocked
-    - 
+    - Proeza desbloqueada
+    - Logro desbloqueado
+    - Erfolg freigeschaltet
+    - "\u5B9F\u7E3E\u89E3\u9664"
+    - "\uC5C5\uC801 \uB2EC\uC131"
+    - "Succ\xE8s d\xE9verrouill\xE9"
+    - "\u6210\u5C31\u5DF2\u89E3\u9501"
+    - "\u6210\u5C31\u5DF2\u89E3\u9396"
   - key: Hidden achievement
     texts:
     - Hidden achievement
-    - 
+    - Proeza oculta
+    - Logro oculto
+    - Versteckter Erfolg
+    - "\u96A0\u3057\u5B9F\u7E3E"
+    - "\uC228\uACA8\uC9C4 \uC5C5\uC801"
+    - "Succ\xE8s cach\xE9"
+    - "\u9690\u85CF\u6210\u5C31"
+    - "\u96B1\u85CF\u6210\u5C31"
   - key: First Steps Into the Dark
     texts:
     - First Steps Into the Dark
-    - 
+    - "Primeiros passos na escurid\xE3o"
+    - Primeros pasos en la oscuridad
+    - Erste Schritte ins Dunkel
+    - "\u95C7\u3078\u306E\u7B2C\u4E00\u6B69"
+    - "\uC5B4\uB460 \uC18D \uCCAB\uAC78\uC74C"
+    - "Premiers pas dans les t\xE9n\xE8bres"
+    - "\u8E0F\u5165\u9ED1\u6697"
+    - "\u8E0F\u5165\u9ED1\u6697"
   - key: Leave the starting area and enter the world below.
     texts:
     - Leave the starting area and enter the world below.
-    - 
+    - "Sai da \xE1rea inicial e entra no mundo l\xE1 em baixo."
+    - "Abandona la zona inicial y ad\xE9ntrate en el mundo de abajo."
+    - Verlasse das Startgebiet und betritt die Welt darunter.
+    - "\u958B\u59CB\u5730\u70B9\u3092\u96E2\u308C\u3001\u4E0B\u306E\u4E16\u754C\u3078\u8DB3\u3092\u8E0F\u307F\u5165\u308C\u308B\u3002"
+    - "\uC2DC\uC791 \uC9C0\uC5ED\uC744 \uB5A0\uB098 \uC544\uB798 \uC138\uACC4\uB85C \uB4E4\uC5B4\uAC00\uC138\uC694."
+    - "Quittez la zone de d\xE9part et p\xE9n\xE9trez dans le monde d'en bas."
+    - "\u79BB\u5F00\u8D77\u59CB\u533A\u57DF\uFF0C\u8FDB\u5165\u4E0B\u65B9\u4E16\u754C\u3002"
+    - "\u96E2\u958B\u8D77\u59CB\u5340\u57DF\uFF0C\u9032\u5165\u4E0B\u65B9\u4E16\u754C\u3002"
   - key: Twice as High
     texts:
     - Twice as High
-    - 
+    - Duas vezes mais alto
+    - El doble de alto
+    - Doppelt so hoch
+    - "\u4E8C\u500D\u306E\u9AD8\u307F"
+    - "\uB450 \uBC30 \uB354 \uB192\uC774"
+    - Deux fois plus haut
+    - "\u9AD8\u4E0A\u52A0\u9AD8"
+    - "\u9AD8\u4E0A\u52A0\u9AD8"
   - key: Obtain the double jump.
     texts:
     - Obtain the double jump.
-    - 
+    - "Obt\xE9m o salto duplo."
+    - Consigue el doble salto.
+    - Erhalte den Doppelsprung.
+    - "\u4E8C\u6BB5\u30B8\u30E3\u30F3\u30D7\u3092\u7FD2\u5F97\u3059\u308B\u3002"
+    - "2\uB2E8 \uC810\uD504\uB97C \uD68D\uB4DD\uD558\uC138\uC694."
+    - Obtenez le double saut.
+    - "\u83B7\u5F97\u4E8C\u6BB5\u8DF3\u3002"
+    - "\u7372\u5F97\u4E8C\u6BB5\u8DF3\u3002"
   - key: Blink and Gone
     texts:
     - Blink and Gone
-    - 
+    - "Agora v\xEAs, agora n\xE3o"
+    - Visto y no visto
+    - Im Nu verschwunden
+    - "\u77AC\u304F\u9593\u306B"
+    - "\uB208 \uAE5C\uC9DD\uD560 \uC0AC\uC774"
+    - "En un clin d'\u0153il"
+    - "\u8F6C\u77AC\u5373\u901D"
+    - "\u8F49\u77AC\u5373\u901D"
   - key: Acquire the air dash.
     texts:
     - Acquire the air dash.
-    - 
+    - "Adquire o impulso a\xE9reo."
+    - "Consigue el impulso a\xE9reo."
+    - Erlerne den Luftsprint.
+    - "\u7A7A\u4E2D\u30C0\u30C3\u30B7\u30E5\u3092\u7FD2\u5F97\u3059\u308B\u3002"
+    - "\uACF5\uC911 \uB300\uC2DC\uB97C \uD68D\uB4DD\uD558\uC138\uC694."
+    - "Obtenez la ru\xE9e a\xE9rienne."
+    - "\u83B7\u5F97\u7A7A\u4E2D\u51B2\u523A\u3002"
+    - "\u7372\u5F97\u7A7A\u4E2D\u885D\u523A\u3002"
   - key: Every Nook and Cranny
     texts:
     - Every Nook and Cranny
-    - 
+    - Todos os cantos e recantos
+    - "Hasta el \xFAltimo rinc\xF3n"
+    - Jeder Winkel
+    - "\u9685\u304B\u3089\u9685\u307E\u3067"
+    - "\uAD6C\uC11D\uAD6C\uC11D"
+    - Dans les moindres recoins
+    - "\u65E0\u5904\u9057\u6F0F"
+    - "\u7121\u8655\u907A\u6F0F"
   - key: Reveal the entire map.
     texts:
     - Reveal the entire map.
-    - 
+    - Revela o mapa completo.
+    - Descubre el mapa completo.
+    - Decke die gesamte Karte auf.
+    - "\u30DE\u30C3\u30D7\u3092\u3059\u3079\u3066\u660E\u3089\u304B\u306B\u3059\u308B\u3002"
+    - "\uC9C0\uB3C4 \uC804\uCCB4\uB97C \uBC1D\uD788\uC138\uC694."
+    - "R\xE9v\xE9lez l'int\xE9gralit\xE9 de la carte."
+    - "\u63ED\u5F00\u6574\u5F20\u5730\u56FE\u3002"
+    - "\u63ED\u958B\u6574\u5F35\u5730\u5716\u3002"
   - key: Behind the Curtain
     texts:
     - Behind the Curtain
-    - 
+    - "Atr\xE1s da cortina"
+    - "Tras el tel\xF3n"
+    - Hinter dem Vorhang
+    - "\u5E33\u306E\u88CF\u5074"
+    - "\uC7A5\uB9C9 \uB4A4\uC5D0\uC11C"
+    - "Derri\xE8re le rideau"
+    - "\u5E55\u540E\u4E4B\u79D8"
+    - "\u5E55\u5F8C\u4E4B\u79D8"
   - key: Discover a secret room hidden behind a false wall.
     texts:
     - Discover a secret room hidden behind a false wall.
-    - 
+    - "Descobre uma sala secreta escondida atr\xE1s de uma parede falsa."
+    - Descubre una sala secreta oculta tras una pared falsa.
+    - Entdecke einen geheimen Raum hinter einer falschen Wand.
+    - "\u507D\u306E\u58C1\u306E\u88CF\u306B\u96A0\u3055\u308C\u305F\u79D8\u5BC6\u306E\u90E8\u5C4B\u3092\u767A\u898B\u3059\u308B\u3002"
+    - "\uAC00\uC9DC \uBCBD \uB4A4\uC5D0 \uC228\uACA8\uC9C4 \uBE44\uBC00\uC758 \uBC29\uC744 \uBC1C\uACAC\uD558\uC138\uC694."
+    - "D\xE9couvrez une salle secr\xE8te cach\xE9e derri\xE8re un faux mur."
+    - "\u53D1\u73B0\u85CF\u5728\u5047\u5899\u540E\u7684\u5BC6\u5BA4\u3002"
+    - "\u767C\u73FE\u85CF\u5728\u5047\u7246\u5F8C\u7684\u5BC6\u5BA4\u3002"
   - key: The Gatekeeper Falls
     texts:
     - The Gatekeeper Falls
-    - 
+    - "A queda do guardi\xE3o"
+    - "La ca\xEDda del guardi\xE1n"
+    - "Der Torw\xE4chter f\xE4llt"
+    - "\u9580\u756A\u3001\u5012\u308C\u308B"
+    - "\uBB38\uC9C0\uAE30\uC758 \uBAB0\uB77D"
+    - La chute du gardien
+    - "\u5B88\u95E8\u8005\u9668\u843D"
+    - "\u5B88\u9580\u8005\u6B9E\u843D"
   - key: Defeat your first major boss.
     texts:
     - Defeat your first major boss.
-    - 
+    - Derrota o teu primeiro chefe principal.
+    - Derrota a tu primer jefe principal.
+    - "Besiege deinen ersten gro\xDFen Boss."
+    - "\u6700\u521D\u306E\u5927\u30DC\u30B9\u3092\u5012\u3059\u3002"
+    - "\uCCAB \uBC88\uC9F8 \uC8FC\uC694 \uBCF4\uC2A4\uB97C \uCC98\uCE58\uD558\uC138\uC694."
+    - Vainquez votre premier boss majeur.
+    - "\u51FB\u8D25\u7B2C\u4E00\u4E2A\u4E3B\u8981\u9996\u9886\u3002"
+    - "\u64CA\u6557\u7B2C\u4E00\u500B\u4E3B\u8981\u9996\u9818\u3002"
   - key: Untouchable
     texts:
     - Untouchable
-    - 
+    - "Intoc\xE1vel"
+    - Intocable
+    - Unantastbar
+    - "\u7121\u50B7\u306E\u52DD\u8005"
+    - "\uD138\uB05D \uD558\uB098 \uC548 \uB2E4\uCE58\uACE0"
+    - Intouchable
+    - "\u6BEB\u53D1\u65E0\u4F24"
+    - "\u6BEB\u9AEE\u7121\u50B7"
   - key: Defeat any boss without taking damage.
     texts:
     - Defeat any boss without taking damage.
-    - 
+    - Derrota qualquer chefe sem sofrer dano.
+    - "Derrota a cualquier jefe sin recibir da\xF1o."
+    - Besiege einen beliebigen Boss, ohne Schaden zu nehmen.
+    - "\u30C0\u30E1\u30FC\u30B8\u3092\u53D7\u3051\u305A\u306B\u3044\u305A\u308C\u304B\u306E\u30DC\u30B9\u3092\u5012\u3059\u3002"
+    - "\uD53C\uD574\uB97C \uC785\uC9C0 \uC54A\uACE0 \uC544\uBB34 \uBCF4\uC2A4\uB098 \uCC98\uCE58\uD558\uC138\uC694."
+    - "Vainquez un boss sans subir de d\xE9g\xE2ts."
+    - "\u4E0D\u53D7\u4EFB\u4F55\u4F24\u5BB3\u51FB\u8D25\u4EFB\u610F\u9996\u9886\u3002"
+    - "\u4E0D\u53D7\u4EFB\u4F55\u50B7\u5BB3\u64CA\u6557\u4EFB\u610F\u9996\u9818\u3002"
   - key: By a Thread
     texts:
     - By a Thread
-    - 
+    - Por um fio
+    - Por un hilo
+    - Am seidenen Faden
+    - "\u9996\u306E\u76AE\u4E00\u679A"
+    - "\uAC04\uC2E0\uD788"
+    - Sur le fil
+    - "\u547D\u60AC\u4E00\u7EBF"
+    - "\u547D\u61F8\u4E00\u7DDA"
   - key: Win a boss fight with only one point of health left.
     texts:
     - Win a boss fight with only one point of health left.
-    - 
+    - Vence uma luta contra um chefe com apenas um ponto de vida.
+    - Gana un combate contra un jefe con un solo punto de salud.
+    - Gewinne einen Bosskampf mit nur noch einem Gesundheitspunkt.
+    - "\u4F53\u529B\u304C\u6B8B\u308A1\u306E\u72B6\u614B\u3067\u30DC\u30B9\u6226\u306B\u52DD\u5229\u3059\u308B\u3002"
+    - "\uCCB4\uB825\uC774 1\uB9CC \uB0A8\uC740 \uC0C1\uD0DC\uB85C \uBCF4\uC2A4\uC804\uC5D0\uC11C \uC2B9\uB9AC\uD558\uC138\uC694."
+    - "Remportez un combat de boss avec un seul point de sant\xE9 restant."
+    - "\u4EC5\u5269\u4E00\u70B9\u751F\u547D\u503C\u65F6\u8D62\u5F97\u9996\u9886\u6218\u3002"
+    - "\u50C5\u5269\u4E00\u9EDE\u751F\u547D\u503C\u6642\u8D0F\u5F97\u9996\u9818\u6230\u3002"
   - key: Field Researcher
     texts:
     - Field Researcher
-    - 
+    - Investigador de campo
+    - Investigador de campo
+    - Feldforscher
+    - "\u30D5\u30A3\u30FC\u30EB\u30C9\u30EF\u30FC\u30AB\u30FC"
+    - "\uD604\uC7A5 \uC5F0\uAD6C\uAC00"
+    - Chercheur de terrain
+    - "\u5B9E\u5730\u7814\u7A76\u8005"
+    - "\u5BE6\u5730\u7814\u7A76\u8005"
   - key: Record every creature in your journal.
     texts:
     - Record every creature in your journal.
-    - 
+    - "Regista todas as criaturas no teu di\xE1rio."
+    - Registra todas las criaturas en tu diario.
+    - Erfasse jede Kreatur in deinem Tagebuch.
+    - "\u3059\u3079\u3066\u306E\u751F\u304D\u7269\u3092\u30B8\u30E3\u30FC\u30CA\u30EB\u306B\u8A18\u9332\u3059\u308B\u3002"
+    - "\uBAA8\uB4E0 \uC0DD\uBB3C\uC744 \uC77C\uC9C0\uC5D0 \uAE30\uB85D\uD558\uC138\uC694."
+    - "Consignez toutes les cr\xE9atures dans votre journal."
+    - "\u5C06\u6240\u6709\u751F\u7269\u8BB0\u5F55\u5230\u65E5\u5FD7\u4E2D\u3002"
+    - "\u5C07\u6240\u6709\u751F\u7269\u8A18\u9304\u5230\u65E5\u8A8C\u4E2D\u3002"
   - key: Swift Descent
     texts:
     - Swift Descent
-    - 
+    - Descida veloz
+    - Descenso veloz
+    - Rasanter Abstieg
+    - "\u8FC5\u901F\u306A\u308B\u964D\u4E0B"
+    - "\uC2E0\uC18D\uD55C \uD558\uAC15"
+    - "Descente \xE9clair"
+    - "\u75BE\u901F\u4E0B\u884C"
+    - "\u75BE\u901F\u4E0B\u884C"
   - key: Finish the game in under five hours.
     texts:
     - Finish the game in under five hours.
-    - 
+    - Termina o jogo em menos de cinco horas.
+    - Termina el juego en menos de cinco horas.
+    - "Beende das Spiel in unter f\xFCnf Stunden."
+    - "5\u6642\u9593\u672A\u6E80\u3067\u30B2\u30FC\u30E0\u3092\u30AF\u30EA\u30A2\u3059\u308B\u3002"
+    - "5\uC2DC\uAC04 \uC548\uC5D0 \uAC8C\uC784\uC744 \uC644\uB8CC\uD558\uC138\uC694."
+    - Terminez le jeu en moins de cinq heures.
+    - "\u5728\u4E94\u5C0F\u65F6\u5185\u901A\u5173\u3002"
+    - "\u5728\u4E94\u5C0F\u6642\u5167\u901A\u95DC\u3002"
   - key: No Second Chances
     texts:
     - No Second Chances
-    - 
+    - Sem segundas oportunidades
+    - Sin segundas oportunidades
+    - Keine zweite Chance
+    - "\u4E8C\u5EA6\u76EE\u306F\u306A\u3044"
+    - "\uB450 \uBC88\uC758 \uAE30\uD68C\uB294 \uC5C6\uB2E4"
+    - Pas de seconde chance
+    - "\u6CA1\u6709\u7B2C\u4E8C\u6B21\u673A\u4F1A"
+    - "\u6C92\u6709\u7B2C\u4E8C\u6B21\u6A5F\u6703"
   - key: Complete the game without dying once.
     texts:
     - Complete the game without dying once.
-    - 
+    - "Completa o jogo sem morrer uma \xFAnica vez."
+    - Completa el juego sin morir ni una vez.
+    - "Schlie\xDFe das Spiel ab, ohne ein einziges Mal zu sterben."
+    - "\u4E00\u5EA6\u3082\u6B7B\u306A\u305A\u306B\u30B2\u30FC\u30E0\u3092\u30AF\u30EA\u30A2\u3059\u308B\u3002"
+    - "\uD55C \uBC88\uB3C4 \uC8FD\uC9C0 \uC54A\uACE0 \uAC8C\uC784\uC744 \uC644\uB8CC\uD558\uC138\uC694."
+    - Terminez le jeu sans mourir une seule fois.
+    - "\u4E00\u6B21\u90FD\u4E0D\u6B7B\u4EA1\u5B8C\u6210\u6E38\u620F\u3002"
+    - "\u4E00\u6B21\u90FD\u4E0D\u6B7B\u4EA1\u5B8C\u6210\u904A\u6232\u3002"
