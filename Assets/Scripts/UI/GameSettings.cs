@@ -70,13 +70,29 @@ public static class GameSettings
             InputSystem.actions.LoadBindingOverridesFromJson(bindings);
 
         Language = PlayerPrefs.GetInt(LanguageKey, 0);
-        CameraShake = PlayerPrefs.GetInt(ShakeKey, 0) == 1;
+        CameraShake = PlayerPrefs.GetInt(ShakeKey, 1) == 1;
         HudSize = PlayerPrefs.GetInt(HudKey, 1);
         ShowAchievementPopups = PlayerPrefs.GetInt(PopupKey, 1) == 1;
         Localization.SetLanguage(Language);
         Changed?.Invoke();
 
         MenuStyle = PlayerPrefs.GetInt(MenuStyleKey, 0);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void ApplyAudioAfterLoad()
+    {
+        var go = new GameObject("AudioSettingsApplier");
+        go.AddComponent<AudioApplier>();
+    }
+
+    private class AudioApplier : MonoBehaviour
+    {
+        private void Start()
+        {
+            ApplyAudio();
+            Destroy(gameObject);
+        }
     }
 
     public static void SetMasterVolume(float value)
