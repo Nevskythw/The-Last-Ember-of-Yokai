@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26d2073ad02f12e4e8f097c4b21650bd, type: 3}
+  m_Name: CreditsData
+  m_EditorClassIdentifier: Assembly-CSharp::CreditsData
+  gameTitle: The Last Ember of Yokai
+  sections:
+  - heading: Game Design
+    lines:
+    - Vicente Silva
+  - heading: Programming
+    lines:
+    - Vicente Silva & Claudio
+  - heading: Art
+    lines:
+    - Yoss
+  - heading: Animation
+    lines:
+    - Yoss
+  - heading: Music
+    lines:
+    - TBD
+  - heading: Sound
+    lines:
+    - TBD
+  - heading: Special Thanks
+    lines:
+    - Diogo Frade & Duarte Lourenco
+  - heading: Third-Party Notices
+    lines:
+    - Pixelify Sans by Stefie Justprince
+    - SIL Open Font License 1.1
+    - Fusion Pixel Font by TakWolf
+    - SIL Open Font License 1.1
+    - 04B_03 by Yuji Oshimoto
+    - Made with Unity
+  closingLine: Thank you for playing
