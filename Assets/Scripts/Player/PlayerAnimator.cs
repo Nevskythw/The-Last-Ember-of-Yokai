@@ -57,6 +57,8 @@ public class PlayerAnimator : MonoBehaviour
 
     private void OnStateChanged(PlayerState prev, PlayerState next)
     {
+        player.Motor.SetOnWall(next is WallSlideState || next is WallClimbState);
+
         overlayActive = false;
         idleTimer = 0f;
 

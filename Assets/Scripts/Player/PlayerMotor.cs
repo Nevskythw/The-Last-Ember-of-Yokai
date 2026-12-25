@@ -12,6 +12,9 @@ public class PlayerMotor : MonoBehaviour
     public int Facing { get; private set; } = 1;
     public Vector2 Velocity => rb.linearVelocity;
 
+    [SerializeField] private float leftWallNudge = .375f;
+    private bool onWall;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -44,9 +47,19 @@ public class PlayerMotor : MonoBehaviour
         ApplyFacing();
     }
 
+    public void SetOnWall(bool value)
+    {
+        onWall = value;
+        ApplyFacing();
+    }
+
     private void ApplyFacing()
     {
+        float x = visualOffsetX * Facing;
+        if (onWall && Facing == -1)
+            x += leftWallNudge;
+
         visual.localScale = new Vector3(Facing, 1f, 1f);
-        visual.localPosition = new Vector3(visualOffsetX * Facing, visualY, 0f);
+        visual.localPosition = new Vector3(x, visualY, 0f);
     }
 }
