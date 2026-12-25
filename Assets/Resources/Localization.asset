@@ -1205,3 +1205,69 @@ MonoBehaviour:
     - "Merci d'avoir jou\xE9 !"
     - "\u611F\u8C22\u60A8\u7684\u6E38\u73A9\uFF01"
     - "\u611F\u8B1D\u60A8\u7684\u904A\u73A9\uFF01"
+  - key: Style
+    texts:
+    - Style
+    - Estilo
+    - Estilo
+    - Stil
+    - "\u30B9\u30BF\u30A4\u30EB"
+    - "\uC2A4\uD0C0\uC77C"
+    - Style
+    - "\u6837\u5F0F"
+    - "\u6A23\u5F0F"
+  - key: Default
+    texts:
+    - Default
+    - Predefinido
+    - Predeterminado
+    - Standard
+    - "\u30C7\u30D5\u30A9\u30EB\u30C8"
+    - "\uAE30\uBCF8"
+    - "Par d\xE9faut"
+    - "\u9ED8\u8BA4"
+    - "\u9810\u8A2D"
+  - key: Ember
+    texts:
+    - Ember
+    - Brasa
+    - Brasa
+    - Glut
+    - "\u71E0\u706B"
+    - "\uBD88\uC528"
+    - Braise
+    - "\u4F59\u70EC"
+    - "\u9918\u71FC"
+  - key: Frost
+    texts:
+    - Frost
+    - Gelo
+    - Escarcha
+    - Frost
+    - "\u971C"
+    - "\uC11C\uB9AC"
+    - Givre
+    - "\u5BD2\u971C"
+    - "\u5BD2\u971C"
+  - key: Locked
+    texts:
+    - Locked
+    - Bloqueado
+    - Bloqueado
+    - Gesperrt
+    - "\u30ED\u30C3\u30AF\u4E2D"
+    - "\uC7A0\uAE40"
+    - "Verrouill\xE9"
+    - "\u672A\u89E3\u9501"
+    - "\u672A\u89E3\u9396"
+  - key: 'Unlock by: {0}'
+    texts:
+    - 'Unlock by: {0}'
+    - 'Desbloqueia com: {0}'
+    - 'Desbloquea con: {0}'
+    - 'Freischaltbar durch: {0}'
+    - "\u89E3\u653E\u6761\u4EF6\uFF1A{0}"
+    - "\uD574\uAE08 \uC870\uAC74: {0}"
+    - "D\xE9bloquer via : {0}"
+    - "\u89E3\u9501\u6761\u4EF6\uFF1A{0}"
+    - "\u89E3\u9396\u689D\u4EF6\uFF1A{0}"

@@ -41,6 +41,11 @@ public static class GameSettings
     public static bool ShowAchievementPopups { get; private set; } = true;
     public static float HudScale => HudSize == 0 ? .8f : (HudSize == 2 ? 1.25f : 1f);
 
+    // Menu Style
+    private const string MenuStyleKey = "MenuStyle";
+
+    public static int MenuStyle { get; private set; }
+
     public static event System.Action Changed;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -70,6 +75,8 @@ public static class GameSettings
         ShowAchievementPopups = PlayerPrefs.GetInt(PopupKey, 1) == 1;
         Localization.SetLanguage(Language);
         Changed?.Invoke();
+
+        MenuStyle = PlayerPrefs.GetInt(MenuStyleKey, 0);
     }
 
     public static void SetMasterVolume(float value)
@@ -154,6 +161,13 @@ public static class GameSettings
     {
         ShowAchievementPopups = on;
         PlayerPrefs.SetInt(PopupKey, on ? 1 : 0);
+        Changed?.Invoke();
+    }
+
+    public static void SetMenuStyle(int index)
+    {
+        MenuStyle = index;
+        PlayerPrefs.SetInt(MenuStyleKey, index);
         Changed?.Invoke();
     }
 

@@ -106,3 +106,9 @@ Sound,Som,Sonido,Sound,サウンド,사운드,Son,音效,音效
 Special Thanks,Agradecimentos especiais,Agradecimientos especiales,Besonderer Dank,スペシャルサンクス,특별 감사,Remerciements spéciaux,特别鸣谢,特別感謝
 Third-Party Notices,Avisos de terceiros,Avisos de terceros,Hinweise zu Drittanbietern,サードパーティ通知,서드파티 고지,Mentions des tiers,第三方声明,第三方聲明
 Thank you for playing!,Obrigado por jogar!,¡Gracias por jugar!,Danke fürs Spielen!,プレイしていただきありがとうございます！,플레이해 주셔서 감사합니다!,Merci d'avoir joué !,感谢您的游玩！,感謝您的遊玩！
+Style,Estilo,Estilo,Stil,スタイル,스타일,Style,样式,樣式
+Default,Predefinido,Predeterminado,Standard,デフォルト,기본,Par défaut,默认,預設
+Ember,Brasa,Brasa,Glut,燠火,불씨,Braise,余烬,餘燼
+Frost,Gelo,Escarcha,Frost,霜,서리,Givre,寒霜,寒霜
+Locked,Bloqueado,Bloqueado,Gesperrt,ロック中,잠김,Verrouillé,未解锁,未解鎖
+Unlock by: {0},Desbloqueia com: {0},Desbloquea con: {0},Freischaltbar durch: {0},解放条件：{0},해금 조건: {0},Débloquer via : {0},解锁条件：{0},解鎖條件：{0}
