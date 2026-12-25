@@ -80,7 +80,7 @@ MonoBehaviour:
   m_IgnoreLayout: 0
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 1300
+  m_PreferredWidth: 900
   m_PreferredHeight: -1
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 1370353558806581496}
   - component: {fileID: 8540687584242153349}
   - component: {fileID: 5488031227963945534}
+  - component: {fileID: 7031447837125084223}
   m_Layer: 5
   m_Name: AchievementRow
   m_TagString: Untagged
@@ -276,6 +277,19 @@ MonoBehaviour:
   icon: {fileID: 8396700847074773712}
   title: {fileID: 8244174685387794658}
   description: {fileID: 5207511594092301048}
+--- !u!114 &7031447837125084223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5645362959435562839}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c14b1b3bda60df4bb6d3c1810bf5cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuCursorTarget
+  target: {fileID: 0}
 --- !u!1 &8196133516800749103
 GameObject:
   m_ObjectHideFlags: 0

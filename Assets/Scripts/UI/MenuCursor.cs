@@ -10,6 +10,8 @@ public class MenuCursor : MonoBehaviour
     [SerializeField] private float padding = 40f;
     [SerializeField] private float followSpeed = 30f;
 
+    private readonly Vector3[] corners = new Vector3[4];
+
     private GameObject lastSelected;
     private bool wasVisible;
 
@@ -40,11 +42,28 @@ public class MenuCursor : MonoBehaviour
         }
         lastSelected = sel;
 
-        RectTransform rt = label.rectTransform;
-        Vector3 center = rt.TransformPoint(rt.rect.center);
-        float half = (label.preferredWidth * .5f + padding) * rt.lossyScale.x;
-        Vector3 leftTarget = center + Vector3.left * half;
-        Vector3 rightTarget = center + Vector3.right * half;
+        Vector3 leftTarget;
+        Vector3 rightTarget;
+
+        var custom = sel.GetComponent<MenuCursorTarget>();
+        if (custom != null)
+        {
+            // flank the whole rectangle (used by achievement rows)
+            RectTransform box = custom.Target;
+            box.GetWorldCorners(corners);
+            float s = box.lossyScale.x;
+            Vector3 mid = (corners[0] + corners[2]) * .5f;
+            leftTarget = new Vector3(corners[0].x - padding * s, mid.y, mid.z);
+            rightTarget = new Vector3(corners[2].x + padding * s, mid.y, mid.z);
+        }
+        else
+        {
+            RectTransform rt = label.rectTransform;
+            Vector3 center = rt.TransformPoint(rt.rect.center);
+            float half = (label.preferredWidth * 0.5f + padding) * rt.lossyScale.x;
+            leftTarget = center + Vector3.left * half;
+            rightTarget = center + Vector3.right * half;
+        }
 
         if (!wasVisible)
         {
