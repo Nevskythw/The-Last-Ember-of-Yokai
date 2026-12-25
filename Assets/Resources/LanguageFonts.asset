@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541221d79b521214e9baf0ab3d3f886b, type: 3}
+  m_Name: LanguageFonts
+  m_EditorClassIdentifier: Assembly-CSharp::LanguageFonts
+  baseFonts:
+  - {fileID: 11400000, guid: 7ae78b9812dc5714c85c177ae04e0a59, type: 2}
+  - {fileID: 11400000, guid: 5ab970843df4df948a87f7af8363e1e9, type: 2}
+  entries:
+  - languageName: "\u65E5\u672C\u8A9E"
+    fallback: {fileID: 11400000, guid: 56cc3f328c9a9e240b24ac2699193b73, type: 2}
+  - languageName: "\uD55C\uAD6D\uC5B4"
+    fallback: {fileID: 11400000, guid: 04406c0826445a64bb1391335fe662ab, type: 2}
+  - languageName: "\u7B80\u4F53\u4E2D\u6587"
+    fallback: {fileID: 11400000, guid: 4e0b7e24ace187649abd7b63dbb9c6ae, type: 2}
+  - languageName: "\u7E41\u9AD4\u4E2D\u6587"
+    fallback: {fileID: 11400000, guid: 3e8f024416a9db74593836896d74a796, type: 2}
