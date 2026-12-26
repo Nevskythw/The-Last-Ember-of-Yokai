@@ -8909,6 +8909,10 @@ PrefabInstance:
       propertyPath: waspPrefab
       value: 
       objectReference: {fileID: 9040182519531202122, guid: dec41ff3fd6d9dd41a8ae6cb1c865f87, type: 3}
+    - target: {fileID: 3465230019471977677, guid: 7ebca1e9d00a11c40ae0f15a3fd8ce6c, type: 3}
+      propertyPath: spawnOffset.y
+      value: -2.4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8961,6 +8965,14 @@ PrefabInstance:
     - target: {fileID: 1595364130961157063, guid: 74a96cec908a58440b9705af8c31ebea, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2445007707212662533, guid: 74a96cec908a58440b9705af8c31ebea, type: 3}
+      propertyPath: meleeHitAt
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2445007707212662533, guid: 74a96cec908a58440b9705af8c31ebea, type: 3}
+      propertyPath: rangeFireAt
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 6150249989115937945, guid: 74a96cec908a58440b9705af8c31ebea, type: 3}
       propertyPath: m_Name
