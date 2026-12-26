@@ -4,19 +4,16 @@ public class PatrolEnemy : Enemy
 {
     [Header("Patrol")]
     [SerializeField] private float speed = 2.5f;
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private Transform visual;
     [SerializeField] private float wallCheckDistance = .3f;
     [SerializeField] private float ledgeCheckDistance = .8f;
     [SerializeField] private float turnPause = .3f;
 
-    private int dir = 1;
     private float pauseUntil;
 
-    protected override void Awake()
+    protected override void Start()
     {
-        base.Awake();
-        ApplyFacing();
+        base.Start();
+        SetLoop("Walk");
     }
 
     protected override void FixedUpdate()
@@ -25,27 +22,39 @@ public class PatrolEnemy : Enemy
         if (IsDead || IsStunned)
             return;
 
+        if (Busy)
+        {
+            StopHorizontal();
+            return;
+        }
+
         if (Time.time < pauseUntil)
         {
-            body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
+            StopHorizontal();
+            SetLoop(anim != null && anim.Has("Idle") ? "Idle" : "Walk");
             return;
         }
 
         if (HitsWall() || (IsGrounded() && !GroundAhead()))
         {
-            dir = -dir;
-            ApplyFacing();
+            SetFacing(-Facing);
             pauseUntil = Time.time + turnPause;
             return;
         }
 
-        body.linearVelocity = new Vector2(dir * speed, body.linearVelocity.y);
+        SetLoop("Walk");
+        body.linearVelocity = new Vector2(Facing * speed, body.linearVelocity.y);
+    }
+
+    protected void StopHorizontal()
+    {
+        body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
     }
 
     private bool HitsWall()
     {
         Bounds b = bodyCollider.bounds;
-        return Physics2D.Raycast(b.center, Vector2.right * dir, b.extents.x + wallCheckDistance, groundLayer);
+        return Physics2D.Raycast(b.center, Vector2.right * Facing, b.extents.x + wallCheckDistance, groundLayer);
     }
 
     private bool IsGrounded()
@@ -57,24 +66,18 @@ public class PatrolEnemy : Enemy
     private bool GroundAhead()
     {
         Bounds b = bodyCollider.bounds;
-        Vector2 ahead = new Vector2(b.center.x + dir * (b.extents.x + .1f), b.min.y + .1f);
+        Vector2 ahead = new Vector2(b.center.x + Facing * (b.extents.x + .1f), b.min.y + .1f);
         return Physics2D.Raycast(ahead, Vector2.down, ledgeCheckDistance, groundLayer);
     }
 
-    private void ApplyFacing()
-    {
-        if (visual != null)
-            visual.localScale = new Vector3(dir, 1f, 1f);
-    }
-
-    private void OnDrawGizmosSelected()
+    protected virtual void OnDrawGizmosSelected()
     {
         var col = GetComponent<Collider2D>();
         if (col == null)
             return;
 
         Bounds b = col.bounds;
-        int d = Application.isPlaying ? dir : 1;
+        int d = Application.isPlaying ? Facing : 1;
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawLine(b.center, b.center + Vector3.right * d * (b.extents.x + wallCheckDistance));
