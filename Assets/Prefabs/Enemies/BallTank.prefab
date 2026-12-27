@@ -142,7 +142,7 @@ MonoBehaviour:
   wallCheckDistance: 0.3
   ledgeCheckDistance: 0.8
   turnPause: 0.3
-  shieldVisual: {fileID: 0}
+  shieldVisual: {fileID: 6412785515226901408}
   startsShielded: 1
   shieldHits: 3
   shieldRegenTime: 0
