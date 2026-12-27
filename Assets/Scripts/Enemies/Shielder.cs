@@ -5,6 +5,9 @@ public class Shielder : PatrolEnemy
 {
     [Header("Shield")]
     [SerializeField] private bool blocksFromFront = true;
+    [SerializeField] private float turnDelay = .8f;
+
+    private float behindSince = -1f;
 
     [Header("Sight")]
     [SerializeField] private float sightRange = 11f;
@@ -62,16 +65,37 @@ public class Shielder : PatrolEnemy
         base.Update();
         if (IsDead || Busy || IsStunned || player == null)
             return;
-        if (!CanSeePlayer(sightRange))
+
+        bool inSight = CanSeePlayer(sightRange) && Mathf.Abs(player.position.y - transform.position.y) <= maxHeightDifference;
+
+        if (!inSight)
+        {
+            behindSince = -1f;
             return;
-        if (Mathf.Abs(player.position.y - transform.position.y) > maxHeightDifference)
-            return;
+        }
+
+        // player is behind: hesitate before turning, leaving its back open
+        if ((player.position.x - transform.position.x) * Facing < 0f)
+        {
+            if (behindSince < 0f)
+            {
+                behindSince = Time.time;
+                PauseMovement(turnDelay);
+            }
+
+            if (Time.time - behindSince < turnDelay)
+                return;
+
+            FacePlayer();
+        }
+
+        behindSince = -1f;
 
         float dist = Mathf.Abs(player.position.x - transform.position.x);
 
-        if (dist <= meleeRange && Time.time >= nextMeleeTime)
+        if (dist <= meleeRange * Scale && Time.time >= nextMeleeTime)
             StartCoroutine(MeleeRoutine());
-        else if (dist > meleeRange && Time.time >= nextMeleeTime)
+        else if (dist > meleeRange * Scale && Time.time >= nextRangeTime)
             StartCoroutine(RangeRoutine());
     }
 

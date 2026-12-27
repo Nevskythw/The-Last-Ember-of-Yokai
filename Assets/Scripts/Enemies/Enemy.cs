@@ -218,6 +218,7 @@ public abstract class Enemy : MonoBehaviour
             sprite.color = Color.white;
 
         body.linearVelocity = Vector2.zero;
+        body.simulated = false; // freeze in place while the death animation plays
         bodyCollider.enabled = false;
 
         OnDied();

@@ -59,6 +59,11 @@ public class PatrolEnemy : Enemy
         body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
     }
 
+    protected void PauseMovement(float duration)
+    {
+        pauseUntil = Time.time + duration;
+    }
+
     private bool HitsWall()
     {
         Bounds b = bodyCollider.bounds;
