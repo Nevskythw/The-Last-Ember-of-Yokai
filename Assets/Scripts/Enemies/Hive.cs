@@ -54,7 +54,8 @@ public class Hive : Enemy
     {
         if (waspPrefab == null)
             return;
-        var wasp = Instantiate(waspPrefab, transform.position + (Vector3)spawnOffset, Quaternion.identity);
+        Vector3 offset = (Vector3)(spawnOffset * Scale) + (Vector3)(Random.insideUnitSphere * .4f * Scale);
+        var wasp = Instantiate(waspPrefab, transform.position + offset, Quaternion.identity);
         alive.Add(wasp);
     }
 
@@ -63,6 +64,6 @@ public class Hive : Enemy
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, activateRange);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position + (Vector3)spawnOffset, .2f);
+        Gizmos.DrawWireSphere(transform.position + (Vector3)(spawnOffset * Mathf.Abs(transform.lossyScale.y)), .2f);
     }
 }

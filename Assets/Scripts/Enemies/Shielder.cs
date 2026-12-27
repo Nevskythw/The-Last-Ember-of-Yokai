@@ -90,7 +90,7 @@ public class Shielder : PatrolEnemy
         if (player == null)
             return;
 
-        Vector2 origin = (Vector2)transform.position + new Vector2(muzzleOffset.x * Facing, muzzleOffset.y);
+        Vector2 origin = (Vector2)transform.position + new Vector2(muzzleOffset.x * Facing, muzzleOffset.y) * Scale;
         Vector2 target = (Vector2)player.position + Vector2.up * 1.2f;
         FireProjectile(projectilePrefab, origin, target - origin, shotSpeed, shotDamage);
     }
@@ -107,8 +107,8 @@ public class Shielder : PatrolEnemy
 
     private void MeleeHit()
     {
-        Vector2 center = (Vector2)transform.position + new Vector2(meleeBoxOffset.x * Facing, meleeBoxOffset.y);
-        Collider2D hit = Physics2D.OverlapBox(center, meleeBoxSize, 0f, playerLayer);
+        Vector2 center = (Vector2)transform.position + new Vector2(meleeBoxOffset.x * Facing, meleeBoxOffset.y) * Scale;
+        Collider2D hit = Physics2D.OverlapBox(center, meleeBoxSize * Scale, 0f, playerLayer);
         if (hit == null)
             return;
 
@@ -123,7 +123,7 @@ public class Shielder : PatrolEnemy
         int d = Application.isPlaying ? Facing : 1;
 
         Gizmos.color = Color.red;
-        Gizmos.DrawWireCube((Vector2)transform.position + new Vector2(meleeBoxOffset.x * d, meleeBoxOffset.y), meleeBoxSize);
+        Gizmos.DrawWireCube((Vector2)transform.position + new Vector2(meleeBoxOffset.x * d, meleeBoxOffset.y) * Mathf.Abs(transform.lossyScale.y), meleeBoxSize);
         Gizmos.DrawWireSphere((Vector2)transform.position + new Vector2(muzzleOffset.x * d, muzzleOffset.y), .15f);
     }
 }

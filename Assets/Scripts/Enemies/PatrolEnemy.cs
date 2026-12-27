@@ -4,16 +4,22 @@ public class PatrolEnemy : Enemy
 {
     [Header("Patrol")]
     [SerializeField] private float speed = 2.5f;
+    [SerializeField] private float patrolRadius = 0f; // 0 = unlimited, otherwise stays this far from its start
     [SerializeField] private float wallCheckDistance = .3f;
     [SerializeField] private float ledgeCheckDistance = .8f;
     [SerializeField] private float turnPause = .3f;
 
     private float pauseUntil;
+    private float startX;
+
+    protected virtual string MoveAnim => "Walk";
+    private string StillAnim => anim != null && anim.Has("Idle") ? "Idle" : MoveAnim;
 
     protected override void Start()
     {
         base.Start();
-        SetLoop("Walk");
+        startX = transform.position.x;
+        SetLoop(MoveAnim);
     }
 
     protected override void FixedUpdate()
@@ -31,18 +37,20 @@ public class PatrolEnemy : Enemy
         if (Time.time < pauseUntil)
         {
             StopHorizontal();
-            SetLoop(anim != null && anim.Has("Idle") ? "Idle" : "Walk");
+            SetLoop(StillAnim);
             return;
         }
 
-        if (HitsWall() || (IsGrounded() && !GroundAhead()))
+        bool beyondArea = patrolRadius > 0f && (transform.position.x - startX) * Facing > patrolRadius;
+
+        if (HitsWall() || beyondArea || (IsGrounded() && !GroundAhead()))
         {
             SetFacing(-Facing);
             pauseUntil = Time.time + turnPause;
             return;
         }
 
-        SetLoop("Walk");
+        SetLoop(MoveAnim);
         body.linearVelocity = new Vector2(Facing * speed, body.linearVelocity.y);
     }
 
@@ -77,13 +85,21 @@ public class PatrolEnemy : Enemy
             return;
 
         Bounds b = col.bounds;
+        float s = Application.isPlaying ? Scale : Mathf.Abs(transform.lossyScale.y);
         int d = Application.isPlaying ? Facing : 1;
 
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(b.center, b.center + Vector3.right * d * (b.extents.x + wallCheckDistance));
+        Gizmos.DrawLine(b.center, b.center + Vector3.right * d * (b.extents.x + wallCheckDistance * s));
 
-        Vector2 ahead = new Vector2(b.center.x + d * (b.extents.x + .1f), b.min.y + .1f);
+        Vector2 ahead = new Vector2(b.center.x + d * (b.extents.x + .1f), b.min.y + .1f * s);
         Gizmos.color = Color.cyan;
-        Gizmos.DrawLine(ahead, ahead + Vector2.down * ledgeCheckDistance);
+        Gizmos.DrawLine(ahead, ahead + Vector2.down * ledgeCheckDistance * s);
+
+        if (patrolRadius > 0f)
+        {
+            float cx = Application.isPlaying ? startX : transform.position.x;
+            Gizmos.color = Color.green;
+            Gizmos.DrawLine(new Vector3(cx - patrolRadius, b.center.y), new Vector3(cx + patrolRadius, b.center.y));
+        }
     }
 }

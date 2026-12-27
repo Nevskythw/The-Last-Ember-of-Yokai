@@ -14,6 +14,8 @@ public class EnemyProjectile : MonoBehaviour
     private LayerMask playerLayer;
     private LayerMask groundLayer;
 
+    private float Radius => radius * Mathf.Abs(transform.lossyScale.x);
+
     private void Awake()
     {
         playerLayer = LayerMask.GetMask("Player");
@@ -42,7 +44,7 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
 
-        Collider2D hit = Physics2D.OverlapCircle(transform.position, radius, playerLayer);
+        Collider2D hit = Physics2D.OverlapCircle(transform.position, Radius, playerLayer);
         if (hit != null)
         {
             var target = hit.GetComponentInParent<IDamageable>();
@@ -52,7 +54,7 @@ public class EnemyProjectile : MonoBehaviour
             return;
         }
 
-        if (Physics2D.OverlapCircle(transform.position, radius, groundLayer))
+        if (Physics2D.OverlapCircle(transform.position, Radius, groundLayer))
             Impact();
     }
 

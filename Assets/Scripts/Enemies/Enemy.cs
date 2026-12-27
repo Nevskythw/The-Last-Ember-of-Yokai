@@ -44,6 +44,7 @@ public abstract class Enemy : MonoBehaviour
     protected bool Busy { get; set; }
 
     protected float DistanceToPlayer => player != null ? Vector2.Distance(transform.position, player.position) : float.MaxValue;
+    protected float Scale => Mathf.Abs(transform.lossyScale.y);
 
     protected virtual void Awake()
     {

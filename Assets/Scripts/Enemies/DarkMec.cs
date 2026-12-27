@@ -51,7 +51,7 @@ public class DarkMec : PatrolEnemy
 
     private void Shoot(Vector2 offset)
     {
-        Vector2 origin = (Vector2)transform.position + new Vector2(offset.x * Facing, offset.y);
+        Vector2 origin = (Vector2)transform.position + new Vector2(offset.x * Facing, offset.y) * Scale;
         FireProjectile(projectilePrefab, origin, new Vector2(Facing, 0f), shotSpeed, shotDamage);
     }
 

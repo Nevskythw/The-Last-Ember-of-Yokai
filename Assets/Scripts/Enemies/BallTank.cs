@@ -1,11 +1,14 @@
 using System.Collections;
 using UnityEngine;
 
-public class BallTank : Enemy
+public class BallTank : PatrolEnemy
 {
     [Header("Shield")]
+    [SerializeField] private GameObject shieldVisual; // the "Shield Alone" sprite, shown while the shield is up
     [SerializeField] private bool startsShielded = true;
     [SerializeField] private int shieldHits = 3;
+    [SerializeField] private float shieldRegenTime = 0f; // 0 = the shield never comes back
+    [SerializeField] private float shieldUpFallback = .8f;
     [SerializeField] private float shieldBreakFallback = .7f;
 
     [Header("Shooting")]
@@ -21,17 +24,17 @@ public class BallTank : Enemy
     private bool shielded;
     private int hitsLeft;
     private float nextShotTime;
+    private float regenAt;
+
+    // it rolls using its single Idle frame
+    protected override string MoveAnim => "Idle";
 
     protected override void Start()
     {
         base.Start();
 
-        shielded = startsShielded;
-        hitsLeft = shieldHits;
-        health.BlockDamage = shielded;
+        SetShield(startsShielded);
         health.DamageBlocked += OnBlocked;
-
-        SetLoop(shielded ? "Shielded" : "Idle");
     }
 
     protected override void OnDestroy()
@@ -44,11 +47,27 @@ public class BallTank : Enemy
     protected override void Update()
     {
         base.Update();
-        if (IsDead || Busy || IsStunned || shielded)
+        if (IsDead || Busy || IsStunned)
             return;
 
+        if (!shielded && shieldRegenTime > 0f && regenAt > 0f && Time.time >= regenAt)
+        {
+            StartCoroutine(RaiseShield());
+            return;
+        }
+
+        // it shoots whether or not the shield is up
         if (Time.time >= nextShotTime && CanSeePlayer(detectRange))
             StartCoroutine(ShootRoutine());
+    }
+
+    private void SetShield(bool on)
+    {
+        shielded = on;
+        hitsLeft = shieldHits;
+        health.BlockDamage = on;
+        if (shieldVisual != null)
+            shieldVisual.SetActive(on);
     }
 
     private IEnumerator ShootRoutine()
@@ -65,7 +84,7 @@ public class BallTank : Enemy
         if (player == null)
             return;
 
-        Vector2 origin = (Vector2)bodyCollider.bounds.center + muzzleOffset;
+        Vector2 origin = (Vector2)bodyCollider.bounds.center + muzzleOffset * Scale;
         Vector2 target = (Vector2)player.position + Vector2.up * 1.2f;
         FireProjectile(projectilePrefab, origin, target - origin, shotSpeed, shotDamage);
     }
@@ -84,17 +103,31 @@ public class BallTank : Enemy
     private IEnumerator BreakShield()
     {
         Busy = true;
-        shielded = false;
-        health.BlockDamage = false;
+        SetShield(false);
 
-        yield return PlayAndWait("ShieldBreak", shieldBreakFallback);
+        yield return PlayAndWait("ShieldBreak", shieldBreakFallback); // this animation includes the shield shattering
 
         Busy = false;
-        SetLoop("Idle");
+        PlayLoop();
+        if (shieldRegenTime > 0f)
+            regenAt = Time.time + shieldRegenTime;
     }
 
-    private void OnDrawGizmosSelected()
+    private IEnumerator RaiseShield()
     {
+        Busy = true;
+        regenAt = 0f;
+
+        yield return PlayAndWait("ShieldUp", shieldUpFallback);
+
+        SetShield(true);
+        Busy = false;
+        PlayLoop();
+    }
+
+    protected override void OnDrawGizmosSelected()
+    {
+        base.OnDrawGizmosSelected();
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectRange);
     }
