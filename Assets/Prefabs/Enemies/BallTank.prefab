@@ -52,7 +52,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 3
+  m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -137,14 +137,18 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  speed: 2.5
+  patrolSpeed: 2
+  chaseSpeed: 3.5
   patrolRadius: 5
+  leashRadius: 10
+  preferredDistance: 6
+  hoverHeight: 4
+  bobAmplitude: 0.25
+  bobSpeed: 2.5
   wallCheckDistance: 0.3
-  ledgeCheckDistance: 0.8
-  turnPause: 0.3
   shieldVisual: {fileID: 6412785515226901408}
   startsShielded: 1
-  shieldHits: 3
+  shieldHits: 1
   shieldRegenTime: 0
   shieldUpFallback: 0.8
   shieldBreakFallback: 0.7

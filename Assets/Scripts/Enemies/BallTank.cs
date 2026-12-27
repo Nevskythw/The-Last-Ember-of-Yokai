@@ -1,8 +1,19 @@
 using System.Collections;
 using UnityEngine;
 
-public class BallTank : PatrolEnemy
+public class BallTank : Enemy
 {
+    [Header("Flight")]
+    [SerializeField] private float patrolSpeed = 2f;
+    [SerializeField] private float chaseSpeed = 3.5f;
+    [SerializeField] private float patrolRadius = 5f;
+    [SerializeField] private float leashRadius = 10f; // furthest it follows from where it started
+    [SerializeField] private float preferredDistance = 6f;
+    [SerializeField] private float hoverHeight = 4f; // above the player's feet when attacking
+    [SerializeField] private float bobAmplitude = .25f;
+    [SerializeField] private float bobSpeed = 2.5f;
+    [SerializeField] private float wallCheckDistance = .5f;
+
     [Header("Shield")]
     [SerializeField] private GameObject shieldVisual; // the "Shield Alone" sprite, shown while the shield is up
     [SerializeField] private bool startsShielded = true;
@@ -21,20 +32,20 @@ public class BallTank : PatrolEnemy
     [SerializeField, Range(0f, 1f)] private float fireAt = .6f;
     [SerializeField] private float shootFallback = 1.2f;
 
+    private Vector2 home;
     private bool shielded;
     private int hitsLeft;
     private float nextShotTime;
     private float regenAt;
 
-    // it rolls using its single Idle frame
-    protected override string MoveAnim => "Idle";
-
     protected override void Start()
     {
         base.Start();
 
+        home = transform.position;
         SetShield(startsShielded);
         health.DamageBlocked += OnBlocked;
+        SetLoop("Idle");
     }
 
     protected override void OnDestroy()
@@ -61,6 +72,55 @@ public class BallTank : PatrolEnemy
             StartCoroutine(ShootRoutine());
     }
 
+    protected override void FixedUpdate()
+    {
+        base.FixedUpdate();
+        if (IsDead || IsStunned)
+            return;
+
+        if (Busy)
+        {
+            body.linearVelocity = Vector2.zero; // holds still while shooting
+            return;
+        }
+
+        if (CanSeePlayer(detectRange))
+            Engage();
+        else
+            Patrol();
+    }
+
+    private void Patrol()
+    {
+        bool beyond = (body.position.x - home.x) * Facing > patrolRadius;
+        if (beyond || HitsWall())
+            SetFacing(-Facing);
+
+        float vertical = Mathf.Clamp((home.y + Bob() - body.position.y) * 2f, -patrolSpeed, patrolSpeed);
+        body.linearVelocity = new Vector2(Facing * patrolSpeed, vertical);
+    }
+
+    private void Engage()
+    {
+        float side = body.position.x >= player.position.x ? 1f : -1f;
+        Vector2 target = (Vector2)player.position + new Vector2(side * preferredDistance, hoverHeight + Bob());
+        target.x = Mathf.Clamp(target.x, home.x - leashRadius, home.x + leashRadius);
+
+        body.linearVelocity = Vector2.ClampMagnitude((target - body.position) * 2f, chaseSpeed);
+        FacePlayer();
+    }
+
+    private float Bob()
+    {
+        return Mathf.Sin(Time.time * bobSpeed) * bobAmplitude * Scale;
+    }
+
+    private bool HitsWall()
+    {
+        Bounds b = bodyCollider.bounds;
+        return Physics2D.Raycast(b.center, Vector2.right * Facing, b.extents.x + wallCheckDistance * Scale, groundLayer);
+    }
+
     private void SetShield(bool on)
     {
         shielded = on;
@@ -73,6 +133,7 @@ public class BallTank : PatrolEnemy
     private IEnumerator ShootRoutine()
     {
         Busy = true;
+        FacePlayer();
         yield return PlayAttack("Shoot", shootFallback, fireAt, Fire);
         nextShotTime = Time.time + cooldown;
         Busy = false;
@@ -125,9 +186,12 @@ public class BallTank : PatrolEnemy
         PlayLoop();
     }
 
-    protected override void OnDrawGizmosSelected()
+    private void OnDrawGizmosSelected()
     {
-        base.OnDrawGizmosSelected();
+        Vector3 center = Application.isPlaying ? (Vector3)home : transform.position;
+
+        Gizmos.color = Color.green;
+        Gizmos.DrawLine(center + Vector3.left * patrolRadius, center + Vector3.right * patrolRadius);
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, detectRange);
     }
